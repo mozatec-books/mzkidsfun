@@ -187,6 +187,10 @@
   .sheet .item span{display:block;padding:8px 10px;font-size:.85rem;font-weight:700;color:var(--indigo)}
   @media (prefers-reduced-motion:reduce){.globe{animation:none}.tank .fish{animation:none}.tv-screen img{animation:none;opacity:0}}
 
+  .consent{display:grid !important;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;margin:12px 0 4px;
+    font-size:.88rem !important;font-weight:400 !important;color:#3c3e68;cursor:pointer;line-height:1.35;max-width:100%}
+  .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#191a4a}
+  .consent span{font-weight:400}
   /* ---- welcome moment: M and Z, then the shelf ---- */
   #welcome{position:fixed;inset:0;z-index:200;display:none;place-items:center;text-align:center;color:#fff;overflow:auto;
     background:radial-gradient(900px 520px at 50% 14%,#3b3d9a 0%,transparent 62%),linear-gradient(180deg,#1b1c52,#191a4a);}
@@ -209,6 +213,29 @@
     text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
   @keyframes wpop{to{transform:none;opacity:1}}
 
+
+  /* ---- world map ---- */
+  #mapView{position:fixed;inset:0;z-index:141;display:none;background:#fff7e8;overflow:auto;-webkit-overflow-scrolling:touch}
+  #mapView.on{display:block}
+  #mapView .map-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#191a4a;color:#fff}
+  #mapView .map-top img{width:38px;height:38px;border-radius:12px}
+  #mapView .map-top .name{font-family:'Baloo 2','Fredoka',sans-serif;font-weight:700;letter-spacing:.5px}
+  #mapView .map-top button{margin-left:auto;background:#ffd24d;color:#2a2000;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
+  #mapView .map-scroll{padding:14px}
+  #mapView .map-wrap{position:relative;width:100%;max-width:1100px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(25,26,74,.18);line-height:0}
+  #mapView .map-wrap img{width:100%;height:auto;display:block}
+  #mapView .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:#ff6a4d;
+    box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer;padding:0}
+  #mapView .pin:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(255,106,77,.55);animation:pinpulse 2.2s ease-out infinite}
+  @keyframes pinpulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  #mapView .map-card{max-width:760px;margin:14px auto 30px;background:#fff;border:2.5px solid #191a4a;border-radius:20px;padding:16px 18px;display:none}
+  #mapView .map-card.on{display:block}
+  #mapView .map-card h3{font-family:'Baloo 2','Fredoka',sans-serif;margin:0;font-size:1.35rem;color:#191a4a}
+  #mapView .map-card .place{color:#6b6d92;font-size:.9rem;margin:2px 0 10px}
+  #mapView .map-card p{margin:0 0 10px;color:#2b2d55}
+  #mapView .map-card .ask{background:#fff7e8;border-left:4px solid #ffd24d;padding:10px 12px;border-radius:10px;font-weight:600;color:#191a4a}
+  #mapView .map-card a{display:inline-block;margin-top:12px;font-weight:700;color:#191a4a}
+  @media (prefers-reduced-motion:reduce){#mapView .pin:after{animation:none}}
   /* ---- M and Z helper inside the library ---- */
   #helperBtn{position:fixed;right:16px;bottom:18px;z-index:132;width:62px;height:62px;border-radius:50%;border:3px solid #fff;padding:0;
     background:#191a4a url('../assets/mascot-face.webp') center/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.34);cursor:pointer}
@@ -284,9 +311,10 @@
         <p>Enter your email and every game opens for six hours. No card, no sign-up.</p>
         <label for="trialEmail">Your email</label>
         <input id="trialEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        <label class="consent" for="trialNews"><input type="checkbox" id="trialNews"> <span>Send me MZ gifts and news. You can unsubscribe at any time.</span></label>
         <button class="go" id="trialGo" type="button">Start the 6 hours</button>
         <div class="msg" id="trialMsg" role="status" aria-live="polite"></div>
-        <p class="privacy">What we keep: a scrambled copy of your email, only so the six hours cannot be restarted with the same address. We do not email you, and we do not sell or share it. The six hours are checked on our server, so closing the page does not reset them.</p>
+        <p class="privacy">What we keep: a scrambled copy of your email, so the six hours cannot be restarted with the same address. Your address itself is kept only if you tick the gifts and news box, and then you can unsubscribe at any time. We never sell or share it. The six hours are checked on our server, so closing the page does not reset them.</p>
       </section>
 
       <section class="panel sub-panel reveal" id="subscribe">
@@ -411,7 +439,25 @@
     <button type="button" data-hgo="stories">Stories</button>
     <button type="button" data-hgo="learninggames">Games</button>
     <button type="button" data-hgo="cinema">Film</button>
+    <button type="button" data-hgo="map">World map</button>
     <button type="button" data-hsay="bye">Bye-bye</button>
+  </div>
+</div>
+<div id="mapView" aria-label="World map">
+  <div class="map-top"><img src="../logo.jpg" alt=""><span class="name">WORLD MAP</span><button id="mapClose" type="button">Close</button></div>
+  <div class="map-scroll">
+    <div class="map-wrap">
+      <img src="../assets/worldmap.webp" alt="World map">
+      <button class="pin" type="button" data-lm="EGY" style="left:58.61%;top:33.33%" aria-label="The Pyramids of Giza"></button>
+      <button class="pin" type="button" data-lm="SAU" style="left:60.56%;top:35.00%" aria-label="Hegra"></button>
+      <button class="pin" type="button" data-lm="FRA" style="left:50.56%;top:22.78%" aria-label="The Eiffel Tower"></button>
+      <button class="pin" type="button" data-lm="IND" style="left:71.67%;top:35.00%" aria-label="The Taj Mahal"></button>
+      <button class="pin" type="button" data-lm="JPN" style="left:88.33%;top:30.56%" aria-label="Mount Fuji"></button>
+      <button class="pin" type="button" data-lm="AUS" style="left:91.94%;top:68.89%" aria-label="Sydney Opera House"></button>
+      <button class="pin" type="button" data-lm="USA" style="left:29.44%;top:27.22%" aria-label="The Statue of Liberty"></button>
+      <button class="pin" type="button" data-lm="BRA" style="left:38.06%;top:62.78%" aria-label="Rio's mountains and sea"></button>
+    </div>
+    <div class="map-card" id="mapCard" aria-live="polite"></div>
   </div>
 </div>
 <div class="sheet" id="sheet" aria-live="polite">
@@ -554,12 +600,29 @@ var LINES = {
   bye: "Have fun! I'm right here if you need me."
 };
 
+var VOICE_FILES = {
+  hello: 'voice/say-hello.mp3',
+  menu: 'voice/open-helper.mp3',
+  stories: 'voice/stories.mp3',
+  learninggames: 'voice/games.mp3',
+  cinema: 'voice/film.mp3',
+  bye: 'voice/bye-bye.mp3'
+};
+var player = null;
+(function(){
+  try {
+    player = new Audio();
+    player.preload = 'auto';
+    for(var k in VOICE_FILES){ if(VOICE_FILES.hasOwnProperty(k)){ try { new Audio(VOICE_FILES[k]).preload = 'auto'; } catch(e) {} } }
+  } catch(e) { player = null; }
+})();
+
 var voice = null;
 (function(){
   if(!('speechSynthesis' in window)) return;
   function pick(){
     var v = window.speechSynthesis.getVoices() || [];
-    var want = ['Samantha','Karen','Moira','Google UK English Female','Google US English','Microsoft Zira','Microsoft Aria','Google US English'];
+    var want = ['Samantha','Karen','Moira','Google UK English Female','Google US English','Microsoft Zira','Microsoft Aria'];
     for(var i=0;i<want.length;i++){
       for(var j=0;j<v.length;j++){ if(v[j].name && v[j].name.indexOf(want[i]) === 0){ voice = v[j]; return; } }
     }
@@ -571,10 +634,8 @@ var voice = null;
   }
 })();
 
-function sayLine(key){
+function speakFallback(key){
   var text = LINES[key] || LINES.hello;
-  var shown = document.getElementById('helperLine');
-  if(shown && key !== 'hello' && key !== 'bye') shown.textContent = text;
   try {
     if(!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
@@ -586,6 +647,23 @@ function sayLine(key){
     u.volume = 1;
     window.speechSynthesis.speak(u);
   } catch(e) {}
+}
+
+function sayLine(key){
+  var shown = document.getElementById('helperLine');
+  if(shown && key !== 'hello' && key !== 'bye' && LINES[key]) shown.textContent = LINES[key];
+  var src = VOICE_FILES[key];
+  if(src && player){
+    try {
+      player.pause();
+      player.currentTime = 0;
+      player.src = src;
+      var p = player.play();
+      if(p && p.catch){ p.catch(function(){ speakFallback(key); }); }
+      return;
+    } catch(e) {}
+  }
+  speakFallback(key);
 }
 
 function showWelcome(done){
@@ -636,6 +714,37 @@ function helperClose(){ document.getElementById('helperPanel').classList.remove(
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-hgo]'), function(b){
     b.onclick = function(){ var k = b.getAttribute('data-hgo'); sayLine(k); helperClose(); openBox(k); };
+  });
+})();
+
+
+var MAP_DATA = {"EGY": {"country": "Egypt", "landmark": "The Pyramids of Giza", "place": "Giza", "fact": "The pyramids were built as tombs for ancient Egyptian rulers. They are part of a larger area of pyramids, temples and tombs near Memphis, the Old Kingdom capital.", "prompt": "Can you spot three triangles?", "href": "https://whc.unesco.org/en/list/86/", "xy": [31, 30], "nudge": [-7, 20], "icon": "pyramid", "region": "Africa"}, "SAU": {"country": "Saudi Arabia", "landmark": "Hegra", "place": "AlUla region", "fact": "Nabataean builders carved monumental tombs into the rock at Hegra. Many still have carefully decorated entrances.", "prompt": "What shapes can you find around the doorway?", "href": "https://whc.unesco.org/en/list/1293/", "xy": [38, 27], "nudge": [24, -2], "icon": "arch", "region": "Asia"}, "FRA": {"country": "France", "landmark": "The Eiffel Tower", "place": "Paris", "fact": "The Eiffel Tower stands near the River Seine. UNESCO's riverfront site shows how Paris grew, from its old cathedral to the tower and beyond.", "prompt": "Can you see how the tower gets narrower as it goes up?", "href": "https://whc.unesco.org/en/list/600/", "xy": [2, 49], "nudge": [-18, -15], "icon": "tower", "region": "Europe"}, "IND": {"country": "India", "landmark": "The Taj Mahal", "place": "Agra", "fact": "The Taj Mahal is made of white marble. The Mughal emperor Shah Jahan had it built in the 1600s in memory of his wife.", "prompt": "Which parts look like mirror images?", "href": "https://whc.unesco.org/en/list/252/", "xy": [78, 27], "nudge": [3, 20], "icon": "dome", "region": "Asia"}, "JPN": {"country": "Japan", "landmark": "Mount Fuji", "place": "Honshu", "fact": "Mount Fuji is a volcano with a summit that is often capped with snow. Its distinctive shape has inspired artists and poets.", "prompt": "How would you draw the snowy top?", "href": "https://whc.unesco.org/en/list/1418/", "xy": [138, 35], "nudge": [2, -15], "icon": "mountain", "region": "Asia"}, "AUS": {"country": "Australia", "landmark": "Sydney Opera House", "place": "Sydney", "fact": "The Sydney Opera House stands by the harbor. Its rising roof shells make the building easy to recognize from the water.", "prompt": "Do the roofs remind you of sails, shells, or something else?", "href": "https://whc.unesco.org/en/list/166/", "xy": [151, -34], "nudge": [4, 3], "icon": "sails", "region": "Oceania"}, "USA": {"country": "United States", "landmark": "The Statue of Liberty", "place": "New York Harbor", "fact": "France gave the Statue of Liberty to the United States. The statue was unveiled in 1886 and stands at the entrance to New York Harbor.", "prompt": "Can you find the torch?", "href": "https://whc.unesco.org/en/list/307/", "xy": [-74, 41], "nudge": [-1, 0], "icon": "torch", "region": "North America"}, "BRA": {"country": "Brazil", "landmark": "Rio's mountains and sea", "place": "Rio de Janeiro", "fact": "Rio's UNESCO landscape includes forested mountains, Guanabara Bay and the coastline. On Corcovado Mountain stands the statue of Christ the Redeemer.", "prompt": "Can you spot the mountain, the statue and the water?", "href": "https://whc.unesco.org/en/list/1100/", "xy": [-43, -23], "nudge": [0, 4], "icon": "rio", "region": "South America"}};
+function openMap(){
+  var v = document.getElementById('mapView');
+  if(!v) return;
+  v.classList.add('on');
+  v.scrollTop = 0;
+}
+function closeMap(){
+  var v = document.getElementById('mapView');
+  if(v) v.classList.remove('on');
+}
+(function(){
+  var v = document.getElementById('mapView');
+  if(!v) return;
+  document.getElementById('mapClose').onclick = closeMap;
+  Array.prototype.forEach.call(v.querySelectorAll('.pin'), function(pin){
+    pin.onclick = function(){
+      var d = MAP_DATA[pin.getAttribute('data-lm')];
+      if(!d) return;
+      var card = document.getElementById('mapCard');
+      card.innerHTML = '<h3>' + d.landmark + '</h3><div class="place">' + d.country + ' · ' + d.place + '</div>' +
+        '<p>' + d.fact + '</p><div class="ask">' + d.prompt + '</div>' +
+        '<a href="' + d.href + '" target="_blank" rel="noopener">See the UNESCO page</a>';
+      card.classList.add('on');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      sayLine('hello');
+    };
   });
 })();
 
@@ -703,7 +812,7 @@ function trialReason(reason){
 (function(){
   try{
     var m=/[?&]email=([^&]+)/.exec(location.search);
-    if(m){ var v=decodeURIComponent(m[1].replace(/\+/g," ")); var f=document.getElementById("trialEmail"); if(f&&!f.value){ f.value=v; var b=document.getElementById("trialGo"); if(b) b.focus({preventScroll:true}); } }
+    if(m){ var v=decodeURIComponent(m[1].replace(/\+/g," ")); var f=document.getElementById("trialEmail"); if(f&&!f.value){ f.value=v; var b=document.getElementById("trialGo"); if(b) b.focus({preventScroll:true}); } var nw=document.getElementById("trialNews"); if(nw && /[?&]news=1/.test(location.search)) nw.checked=true; }
   }catch(e){}
 })();
 function startTrial(){
@@ -714,7 +823,7 @@ function startTrial(){
   fetch(GATE + "/api/trial", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email })
+    body: JSON.stringify({ email: email, news: !!(document.getElementById("trialNews") && document.getElementById("trialNews").checked) })
   }).then(function(res){
     return res.json().then(function(data){ return { ok: res.ok, data: data }; });
   }).then(function(r){
@@ -790,11 +899,12 @@ window.addEventListener("message", function(e){
   if(!e.data||typeof e.data!=="object") return;
   if(e.data.type==="mz-shelf-ready"){ shelf3dReady=true; document.getElementById("shelfView").classList.add("has3d"); return; }
   if(e.data.type!=="mz-shelf-box") return;
-  var map={learning:"learning",stories:"stories",civilizations:"hold",calm:"calm",skills:"skills",learningGames:"learninggames",funGames:"fungames",cinema:"cinema",frame:"draw",gift:"keep",fish:"fish",clock:"clock",contact:"contact"};
+  var map={learning:"learning",stories:"stories",civilizations:"hold",calm:"calm",skills:"skills",learningGames:"learninggames",funGames:"fungames",cinema:"cinema",frame:"draw",gift:"keep",map:"map",fish:"fish",clock:"clock",contact:"contact"};
   var k=map[e.data.box]||e.data.box;
   if(k==="contact"){ location.href="mailto:hello@mzkidsfun.com?subject=Help%20with%20the%20members%27%20library"; return; }
   if(k==="fish"){ k="keep"; }
   if(k==="clock"){ say("It is always story time here."); return; }
+  if(k==="map"){ openMap(); return; }
   openBox(k);
 });
 function closeShelf(){ document.getElementById("shelfView").classList.remove("on"); }
@@ -834,8 +944,8 @@ Array.prototype.forEach.call(document.querySelectorAll("#shelfView [data-box]"),
   el.addEventListener("click", function(){ openBox(el.getAttribute("data-box")); });
 });
 document.querySelector('#shelfView [data-box="keep"]').addEventListener("click", function(){
-  document.getElementById("sheetTitle").textContent = "Keep the library";
-  document.getElementById("sheetSub").textContent = "$3 a month, cancel any time, 24-hour refund on your first payment.";
+  document.getElementById("sheetTitle").textContent = "Get your gift";
+  document.getElementById("sheetSub").textContent = "Keep the library for $3 a month and your welcome gift comes to your email. Cancel any time, 24-hour refund on your first payment.";
   document.getElementById("sheetItems").innerHTML = '<a class="item" href="https://www.creem.io/product/prod_70JTOwZE56EkqRWy32NToG" target="_blank" rel="noopener" style="grid-column:1/-1"><span style="padding:14px">Subscribe for $3 a month</span></a>';
   document.getElementById("sheet").classList.add("on");
 });
