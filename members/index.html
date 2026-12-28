@@ -958,7 +958,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#shelfView [data-fb]"), 
   function act(){
     var k = el.getAttribute("data-fb");
     if(k === "map"){ openMap(); return; }
-    if(k === "clock"){ say("It is always story time here."); return; }
+    if(k === "clock"){ var sc=document.getElementById("sheet"); document.getElementById("sheetTitle").textContent="Story clock"; document.getElementById("sheetSub").textContent="It is always story time here. Pick a shelf and a story starts."; document.getElementById("sheetItems").innerHTML=""; sc.classList.add("on"); return; }
     if(k === "keep"){ var g=document.querySelector('#shelfView [data-box="keep"]'); if(g){ g.click(); return; } }
     openBox(k);
   }
