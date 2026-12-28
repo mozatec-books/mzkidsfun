@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Members — MZ Kids Fun</title>
-<meta name="description" content="The MZ Kids Fun members' library: 23 learning and play games in the browser. Try six hours free, or join for $3 a month.">
+<meta name="description" content="The MZ Kids Fun members' library: learning and play games in the browser. Try six hours free, or join for $3 a month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -186,9 +186,65 @@
   .sheet .item img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
   .sheet .item span{display:block;padding:8px 10px;font-size:.85rem;font-weight:700;color:var(--indigo)}
   @media (prefers-reduced-motion:reduce){.globe{animation:none}.tank .fish{animation:none}.tv-screen img{animation:none;opacity:0}}
+
+  /* ---- welcome moment: M and Z, then the shelf ---- */
+  #welcome{position:fixed;inset:0;z-index:200;display:none;place-items:center;text-align:center;color:#fff;overflow:auto;
+    background:radial-gradient(900px 520px at 50% 14%,#3b3d9a 0%,transparent 62%),linear-gradient(180deg,#1b1c52,#191a4a);}
+  #welcome.on{display:grid}
+  #welcome.out{opacity:0;transition:opacity .5s ease}
+  #welcome .wbox{transform:translateY(10px) scale(.97);opacity:0;animation:wpop .6s cubic-bezier(.2,.8,.2,1) .05s forwards;padding:26px 20px;max-width:520px;width:100%}
+  #welcome .wart{width:100%;max-width:430px;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block;margin:0 auto 18px;
+    box-shadow:0 18px 44px rgba(0,0,0,.42),0 0 0 5px rgba(255,255,255,.10)}
+  #welcome h1{font-family:'Baloo 2','Fredoka',sans-serif;font-size:clamp(2.2rem,8vw,3rem);line-height:1;margin:0;letter-spacing:-.5px}
+  #welcome h1 span{color:#ffd24d}
+  #welcome p{margin:12px 0 0;color:rgba(255,255,255,.86);font-size:1rem}
+  #welcome .wsay{margin-top:18px;font:inherit;font-weight:700;font-size:1.02rem;border:0;border-radius:999px;padding:13px 24px;min-height:48px;
+    background:#ffd24d;color:#2a2000;box-shadow:0 4px 0 #c99512;cursor:pointer}
+  #welcome .wsay:active{transform:translateY(2px);box-shadow:0 1px 0 #c99512}
+  #welcome .wchoices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  #welcome .wchoices button{font:inherit;font-weight:700;font-size:.98rem;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);
+    color:#fff;border-radius:16px;padding:13px 18px;min-height:50px;cursor:pointer;min-width:104px}
+  #welcome .wchoices button:hover{background:rgba(255,255,255,.2)}
+  #welcome .wskip{display:block;margin:16px auto 0;background:none;border:0;color:rgba(255,255,255,.6);font:inherit;font-size:.85rem;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
+  @keyframes wpop{to{transform:none;opacity:1}}
+
+  /* ---- M and Z helper inside the library ---- */
+  #helperBtn{position:fixed;right:16px;bottom:18px;z-index:132;width:62px;height:62px;border-radius:50%;border:3px solid #fff;padding:0;
+    background:#191a4a url('../assets/mascot-face.webp') center/cover no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.34);cursor:pointer}
+  #helperBtn:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,210,77,.55);animation:hbob 2.4s ease-in-out infinite}
+  @keyframes hbob{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.08);opacity:.15}}
+  #helperPanel{position:fixed;right:14px;bottom:92px;z-index:133;width:min(320px,calc(100vw - 28px));background:#fffdf7;color:#1c1d45;
+    border:2.5px solid #191a4a;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:14px;display:none}
+  #helperPanel.on{display:block}
+  #helperPanel .hp-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  #helperPanel .hp-head img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #191a4a}
+  #helperPanel .hp-head b{font-family:'Baloo 2','Fredoka',sans-serif;font-size:1.08rem;color:#191a4a}
+  #helperPanel .hp-head button{margin-left:auto;background:none;border:0;font-size:1.2rem;line-height:1;color:#6b6d92;cursor:pointer;padding:6px}
+  #helperPanel p{margin:0 0 10px;font-size:.94rem;color:#4a4d75}
+  #helperPanel .hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #helperPanel .hp-grid button{font:inherit;font-weight:700;font-size:.95rem;border:2px solid rgba(25,26,74,.14);background:#fff;border-radius:14px;
+    padding:12px 8px;min-height:48px;cursor:pointer;color:#191a4a}
+  #helperPanel .hp-grid button:hover{border-color:#191a4a;background:#fff7e8}
+  #helperPanel .hp-say{grid-column:1/-1;background:#ffd24d;border-color:#ffd24d;box-shadow:0 3px 0 #c99512}
+  @media (prefers-reduced-motion:reduce){#welcome .wbox{animation:none;transform:none;opacity:1}#welcome.out{transition:none}#helperBtn:after{animation:none}}
 </style>
 </head>
 <body>
+<div id="welcome" role="status" aria-live="polite">
+  <div class="wbox">
+    <img class="wart" src="../assets/mascot.webp" alt="M, the dog, and Z, the penguin, reading together">
+    <h1>Welcome<span>.</span></h1>
+    <p>M and Z are here to help you play.</p>
+    <button class="wsay" id="wSay" type="button">Say hello</button>
+    <div class="wchoices">
+      <button type="button" data-wgo="stories">Stories</button>
+      <button type="button" data-wgo="learninggames">Games</button>
+      <button type="button" data-wgo="cinema">Film</button>
+    </div>
+    <button class="wskip" id="wSkip" type="button">Skip to the bookshelf</button>
+  </div>
+</div>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../logo.jpg" alt="MZ Kids Fun logo">MZ Kids Fun</a>
@@ -208,13 +264,13 @@
   <div class="wrap">
     <span class="kicker rise">The members' library</span>
     <h1 class="rise d1">Welcome to the<br><span class="pop">library.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 70 4, 150 3, 297 10" stroke="#ff6a4d" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
-    <p class="sub rise d2">Twenty-three games for children, opened right here in the browser. No downloads, no ads, nothing to install.</p>
+    <p class="sub rise d2">Games for children, opened right here in the browser. No downloads, no ads, nothing to install.</p>
     <div class="hero-actions rise d3">
       <a class="btn btn-primary" href="#trialbox">Try 6 hours free</a>
       <a class="btn btn-ghost" href="#entry">I have a licence key</a>
     </div>
     <div class="hero-facts rise d4">
-      <span>23 games</span><span>Phone &amp; tablet friendly</span><span>New games added as they are finished</span>
+      <span>All in one shelf</span><span>Phone &amp; tablet friendly</span><span>New things added as they are finished</span>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff7e8" d="M0,42 C180,80 300,10 480,26 C660,42 780,80 960,58 C1140,36 1260,4 1440,26 L1440,70 L0,70 Z"/></svg>
@@ -268,7 +324,7 @@
     <div class="sec-head libhead">
       <div>
         <h2 id="libTitle">What's inside</h2>
-        <p class="lead" id="libLead">All twenty-three games, grouped so you can find the right one fast.</p>
+        <p class="lead" id="libLead">Everything inside, grouped so you can find the right one fast.</p>
       </div>
       <span class="pill-tag" id="libPill">Members only</span>
     </div>
@@ -346,6 +402,18 @@
   </div><!-- /shelf-body -->
 </div>
 
+<button id="helperBtn" type="button" aria-label="M and Z helper"></button>
+<div id="helperPanel" role="dialog" aria-label="M and Z helper">
+  <div class="hp-head"><img src="../assets/mascot-face.webp" alt=""><b>M and Z</b><button id="helperClose" type="button" aria-label="Close">&times;</button></div>
+  <p id="helperLine">What shall we do?</p>
+  <div class="hp-grid">
+    <button type="button" class="hp-say" data-hsay="hello">Say hello</button>
+    <button type="button" data-hgo="stories">Stories</button>
+    <button type="button" data-hgo="learninggames">Games</button>
+    <button type="button" data-hgo="cinema">Film</button>
+    <button type="button" data-hsay="bye">Bye-bye</button>
+  </div>
+</div>
 <div class="sheet" id="sheet" aria-live="polite">
   <button class="close" id="sheetClose" type="button">Close</button>
   <h2 id="sheetTitle">Games</h2>
@@ -452,26 +520,124 @@ function startTicker(expiresAt){
   ticker = setInterval(paint, 30000);
 }
 
-function showLibrary(data, mode){
+function showLibrary(data, mode, welcome){
   pass = data;
   renderGrid("play", data.token);
   $("libTitle").textContent = "Your games";
   $("libLead").textContent = "Tap a game to play. Your pass lasts 30 minutes, then the key is checked again.";
-  $("libPill").textContent = GAMES.length + " unlocked";
+  $("libPill").textContent = "Everything unlocked";
   $("libPill").classList.remove("pill-tag--soon");
   $("signout").style.display = "";
   document.body.classList.add("unlocked");
-  openShelf();
-  $("keepLink").style.display = mode === "trial" ? "" : "none";
-  if(mode === "trial" && data.expiresAt){
-    startTicker(data.expiresAt);
-  } else {
-    if(ticker){ clearInterval(ticker); ticker = null; }
-    chip("Membership active — all " + GAMES.length + " games open", "chip--live");
+  function enter(box){
+    openShelf();
+    $("keepLink").style.display = mode === "trial" ? "" : "none";
+    if(mode === "trial" && data.expiresAt){
+      startTicker(data.expiresAt);
+    } else {
+      if(ticker){ clearInterval(ticker); ticker = null; }
+      chip("Membership active — the whole library is open", "chip--live");
+    }
+    toast(mode === "trial" ? "You're in — every game is open for six hours" : "You're in — the whole library is open");
+    try { $("library").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e) {}
+    if(box){ setTimeout(function(){ try { openBox(box); } catch(e) {} }, 260); }
   }
-  toast(mode === "trial" ? "You're in — every game is open for six hours" : "You're in — the whole library is open");
-  try { $("library").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e) {}
+  if(welcome){ showWelcome(enter); } else { enter(); }
 }
+
+var LINES = {
+  hello: "Hello! I'm so happy you're here. What shall we play?",
+  menu: "Tap a box, and I'll help you find something fun.",
+  stories: "Stories! Let's open one together.",
+  learninggames: "Games! Pick any one you like.",
+  cinema: "Film time! Let's watch a story.",
+  bye: "Have fun! I'm right here if you need me."
+};
+
+var voice = null;
+(function(){
+  if(!('speechSynthesis' in window)) return;
+  function pick(){
+    var v = window.speechSynthesis.getVoices() || [];
+    var want = ['Samantha','Karen','Moira','Google UK English Female','Google US English','Microsoft Zira','Microsoft Aria','Google US English'];
+    for(var i=0;i<want.length;i++){
+      for(var j=0;j<v.length;j++){ if(v[j].name && v[j].name.indexOf(want[i]) === 0){ voice = v[j]; return; } }
+    }
+    for(var k=0;k<v.length;k++){ if(v[k].lang && v[k].lang.indexOf('en') === 0){ voice = v[k]; return; } }
+  }
+  pick();
+  if(typeof window.speechSynthesis.onvoiceschanged !== 'undefined'){
+    window.speechSynthesis.onvoiceschanged = pick;
+  }
+})();
+
+function sayLine(key){
+  var text = LINES[key] || LINES.hello;
+  var shown = document.getElementById('helperLine');
+  if(shown && key !== 'hello' && key !== 'bye') shown.textContent = text;
+  try {
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    if(voice) u.voice = voice;
+    u.lang = (voice && voice.lang) || 'en-GB';
+    u.rate = 0.95;
+    u.pitch = 1.12;
+    u.volume = 1;
+    window.speechSynthesis.speak(u);
+  } catch(e) {}
+}
+
+function showWelcome(done){
+  var w = document.getElementById('welcome');
+  if(!w){ done(); return; }
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var closed = false;
+  function finish(box){
+    if(closed) return;
+    closed = true;
+    if(timer) clearTimeout(timer);
+    w.classList.add('out');
+    setTimeout(function(){
+      w.classList.remove('on');
+      w.classList.remove('out');
+      done(box);
+    }, reduced ? 0 : 520);
+  }
+  var timer = setTimeout(function(){ finish(null); }, reduced ? 1200 : 4200);
+  w.classList.remove('out');
+  w.classList.add('on');
+  sayLine('hello');
+  var say = document.getElementById('wSay');
+  if(say) say.onclick = function(){ sayLine('hello'); };
+  var skip = document.getElementById('wSkip');
+  if(skip) skip.onclick = function(){ finish(null); };
+  Array.prototype.forEach.call(w.querySelectorAll('[data-wgo]'), function(b){
+    b.onclick = function(){ var k = b.getAttribute('data-wgo'); sayLine(k); finish(k); };
+  });
+}
+
+function helperOpen(){
+  document.getElementById('helperPanel').classList.add('on');
+  document.getElementById('helperLine').textContent = LINES.menu;
+  sayLine('menu');
+}
+function helperClose(){ document.getElementById('helperPanel').classList.remove('on'); }
+(function(){
+  var btn = document.getElementById('helperBtn');
+  if(!btn) return;
+  btn.onclick = function(){
+    var panel = document.getElementById('helperPanel');
+    if(panel.classList.contains('on')) helperClose(); else helperOpen();
+  };
+  document.getElementById('helperClose').onclick = helperClose;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hsay]'), function(b){
+    b.onclick = function(){ sayLine(b.getAttribute('data-hsay')); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hgo]'), function(b){
+    b.onclick = function(){ var k = b.getAttribute('data-hgo'); sayLine(k); helperClose(); openBox(k); };
+  });
+})();
 
 function reasonText(reason){
   switch(reason){
@@ -509,7 +675,7 @@ function unlock(){
     if(r.ok && r.data.ok){
       try { sessionStorage.setItem(STORE + ":pass", JSON.stringify({ data: r.data, mode: "key" })); } catch(e) {}
       say("");
-      showLibrary(r.data, "key");
+      showLibrary(r.data, "key", true);
     } else {
       say(reasonText(r.data.reason), true);
     }
@@ -554,7 +720,7 @@ function startTrial(){
   }).then(function(r){
     if(r.ok && r.data.ok){
       trialSay("");
-      showLibrary(r.data, "trial");
+      showLibrary(r.data, "trial", true);
     } else {
       trialSay(trialReason(r.data.reason), true);
     }
@@ -576,7 +742,7 @@ $("signout").addEventListener("click", function(e){
   pass = null;
   $("key").value = "";
   $("libTitle").textContent = "What's inside";
-  $("libLead").textContent = "All twenty-three games, grouped so you can find the right one fast.";
+  $("libLead").textContent = "Everything inside, grouped so you can find the right one fast.";
   $("libPill").textContent = "Members only";
   $("signout").style.display = "none";
   $("keepLink").style.display = "none";
@@ -680,7 +846,7 @@ renderGrid("locked");
 try {
   var saved = JSON.parse(sessionStorage.getItem(STORE + ":pass") || "null");
   if(saved && saved.data && saved.data.token && saved.data.expiresAt > Date.now()){
-    showLibrary(saved.data, saved.mode === "trial" ? "trial" : "key");
+    showLibrary(saved.data, saved.mode === "trial" ? "trial" : "key", false);
   }
 } catch(e) {}
 </script>
