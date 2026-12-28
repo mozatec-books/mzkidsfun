@@ -4,41 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Members — MZ Kids Fun</title>
+<meta name="description" content="The MZ Kids Fun members' library: 23 learning and play games in the browser. Try six hours free, or join for $3 a month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
-  .gate{max-width:640px;margin:0 auto}
-  .gate .card{background:var(--paper);border:2px solid rgba(25,26,74,.1);border-radius:20px;padding:22px;box-shadow:0 6px 0 rgba(25,26,74,.08)}
-  .gate label{display:block;font-weight:700;margin-bottom:8px;color:var(--indigo)}
-  .gate input[type=text]{width:100%;padding:14px 16px;font:inherit;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;border:2px solid rgba(25,26,74,.18);border-radius:14px;background:#fff}
-  .gate button{margin-top:14px;width:100%;padding:14px 18px;font:inherit;font-size:1.05rem;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 rgba(25,26,74,.35)}
-  .gate button[disabled]{opacity:.6;cursor:default;box-shadow:none}
-  .gate .msg{margin-top:14px;font-size:.98rem;min-height:1.2em}
-  .gate .msg.err{color:#b3261e}
-  .games{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:24px}
-  .games a{display:block;padding:16px 18px;background:var(--paper);border:2px solid rgba(25,26,74,.1);border-radius:16px;text-decoration:none;color:var(--indigo);font-weight:700;box-shadow:0 5px 0 rgba(25,26,74,.08)}
-  .games a:hover{border-color:var(--coral)}
-  .hidden{display:none}
-  .fine{font-size:.92rem;color:rgba(28,29,69,.75);margin-top:18px}
-  .trial{background:rgba(255,210,77,.28);border:2px dashed rgba(25,26,74,.22);border-radius:20px;padding:18px 20px;margin:0 0 26px}
-  .trial h2{margin:0 0 6px;font-size:1.2rem}
-  .trial p{margin:0 0 12px;font-size:.98rem}
-  .trial .row{display:flex;gap:10px;flex-wrap:wrap}
-  .trial input[type=email]{flex:1 1 220px;padding:13px 14px;font:inherit;border:2px solid rgba(25,26,74,.18);border-radius:14px;background:#fff}
-  .trial button{padding:13px 20px;font:inherit;font-weight:700;color:#fff;background:var(--coral);border:0;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 rgba(25,26,74,.25)}
-  .trial button[disabled]{opacity:.6;box-shadow:none;cursor:default}
-  .trial .msg{margin-top:10px;font-size:.95rem;min-height:1.2em}
-  .trial .msg.err{color:#b3261e}
-  .privacy{font-size:.86rem;color:rgba(28,29,69,.72);margin-top:10px}
-  .sub{background:var(--indigo);color:#fff;border-radius:22px;padding:22px 20px;margin:0 0 26px;text-align:center;box-shadow:0 6px 0 rgba(25,26,74,.18)}
-  .sub h2{margin:0 0 8px;font-size:1.35rem}
-  .sub p{margin:0 0 14px;font-size:.98rem;color:rgba(255,255,255,.93)}
-  .sub .btn{display:inline-block;padding:15px 26px;font-weight:700;font-size:1.05rem;color:var(--indigo);background:#FFD24D;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.28)}
-  .sub .btn:hover{background:#FFC61F}
-  .sub .small{margin:12px 0 0;font-size:.86rem;color:rgba(255,255,255,.82)}
-  .sub .small a{color:#fff}
+  html{scroll-behavior:smooth}
+  .hero--members{padding-bottom:0}
+  .hero--members h1{font-size:clamp(2.1rem,6vw,3.6rem)}
+  .hero--members .wave{margin-top:34px}
+  .anchor{scroll-margin-top:24px}
+  .access{padding:52px 0 8px;background:#fff7e8}
+  .access-grid{display:grid;gap:18px;grid-template-columns:1fr}
+  @media (min-width:760px){.access-grid{grid-template-columns:1fr 1fr}}
+  .panel{background:var(--paper);border:2px solid rgba(25,26,74,.1);border-radius:22px;padding:22px;box-shadow:0 6px 0 rgba(25,26,74,.07)}
+  .panel h2{margin:0 0 8px;font-size:1.3rem;color:var(--indigo)}
+  .panel p{margin:0 0 14px;font-size:.98rem;color:rgba(28,29,69,.86)}
+  .panel label{display:block;font-weight:700;margin:0 0 8px;color:var(--indigo);font-size:.95rem}
+  .panel input{width:100%;padding:14px 16px;font:inherit;font-size:1.02rem;border:2px solid rgba(25,26,74,.18);border-radius:14px;background:#fff}
+  .panel input[type=text]{letter-spacing:.06em;text-transform:uppercase}
+  .panel .go{margin-top:12px;width:100%;padding:14px 18px;font:inherit;font-size:1.02rem;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 rgba(25,26,74,.35);min-height:50px}
+  .panel .go[disabled]{opacity:.6;cursor:default;box-shadow:none}
+  .panel .msg{margin-top:12px;font-size:.95rem;min-height:1.2em}
+  .panel .msg.err{color:#b3261e}
+  .trial-panel{background:rgba(255,210,77,.24);border:2px dashed rgba(25,26,74,.22)}
+  .trial-panel .go{background:var(--coral);box-shadow:0 5px 0 rgba(25,26,74,.25)}
+  .sub-panel{background:linear-gradient(135deg,#22235f,#191a4a);border:0;color:#fff}
+  .sub-panel h2{color:#fff}
+  .sub-panel p{color:rgba(255,255,255,.92)}
+  .sub-panel .cta{display:block;text-align:center;padding:15px 22px;font-weight:700;font-size:1.05rem;color:#2a2000;background:var(--yellow);border-radius:999px;text-decoration:none;box-shadow:0 5px 0 #c99512;min-height:50px}
+  .sub-panel .small{margin:12px 0 0;font-size:.86rem;color:rgba(255,255,255,.8)}
+  .sub-panel .small a{color:#fff}
+  .privacy{font-size:.85rem;color:rgba(28,29,69,.72);margin:12px 0 0}
+  .libbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;font-size:.92rem;font-weight:700;background:rgba(25,26,74,.08);color:var(--indigo)}
+  .chip--live{background:var(--mint);color:#08301f}
+  .chip--over{background:#ffd9d1;color:#8a2b16}
+  .mcard{display:block;text-decoration:none;color:inherit}
+  .mcard--locked{cursor:pointer}
+  .mcard--locked .mcard__img{filter:saturate(.92)}
+  .mcard--play .mcard__lock{background:var(--mint);color:#06301f}
+  .mcard__title{font-family:'Baloo 2',sans-serif}
+  body.unlocked #access{display:none}
+  body.unlocked .hero-actions{display:none}
+  .libhead{margin-top:44px}
+  body.unlocked .libhead{margin-top:10px}
+  .chip--keep{background:var(--coral);color:#fff;text-decoration:none}
+  .cinema{padding:34px 0 6px;background:#fff7e8;overflow:hidden}
+  .cinema h2{margin:0 0 6px}
+  .cinema p.lead{margin:0 0 16px;color:rgba(28,29,69,.8)}
+  .cinema-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 2px 14px;scrollbar-width:none}
+  .cinema-track::-webkit-scrollbar{display:none}
+  .still{flex:0 0 80%;max-width:430px;scroll-snap-align:center;position:relative;border-radius:20px;overflow:hidden;box-shadow:0 10px 0 rgba(25,26,74,.08);margin:0}
+  .still img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;animation:ken 20s ease-in-out infinite alternate}
+  .still:nth-child(2) img{animation-duration:23s;animation-delay:-4s}
+  .still:nth-child(3) img{animation-duration:18s;animation-delay:-8s}
+  .still:nth-child(4) img{animation-duration:25s;animation-delay:-2s}
+  .still:nth-child(5) img{animation-duration:21s;animation-delay:-6s}
+  @keyframes ken{from{transform:scale(1.03) translate3d(-1.5%,0,0)}to{transform:scale(1.14) translate3d(2%,-1%,0)}}
+  .still figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 13px;color:#fff;font-weight:700;font-size:.98rem;background:linear-gradient(180deg,rgba(10,10,40,0),rgba(10,10,40,.82))}
+  .still:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(10,10,40,.28);pointer-events:none;border-radius:20px}
+  .help{margin:34px 0 10px}
+  .help h2{color:#fff;margin:0 0 10px}
+  .help p{color:rgba(255,255,255,.92);margin:0 0 18px;max-width:620px}
+  @media (prefers-reduced-motion:reduce){.still img{animation:none!important}}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120%);background:var(--indigo);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:50;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .7s cubic-bezier(.2,.7,.3,1) both}
+  .d1{animation-delay:.06s}.d2{animation-delay:.16s}.d3{animation-delay:.26s}.d4{animation-delay:.36s}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rise,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+    .toast{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -55,44 +97,88 @@
   </div>
 </header>
 
-<section>
-  <div class="wrap gate">
-    <section id="trialbox" class="trial">
-      <h2>Try the whole library free for 6 hours</h2>
-      <p>Enter your email and every game opens for six hours. No card, no sign-up.</p>
-      <div class="row">
-        <input id="trialEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
-        <button id="trialGo" type="button">Start the 6 hours</button>
-      </div>
-      <div id="trialMsg" class="msg" role="status" aria-live="polite"></div>
-      <p class="privacy">What we keep: a scrambled copy of your email, only so the six hours cannot be restarted with the same address. We do not email you, and we do not sell or share it. The six hours are checked on our server, so closing the page does not reset them.</p>
-    </section>
+<div class="hero hero--members">
+  <span class="sticker s1"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 28 30 3-23 20 7 30-26-15-26 15 7-30L8 37l30-3Z" fill="#ffd24d"/></svg></span>
+  <span class="sticker s4"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="40" rx="24" ry="30" fill="#ff6a4d"/><path d="M50 70l-6 8h12Z" fill="#c94a31"/><ellipse cx="40" cy="30" rx="6" ry="9" fill="#fffdf7" opacity=".35"/></svg></span>
+  <div class="wrap">
+    <span class="kicker rise">The members' library</span>
+    <h1 class="rise d1">Welcome to the<br><span class="pop">library.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 70 4, 150 3, 297 10" stroke="#ff6a4d" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
+    <p class="sub rise d2">Twenty-three games for children, opened right here in the browser. No downloads, no ads, nothing to install.</p>
+    <div class="hero-actions rise d3">
+      <a class="btn btn-primary" href="#trialbox">Try 6 hours free</a>
+      <a class="btn btn-ghost" href="#entry">I have a licence key</a>
+    </div>
+    <div class="hero-facts rise d4">
+      <span>23 games</span><span>Phone &amp; tablet friendly</span><span>New games added as they are finished</span>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff7e8" d="M0,42 C180,80 300,10 480,26 C660,42 780,80 960,58 C1140,36 1260,4 1440,26 L1440,70 L0,70 Z"/></svg>
+</div>
 
-    <section id="subscribe" class="sub">
-      <h2>Become a member</h2>
-      <p><strong>$3 a month.</strong> Cancel any time. If it is not right for you, write to us within 24 hours of your first payment and we refund it in full.</p>
-      <a class="btn" href="https://www.creem.io/product/prod_70JTOwZE56EkqRWy32NToG" target="_blank" rel="noopener">Subscribe for $3 a month</a>
-      <p class="small">Payment is handled by Creem, our payment provider. You get a licence key by email. See <a href="../privacy.html">Privacy</a> and <a href="../refunds.html">Refunds</a>.</p>
-    </section>
+<section class="access anchor" id="access">
+  <div class="wrap">
+    <div class="access-grid">
+      <section class="panel trial-panel reveal anchor" id="trialbox">
+        <h2>Try the whole library free for 6 hours</h2>
+        <p>Enter your email and every game opens for six hours. No card, no sign-up.</p>
+        <label for="trialEmail">Your email</label>
+        <input id="trialEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        <button class="go" id="trialGo" type="button">Start the 6 hours</button>
+        <div class="msg" id="trialMsg" role="status" aria-live="polite"></div>
+        <p class="privacy">What we keep: a scrambled copy of your email, only so the six hours cannot be restarted with the same address. We do not email you, and we do not sell or share it. The six hours are checked on our server, so closing the page does not reset them.</p>
+      </section>
 
-    <section id="entry">
-      <h1>The members' library</h1>
+      <section class="panel sub-panel reveal" id="subscribe">
+        <h2>Become a member</h2>
+        <p><strong>$3 a month.</strong> Cancel any time. If it is not right for you, write to us within 24 hours of your first payment and we refund it in full.</p>
+        <a class="cta" href="https://www.creem.io/product/prod_70JTOwZE56EkqRWy32NToG" target="_blank" rel="noopener">Subscribe for $3 a month</a>
+        <p class="small">Payment is handled by Creem, our payment provider. You get a licence key by email. See <a href="../privacy.html">Privacy</a> and <a href="../refunds.html">Refunds</a>.</p>
+      </section>
+    </div>
+
+    <section class="panel reveal anchor" id="entry" style="margin-top:18px">
+      <h2>Already a member?</h2>
       <p>Enter the licence key from your Creem receipt to open the games. One key works on two devices.</p>
-      <div class="card">
-        <label for="key">Licence key</label>
-        <input id="key" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHIJ-KLMNO-PQRST-UVWXY">
-        <button id="go" type="button">Open the library</button>
-        <div id="msg" class="msg" role="status" aria-live="polite"></div>
-      </div>
-      <p class="fine">No key yet? Subscribe above, or try the six hours free. Questions go to <a href="mailto:hello@mzkidsfun.com">hello@mzkidsfun.com</a>.</p>
+      <label for="key">Licence key</label>
+      <input id="key" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHIJ-KLMNO-PQRST-UVWXY">
+      <button class="go" id="go" type="button">Open the library</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <p class="privacy">No key yet? Start the six free hours above, or write to <a href="mailto:hello@mzkidsfun.com">hello@mzkidsfun.com</a>.</p>
     </section>
+  </div>
+</section>
 
-    <section id="library" class="hidden">
-      <h1>Your games</h1>
-      <p>Tap a game to play. Your pass lasts 30 minutes, then the key is checked again.</p>
-      <div id="games" class="games"></div>
-      <p class="fine"><a href="#" id="signout">Use a different key</a></p>
-    </section>
+<section class="cinema">
+  <div class="wrap">
+    <h2>Scenes from inside</h2>
+    <p class="lead">Every game is a little film your child plays. Here is how a few of them look.</p>
+  </div>
+  <div class="wrap">
+    <div class="cinema-track" id="cinemaTrack"></div>
+  </div>
+</section>
+
+<section class="members anchor" id="library">
+  <div class="wrap">
+    <div class="sec-head libhead">
+      <div>
+        <h2 id="libTitle">What's inside</h2>
+        <p class="lead" id="libLead">All twenty-three games, grouped so you can find the right one fast.</p>
+      </div>
+      <span class="pill-tag" id="libPill">Members only</span>
+    </div>
+    <div class="libbar">
+      <span class="chip" id="statusChip">Locked — start the free six hours to open every game</span>
+      <a class="chip chip--keep" id="keepLink" href="https://www.creem.io/product/prod_70JTOwZE56EkqRWy32NToG" target="_blank" rel="noopener" style="display:none">Keep it — $3 a month</a>
+      <a class="chip" href="#" id="signout" style="display:none">Use a different key</a>
+    </div>
+    <div id="libRoot"></div>
+
+    <div class="band help">
+      <h2>Something not right?</h2>
+      <p>If a game will not open, a key does not work, or you want your money back, write to us at hello@mzkidsfun.com. A real person answers, usually the same day.</p>
+      <a class="btn btn-primary" href="mailto:hello@mzkidsfun.com?subject=Help%20with%20the%20members%27%20library">Email hello@mzkidsfun.com</a>
+    </div>
   </div>
 </section>
 
@@ -108,9 +194,15 @@
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+var GAMES = [{"id":"recess-rush","title":"Recess Rush","cat":"Fun","poster":"../assets/posters/recess-rush.webp"},{"id":"little-sky-lab","title":"Little Sky Lab","cat":"Fun","poster":"../assets/posters/little-sky-lab.webp"},{"id":"snowlight-express","title":"Snowlight Express","cat":"Fun","poster":"../assets/posters/snowlight-express.webp"},{"id":"temple-three-gates","title":"Temple of Light: Three Gates","cat":"Fun","poster":"../assets/posters/temple-three-gates.webp"},{"id":"oceans-whale-game","title":"Ocean’s Whale: The Treasure Quest","cat":"Fun","poster":"../assets/posters/oceans-whale-game.webp"},{"id":"ride-learn-3d","title":"Ride & Learn 3D","cat":"Fun","poster":"../assets/posters/ride-learn-3d.webp"},{"id":"hinds-windmill","title":"Hind’s Windmill","cat":"Learning","poster":"../assets/posters/hinds-windmill.webp"},{"id":"happy-number-stars","title":"Happy Number Stars","cat":"Learning","poster":"../assets/posters/happy-number-stars.webp"},{"id":"harbor-balance","title":"Harbor Balance","cat":"Learning","poster":"../assets/posters/harbor-balance.webp"},{"id":"sound-garden","title":"Sound Garden","cat":"Learning","poster":"../assets/posters/sound-garden.webp"},{"id":"seed-seasons","title":"Seed Seasons","cat":"Learning","poster":"../assets/posters/seed-seasons.webp"},{"id":"measuring-market","title":"Measuring Market","cat":"Learning","poster":"../assets/posters/measuring-market.webp"},{"id":"echo-courtyard","title":"Echo Courtyard","cat":"Learning","poster":"../assets/posters/echo-courtyard.webp"},{"id":"paper-bridge","title":"Paper Bridge Lab","cat":"Learning","poster":"../assets/posters/paper-bridge.webp"},{"id":"magic-train-adventure","title":"MZ Magic Train Adventure","cat":"Learning","poster":"../assets/posters/magic-train-adventure.webp"},{"id":"shape-parade","title":"Shape Parade","cat":"Learning","poster":"../assets/posters/shape-parade.webp"},{"id":"lantern-workshop","title":"Lantern Workshop","cat":"Create & think","poster":"../assets/posters/lantern-workshop.webp"},{"id":"pattern-loom","title":"Pattern Loom","cat":"Create & think","poster":"../assets/posters/pattern-loom.webp"},{"id":"creature-footprints","title":"Creature Footprints","cat":"Create & think","poster":"../assets/posters/creature-footprints.webp"},{"id":"parcel-coordinates","title":"Parcel Coordinates","cat":"Create & think","poster":"../assets/posters/parcel-coordinates.webp"},{"id":"shadow-theatre","title":"Shadow Theatre","cat":"Create & think","poster":"../assets/posters/shadow-theatre.webp"},{"id":"story-switchboard","title":"Story Switchboard","cat":"Create & think","poster":"../assets/posters/story-switchboard.webp"},{"id":"moon-bridge","title":"Moon Bridge","cat":"Create & think","poster":"../assets/posters/moon-bridge.webp"}];
 var GATE = "https://mz-members-gate.mzhse82.workers.dev";
 var STORE = "mz-members";
+var GROUPS = ["Fun", "Learning", "Create & think"];
+var pass = null;
+var ticker = null;
 
 function $(id){ return document.getElementById(id); }
 
@@ -124,27 +216,101 @@ function deviceId(){
   return id;
 }
 
-function say(text, isError){
-  var el = $("msg");
-  el.textContent = text || "";
-  el.className = "msg" + (isError ? " err" : "");
+function toast(text){
+  var el = $("toast");
+  el.textContent = text;
+  el.classList.add("show");
+  setTimeout(function(){ el.classList.remove("show"); }, 4200);
 }
 
-function showLibrary(data){
-  var box = $("games");
-  box.innerHTML = "";
-  (data.games || []).forEach(function(g){
-    var a = document.createElement("a");
-    a.href = GATE + "/g/" + g.id + "?t=" + encodeURIComponent(data.token);
-    a.textContent = g.title;
-    a.target = "_blank";
-    a.rel = "noopener";
-    box.appendChild(a);
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function card(g, mode, token){
+  var href = mode === "play"
+    ? GATE + "/g/" + g.id + "?t=" + encodeURIComponent(token)
+    : "#trialbox";
+  var badge = mode === "play"
+    ? '<span class="mcard__lock">Play</span>'
+    : '<span class="mcard__lock"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="10.5" rx="3" fill="currentColor"/></svg> Members</span>';
+  var attrs = mode === "play" ? ' target="_blank" rel="noopener"' : '';
+  return '<a class="mcard mcard--' + mode + '" href="' + href + '"' + attrs + '>' +
+    '<div class="mcard__art"><img class="mcard__img" src="' + esc(g.poster) + '" alt="" width="400" height="250" loading="lazy" decoding="async">' + badge + '</div>' +
+    '<div class="mcard__body"><h4 class="mcard__title">' + esc(g.title) + '</h4><span class="mcard__cat">' + esc(g.cat) + '</span></div>' +
+    '</a>';
+}
+
+function renderGrid(mode, token){
+  var html = "";
+  GROUPS.forEach(function(group){
+    var list = GAMES.filter(function(g){ return g.cat === group; });
+    if(!list.length) return;
+    html += '<h3 class="mgroup">' + esc(group) + '<span>' + list.length + '</span></h3><div class="mgrid">';
+    list.forEach(function(g){ html += card(g, mode, token); });
+    html += '</div>';
   });
-  $("entry").classList.add("hidden");
-  $("trialbox").classList.add("hidden");
-  $("subscribe").classList.add("hidden");
-  $("library").classList.remove("hidden");
+  $("libRoot").innerHTML = html;
+  observeCards();
+}
+
+function observeCards(){
+  // Cards animate in as they are rendered. No visibility is gated on an
+  // observer, so a card can never stay hidden if the observer never fires.
+  Array.prototype.forEach.call(document.querySelectorAll(".mcard"), function(c, i){
+    c.classList.add("rise");
+    c.style.animationDelay = Math.min(i % 6, 5) * 55 + "ms";
+  });
+}
+
+function chip(text, cls){
+  var el = $("statusChip");
+  el.textContent = text;
+  el.className = "chip" + (cls ? " " + cls : "");
+}
+
+function fmtLeft(ms){
+  if(ms <= 0) return "0m";
+  var m = Math.floor(ms / 60000);
+  var h = Math.floor(m / 60);
+  m = m % 60;
+  return h > 0 ? h + "h " + m + "m" : m + "m";
+}
+
+function startTicker(expiresAt){
+  if(ticker) clearInterval(ticker);
+  function paint(){
+    var left = expiresAt - Date.now();
+    if(left <= 0){
+      clearInterval(ticker); ticker = null;
+      chip("Your six free hours have ended — subscribe for $3 a month to keep playing", "chip--over");
+      document.body.classList.remove("unlocked");
+      $("keepLink").style.display = "none";
+      $("signout").style.display = "none";
+      return;
+    }
+    chip("Trial running — " + fmtLeft(left) + " left", "chip--live");
+  }
+  paint();
+  ticker = setInterval(paint, 30000);
+}
+
+function showLibrary(data, mode){
+  pass = data;
+  renderGrid("play", data.token);
+  $("libTitle").textContent = "Your games";
+  $("libLead").textContent = "Tap a game to play. Your pass lasts 30 minutes, then the key is checked again.";
+  $("libPill").textContent = GAMES.length + " unlocked";
+  $("libPill").classList.remove("pill-tag--soon");
+  $("signout").style.display = "";
+  document.body.classList.add("unlocked");
+  $("keepLink").style.display = mode === "trial" ? "" : "none";
+  if(mode === "trial" && data.expiresAt){
+    startTicker(data.expiresAt);
+  } else {
+    if(ticker){ clearInterval(ticker); ticker = null; }
+    chip("Membership active — all " + GAMES.length + " games open", "chip--live");
+  }
+  toast(mode === "trial" ? "You're in — every game is open for six hours" : "You're in — the whole library is open");
+  try { $("library").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e) {}
 }
 
 function reasonText(reason){
@@ -162,6 +328,12 @@ function reasonText(reason){
   }
 }
 
+function say(text, isError){
+  var el = $("msg");
+  el.textContent = text || "";
+  el.className = "msg" + (isError ? " err" : "");
+}
+
 function unlock(){
   var key = $("key").value.trim();
   if(!key){ say("Type your key first.", true); return; }
@@ -175,9 +347,9 @@ function unlock(){
     return res.json().then(function(data){ return { ok: res.ok, data: data }; });
   }).then(function(r){
     if(r.ok && r.data.ok){
-      try { sessionStorage.setItem(STORE + ":pass", JSON.stringify(r.data)); } catch(e) {}
+      try { sessionStorage.setItem(STORE + ":pass", JSON.stringify({ data: r.data, mode: "key" })); } catch(e) {}
       say("");
-      showLibrary(r.data);
+      showLibrary(r.data, "key");
     } else {
       say(reasonText(r.data.reason), true);
     }
@@ -216,8 +388,7 @@ function startTrial(){
   }).then(function(r){
     if(r.ok && r.data.ok){
       trialSay("");
-      showLibrary(r.data);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showLibrary(r.data, "trial");
     } else {
       trialSay(trialReason(r.data.reason), true);
     }
@@ -235,17 +406,54 @@ $("key").addEventListener("keydown", function(e){ if(e.key === "Enter") unlock()
 $("signout").addEventListener("click", function(e){
   e.preventDefault();
   try { sessionStorage.removeItem(STORE + ":pass"); } catch(err) {}
+  if(ticker){ clearInterval(ticker); ticker = null; }
+  pass = null;
   $("key").value = "";
-  $("library").classList.add("hidden");
-  $("entry").classList.remove("hidden");
-  $("trialbox").classList.remove("hidden");
-  $("subscribe").classList.remove("hidden");
-  say("");
+  $("libTitle").textContent = "What's inside";
+  $("libLead").textContent = "All twenty-three games, grouped so you can find the right one fast.";
+  $("libPill").textContent = "Members only";
+  $("signout").style.display = "none";
+  $("keepLink").style.display = "none";
+  document.body.classList.remove("unlocked");
+  chip("Locked — start the free six hours to open every game");
+  renderGrid("locked");
+  say(""); trialSay("");
 });
+
+// Sections fade in as they arrive.
+(function(){
+  var els = document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(els, function(e){ e.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+  Array.prototype.forEach.call(els, function(e){ io.observe(e); });
+  // If the observer never fires (very old browser, odd embedding), show them anyway.
+  setTimeout(function(){
+    Array.prototype.forEach.call(els, function(e){ e.classList.add("in"); });
+  }, 2500);
+})();
+
+function renderCinema(){
+  var picks = GAMES.slice(0, 5);
+  $("cinemaTrack").innerHTML = picks.map(function(g){
+    return '<figure class="still"><img src="' + esc(g.poster) + '" alt="" width="430" height="269" loading="lazy" decoding="async"><figcaption>' + esc(g.title) + '</figcaption></figure>';
+  }).join("");
+}
+
+renderCinema();
+renderGrid("locked");
 
 try {
   var saved = JSON.parse(sessionStorage.getItem(STORE + ":pass") || "null");
-  if(saved && saved.token && saved.expiresAt > Date.now()) showLibrary(saved);
+  if(saved && saved.data && saved.data.token && saved.data.expiresAt > Date.now()){
+    showLibrary(saved.data, saved.mode === "trial" ? "trial" : "key");
+  }
 } catch(e) {}
 </script>
 <script data-goatcounter="https://mzbooks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
