@@ -37,6 +37,10 @@
   background:var(--yellow);color:#2a2000;box-shadow:0 4px 0 #c99512;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .entry-row button:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c99512}
 .entry-row button:active{transform:translateY(2px);box-shadow:0 1px 0 #c99512}
+.consent{display:grid !important;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;margin:12px 0 0;
+  font-size:.9rem !important;font-weight:400 !important;color:#3c3e68;cursor:pointer;line-height:1.35;max-width:100%}
+.consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#191a4a}
+.consent span{font-weight:400}
 .entry-note{font-size:.85rem;color:#6b6d92;margin:12px 0 0}
 .memberlink{display:inline-block;margin:20px 0 6px;font-weight:600;color:var(--indigo);font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:470px){.entry-row button{flex:1 1 100%}}
@@ -83,7 +87,8 @@
         <input id="entryEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
         <button type="submit">Open the library</button>
       </div>
-      <p class="entry-note">Only for your trial and your licence. No marketing.</p>
+      <label class="consent"><input type="checkbox" name="news" value="1"> <span>Send me MZ gifts and news. You can unsubscribe at any time.</span></label>
+      <p class="entry-note">We keep your email to open your trial. Marketing only if you tick the box.</p>
     </form>
     <a class="memberlink" href="members/index.html">Already have a licence? Open the library &rarr;</a>
     </div>
