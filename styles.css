@@ -193,3 +193,5 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 .band .mband-note{font-size:1rem;opacity:.85;margin:0 0 22px}
 .band .mband-note a{color:#ffe07a}
 .pill-tag--soon{background:#ffe07a;border-color:#ffe07a;color:#191a4a;transform:rotate(-2deg);display:inline-block;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.band .mband-guarantee{margin:0 0 14px;font-weight:700;color:#ffe07a}
+.band .mband-guarantee a{color:#ffe07a;text-decoration:underline}
