@@ -90,10 +90,14 @@
       linear-gradient(180deg,#3b3170 0%,#2b2459 55%,#241f4d 100%)}
   #shelfView.on{display:block}
   .shelf-top{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 14px 10px;color:#fff;position:sticky;top:0;background:linear-gradient(180deg,rgba(59,49,112,.98),rgba(59,49,112,.82));backdrop-filter:blur(6px);z-index:3}
+  #shelfView .shelf3d{position:fixed;inset:0;z-index:1;background:#3f2d63}
+  #shelfView .shelf3d iframe{display:block;width:100%;height:100%;border:0}
+  #shelfView .shelf-body{position:relative;z-index:0}
+  #shelfView.has3d .shelf-body{display:none}
   .shelf-top .close{background:rgba(255,255,255,.16);color:#fff}
   .shelf-top img{width:34px;height:34px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.25)}
   .shelf-top .name{font-family:'Baloo 2',sans-serif;font-weight:800;letter-spacing:1px;font-size:1.02rem}
-  .shelf-top .close{margin-left:auto;border:0;background:rgba(74,47,26,.12);color:#4a2f1a;font:inherit;font-weight:700;
+  .shelf-top .close{margin-left:auto;border:0;background:#fffdf7;color:#2b2350;box-shadow:0 2px 8px rgba(0,0,0,.25);font:inherit;font-weight:700;
     border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
   .unit{margin:4px 10px 14px;border-radius:10px;background:linear-gradient(180deg,#a4703f,#7d5230 70%,#6b4527);
     box-shadow:0 10px 18px rgba(60,35,15,.28),inset 0 1px 0 rgba(255,255,255,.18);padding:12px 12px 14px;position:relative}
@@ -298,6 +302,8 @@
 
 <div id="shelfView" aria-label="MZ Kids bookshelf">
   <div class="shelf-top"><img src="../logo.jpg" alt=""><span class="name">MZ KIDS BOOKSHELF</span><button class="close" id="shelfClose" type="button">Account</button></div>
+  <div class="shelf3d" id="shelf3d"><iframe id="shelf3dFrame" title="MZ Kids bookshelf" scrolling="no" allow="fullscreen"></iframe></div>
+  <div class="shelf-body">
 
   <div class="unit"><div class="grain"></div><div class="clock"></div>
     <div class="row">
@@ -337,6 +343,7 @@
     </div>
   </div>
   <div style="height:26px"></div>
+  </div><!-- /shelf-body -->
 </div>
 
 <div class="sheet" id="sheet" aria-live="polite">
@@ -600,7 +607,24 @@ function renderCinema(){
 }
 
 
-function openShelf(){ document.getElementById("shelfView").classList.add("on"); }
+var shelf3dReady=false;
+function openShelf(){
+  var v=document.getElementById("shelfView"); v.classList.add("on");
+  var f=document.getElementById("shelf3dFrame");
+  if(!f.getAttribute("src")){ v.classList.add("has3d"); f.src="shelf.html?v=1"; }
+  setTimeout(function(){ if(!shelf3dReady) v.classList.remove("has3d"); },9000);
+}
+window.addEventListener("message", function(e){
+  if(!e.data||typeof e.data!=="object") return;
+  if(e.data.type==="mz-shelf-ready"){ shelf3dReady=true; document.getElementById("shelfView").classList.add("has3d"); return; }
+  if(e.data.type!=="mz-shelf-box") return;
+  var map={learning:"learning",stories:"stories",civilizations:"hold",calm:"calm",skills:"skills",learningGames:"learninggames",funGames:"fungames",cinema:"cinema",frame:"draw",gift:"keep",fish:"fish",clock:"clock",contact:"contact"};
+  var k=map[e.data.box]||e.data.box;
+  if(k==="contact"){ location.href="mailto:hello@mzkidsfun.com?subject=Help%20with%20the%20members%27%20library"; return; }
+  if(k==="fish"){ say("The fish keep the library company. The games are on the shelves."); return; }
+  if(k==="clock"){ say("It is always story time here."); return; }
+  openBox(k);
+});
 function closeShelf(){ document.getElementById("shelfView").classList.remove("on"); }
 document.getElementById("shelfClose").addEventListener("click", function(){ closeShelf(); window.scrollTo({top:0,behavior:"smooth"}); });
 document.getElementById("sheetClose").addEventListener("click", function(){ document.getElementById("sheet").classList.remove("on"); });
