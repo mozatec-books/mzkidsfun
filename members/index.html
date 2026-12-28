@@ -534,6 +534,12 @@ function trialReason(reason){
   }
 }
 
+(function(){
+  try{
+    var m=/[?&]email=([^&]+)/.exec(location.search);
+    if(m){ var v=decodeURIComponent(m[1].replace(/\+/g," ")); var f=document.getElementById("trialEmail"); if(f&&!f.value){ f.value=v; var b=document.getElementById("trialGo"); if(b) b.focus({preventScroll:true}); } }
+  }catch(e){}
+})();
 function startTrial(){
   var email = $("trialEmail").value.trim();
   if(!email){ trialSay("Type your email first.", true); return; }
