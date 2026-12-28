@@ -832,6 +832,13 @@ function startTrial(){
   }).then(function(r){
     if(r.ok && r.data.ok){
       trialSay("");
+      try {
+        fetch("https://mz-library.mzhse82.workers.dev/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, news: !!(document.getElementById("trialNews") && document.getElementById("trialNews").checked) })
+        }).catch(function(){});
+      } catch(e) {}
       showLibrary(r.data, "trial", true);
     } else {
       trialSay(trialReason(r.data.reason), true);
