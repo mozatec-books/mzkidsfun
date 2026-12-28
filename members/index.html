@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Members — MZ Kids Fun</title>
-<meta name="description" content="The MZ Kids Fun members' library: learning and play games in the browser. Try six hours free, or join for $3 a month.">
+<meta name="description" content="The MZ Kids Fun members' library: picture books with narration, story films and play games in the browser. Try six hours free, or join for $3 a month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -293,7 +293,7 @@
   <div class="wrap">
     <span class="kicker rise">The members' library</span>
     <h1 class="rise d1">Welcome to the<br><span class="pop">library.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 70 4, 150 3, 297 10" stroke="#ff6a4d" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
-    <p class="sub rise d2">Games for children, opened right here in the browser. No downloads, no ads, nothing to install.</p>
+    <p class="sub rise d2">Books, films and games for children, opened right here in the browser. No downloads, no ads, nothing to install.</p>
     <div class="hero-actions rise d3">
       <a class="btn btn-primary" href="#trialbox">Try 6 hours free</a>
       <a class="btn btn-ghost" href="#entry">I have a licence key</a>
@@ -310,7 +310,7 @@
     <div class="access-grid">
       <section class="panel trial-panel reveal anchor" id="trialbox">
         <h2>Try the whole library free for 6 hours</h2>
-        <p>Enter your email and every game opens for six hours. No card, no sign-up.</p>
+        <p>Enter your email and everything opens for six hours. No card, no sign-up.</p>
         <label for="trialEmail">Your email</label>
         <input id="trialEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
         <label class="consent" for="trialNews"><input type="checkbox" id="trialNews"> <span>Send me MZ gifts and news. Offers go only to people who tick this box, and you can unsubscribe at any time.</span></label>
@@ -329,7 +329,7 @@
 
     <section class="panel reveal anchor" id="entry" style="margin-top:18px">
       <h2>Already a member?</h2>
-      <p>Enter the licence key from your Creem receipt to open the games. One key works on two devices.</p>
+      <p>Enter the licence key from your Creem receipt to open the library. One key works on two devices.</p>
       <label for="key">Licence key</label>
       <input id="key" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHIJ-KLMNO-PQRST-UVWXY">
       <button class="go" id="go" type="button">Open the library</button>
@@ -359,7 +359,7 @@
       <span class="pill-tag" id="libPill">Members only</span>
     </div>
     <div class="libbar">
-      <span class="chip" id="statusChip">Locked — start the free six hours to open every game</span>
+      <span class="chip" id="statusChip">Locked — start the free six hours to open the library</span>
       <a class="chip chip--keep" id="keepLink" href="https://www.creem.io/product/prod_70JTOwZE56EkqRWy32NToG" target="_blank" rel="noopener" style="display:none">Keep it — $3 a month</a>
       <a class="chip" href="#" id="signout" style="display:none">Use a different key</a>
     </div>
@@ -367,7 +367,7 @@
 
     <div class="band help">
       <h2>Something not right?</h2>
-      <p>If a game will not open, a key does not work, or you want your money back, write to us at hello@mzkidsfun.com. A real person answers, usually the same day.</p>
+      <p>If something will not open, a key does not work, or you want your money back, write to us at hello@mzkidsfun.com. A real person answers, usually the same day.</p>
       <a class="btn btn-primary" href="mailto:hello@mzkidsfun.com?subject=Help%20with%20the%20members%27%20library">Email hello@mzkidsfun.com</a>
     </div>
   </div>
@@ -586,7 +586,7 @@ function showLibrary(data, mode, welcome){
       if(ticker){ clearInterval(ticker); ticker = null; }
       chip("Membership active — the whole library is open", "chip--live");
     }
-    toast(mode === "trial" ? "You're in — every game is open for six hours" : "You're in — the whole library is open");
+    toast(mode === "trial" ? "You're in — everything is open for six hours" : "You're in — the whole library is open");
     try { $("library").scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e) {}
     if(box){ setTimeout(function(){ try { openBox(box); } catch(e) {} }, 260); }
   }
@@ -893,7 +893,7 @@ $("signout").addEventListener("click", function(e){
   $("signout").style.display = "none";
   $("keepLink").style.display = "none";
   document.body.classList.remove("unlocked");
-  chip("Locked — start the free six hours to open every game");
+  chip("Locked — start the free six hours to open the library");
   renderGrid("locked");
   say(""); trialSay("");
 });
