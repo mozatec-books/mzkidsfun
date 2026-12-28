@@ -924,6 +924,7 @@ var BOXES = {
 };
 
 function openBox(key){
+  if(key === "map"){ openMap(); return; }
   var box = BOXES[key]; if(!box) return;
   document.getElementById("sheetTitle").textContent = box.title;
   document.getElementById("sheetSub").textContent = box.sub;
