@@ -621,7 +621,7 @@ window.addEventListener("message", function(e){
   var map={learning:"learning",stories:"stories",civilizations:"hold",calm:"calm",skills:"skills",learningGames:"learninggames",funGames:"fungames",cinema:"cinema",frame:"draw",gift:"keep",fish:"fish",clock:"clock",contact:"contact"};
   var k=map[e.data.box]||e.data.box;
   if(k==="contact"){ location.href="mailto:hello@mzkidsfun.com?subject=Help%20with%20the%20members%27%20library"; return; }
-  if(k==="fish"){ say("The fish keep the library company. The games are on the shelves."); return; }
+  if(k==="fish"){ k="keep"; }
   if(k==="clock"){ say("It is always story time here."); return; }
   openBox(k);
 });
@@ -634,10 +634,10 @@ var BOXES = {
   learninggames: { title: "Learning games", sub: "Everything that teaches something.", filter: function(g){ return g.cat === "Learning"; } },
   fungames:      { title: "Just-for-fun games", sub: "No lesson, just play.", filter: function(g){ return g.cat === "Fun"; } },
   skills:        { title: "Other skills", sub: "Making, building and thinking games.", filter: function(g){ return g.cat === "Create & think"; } },
-  stories:       { title: "Standalone stories", sub: "The story shelves are being checked before they open here. Nothing is hidden from you: the books are simply not cleared for the library yet.", filter: null },
-  hold:          { title: "Civilizations", sub: "This shelf is on hold while the civilization stories are finished.", filter: null },
-  calm:          { title: "Calm & focus", sub: "This shelf is not open yet.", filter: null },
-  cinema:        { title: "Story cinema", sub: "The cinema screen is playing a preview of the games. The films themselves are still being checked, so they are not in the library yet.", filter: null },
+  stories:       { title: "Standalone stories", sub: "These stories are approved. The reader is being set up on this site; each book opens here as soon as it is ready.", filter: null },
+  hold:          { title: "Civilizations", sub: "This shelf is on hold while the civilization stories are finished. Nothing is hidden from you.", filter: null },
+  calm:          { title: "Calm & focus", sub: "The Calm Breath story is approved. The reader is being set up on this site and this shelf opens as soon as it is ready.", filter: null },
+  cinema:        { title: "Story cinema", sub: "The films are approved and being prepared for the player here. Until then the screen plays the story scenes.", filter: null },
   draw:          { title: "Draw yourself", sub: "Not open yet.", filter: null }
 };
 
