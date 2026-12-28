@@ -118,6 +118,20 @@
     setTimeout(function(){ try { el.focus({preventScroll:true}); } catch(e) { el.focus(); } }, 260);
   });
 </script>
+<script>
+(function(){
+  var f = document.querySelector('.entry-form');
+  if(!f) return;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var el = document.getElementById('entryEmail');
+    var em = el ? el.value.trim() : '';
+    var cb = f.querySelector('.consent input');
+    try { sessionStorage.setItem('mz-entry', JSON.stringify({ email: em, news: !!(cb && cb.checked) })); } catch(err) {}
+    location.href = 'members/index.html';
+  });
+})();
+</script>
 <script data-goatcounter="https://mzbooks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
