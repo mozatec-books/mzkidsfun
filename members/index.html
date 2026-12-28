@@ -784,9 +784,10 @@ function unlock(){
     return res.json().then(function(data){ return { ok: res.ok, data: data }; });
   }).then(function(r){
     if(r.ok && r.data.ok){
-      try { sessionStorage.setItem(STORE + ":pass", JSON.stringify({ data: r.data, mode: "key" })); } catch(e) {}
+      try { sessionStorage.setItem(STORE + ":pass", JSON.stringify({ data: r.data, mode: "key" })); sessionStorage.setItem(STORE + ":key", key); } catch(e) {}
       say("");
       showLibrary(r.data, "key", true);
+      startRenew(key);
     } else {
       say(reasonText(r.data.reason), true);
     }
@@ -797,6 +798,31 @@ function unlock(){
   });
 }
 
+var renewTimer = null;
+function startRenew(key){
+  if(renewTimer){ clearInterval(renewTimer); }
+  renewTimer = setInterval(function(){ silentUnlock(key); }, 20 * 60 * 1000);
+}
+function silentUnlock(key){
+  if(!key) return;
+  fetch(GATE + "/api/unlock", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ key: key, deviceId: deviceId() })
+  }).then(function(res){
+    return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+  }).then(function(r){
+    if(r.ok && r.data.ok){
+      try { sessionStorage.setItem(STORE + ":pass", JSON.stringify({ data: r.data, mode: "key" })); } catch(e) {}
+      showLibrary(r.data, "key", false);
+    } else {
+      if(renewTimer){ clearInterval(renewTimer); renewTimer = null; }
+      chip("Your membership is not active — " + reasonText(r.data.reason), "chip--over");
+      document.body.classList.remove("unlocked");
+      pass = null;
+    }
+  }).catch(function(){});
+}
 function trialSay(text, isError){
   var el = $("trialMsg");
   el.textContent = text || "";
@@ -856,8 +882,9 @@ $("go").addEventListener("click", unlock);
 $("key").addEventListener("keydown", function(e){ if(e.key === "Enter") unlock(); });
 $("signout").addEventListener("click", function(e){
   e.preventDefault();
-  try { sessionStorage.removeItem(STORE + ":pass"); } catch(err) {}
+  try { sessionStorage.removeItem(STORE + ":pass"); sessionStorage.removeItem(STORE + ":key"); } catch(err) {}
   if(ticker){ clearInterval(ticker); ticker = null; }
+  if(renewTimer){ clearInterval(renewTimer); renewTimer = null; }
   pass = null;
   $("key").value = "";
   $("libTitle").textContent = "What's inside";
@@ -1021,6 +1048,12 @@ try {
   var saved = JSON.parse(sessionStorage.getItem(STORE + ":pass") || "null");
   if(saved && saved.data && saved.data.token && saved.data.expiresAt > Date.now()){
     showLibrary(saved.data, saved.mode === "trial" ? "trial" : "key", false);
+    if(saved.mode !== "trial"){
+      var keptKey = sessionStorage.getItem(STORE + ":key") || "";
+      if(keptKey){ startRenew(keptKey); silentUnlock(keptKey); }
+    }
+  } else if(sessionStorage.getItem(STORE + ":key")){
+    silentUnlock(sessionStorage.getItem(STORE + ":key"));
   }
 } catch(e) {}
 </script>
