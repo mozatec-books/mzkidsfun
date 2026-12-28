@@ -24,7 +24,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="refunds.html">Refunds</a>
-      <a class="nav-cta" href="#games">Play now</a>
+      <a class="nav-cta" href="#games">Open the library</a>
     </nav>
   </div>
 </header>
@@ -36,15 +36,15 @@
   <span class="sticker s4"><svg viewBox="0 0 100 100" class="deco" aria-hidden="true"><ellipse cx="50" cy="40" rx="24" ry="30" fill="#ff6a4d"/><path d="M50 70l-6 8h12Z" fill="#c94a31"/><path d="M50 78c8 8-6 12 2 20" stroke="#fffdf7" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="30" rx="6" ry="9" fill="#fffdf7" opacity=".35"/></svg></span>
   <span class="sticker s5"><svg viewBox="0 0 100 100" class="deco" aria-hidden="true"><path d="M50 6l12 28 30 3-23 20 7 30-26-15-26 15 7-30L8 37l30-3Z" fill="#ffd24d"/></svg></span>
   <div class="wrap">
-    <span class="kicker">Seven little games, one happy browser tab</span>
+    <span class="kicker">The MZ Kids library · 23 games and stories</span>
     <h1>Play. Learn.<br><span class="pop">Smile.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 70 4, 150 3, 297 10" stroke="#ff6a4d" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
     <p class="sub">Letters, numbers, colours, shapes and matching — wrapped in games small children can pick up in seconds.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#games">Start playing →</a>
+      <a class="btn btn-primary" href="#games">Open the library →</a>
       <a class="btn btn-ghost" href="#how">How it works</a>
     </div>
     <div class="hero-facts">
-      <span>No download</span><span>No sign-up</span><span>No ads</span><span>Phone &amp; tablet friendly</span>
+      <span>No download</span><span>Nothing to install</span><span>No ads</span><span>Phone &amp; tablet friendly</span>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff7e8" d="M0,42 C180,80 300,10 480,26 C660,42 780,80 960,58 C1140,36 1260,4 1440,26 L1440,70 L0,70 Z"/></svg>
@@ -57,6 +57,7 @@
   </div>
 </div>
 
+<!--
 <section id="games">
   <div class="wrap">
     <div class="sec-head">
@@ -126,6 +127,35 @@
     </div>
   </div>
 </section>
+-->
+
+<!-- Outside game links are closed (his instruction, 28 Dec): from outside the library shows
+     its look, the trial/subscription facts and an email field only. The game cards below are
+     kept commented out, nothing deleted, so this is easy to undo. -->
+<span id="games" aria-hidden="true"></span>
+<section id="library-entry">
+  <div class="wrap">
+    <div class="entry-card">
+      <img class="entry-logo" src="logo.jpg" alt="MZ Kids Fun" width="72" height="72">
+      <h2>The MZ Kids library</h2>
+      <p class="entry-lead">Twenty-three games and read-along stories for children, inside one wooden bookshelf. No downloads, no ads.</p>
+      <ul class="entry-facts">
+        <li><b>6 hours free</b> to try the whole library</li>
+        <li>Then <b>$3 a month</b>, cancel any time</li>
+        <li><b>24-hour refund</b> on your first payment</li>
+      </ul>
+      <form class="entry-form" action="members/index.html" method="get">
+        <label for="entryEmail">Your email opens the library</label>
+        <div class="entry-row">
+          <input id="entryEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit">Open the library</button>
+        </div>
+      </form>
+      <p class="entry-note">We only use your email to open your trial and to send your licence. No marketing.</p>
+    </div>
+  </div>
+</section>
+
 
 
 <section id="members" class="members">
@@ -321,14 +351,14 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2>Three taps to play</h2>
-        <p class="lead">No accounts, no downloads, no in-game purchases. Just games.</p>
+        <h2>Three taps to the library</h2>
+        <p class="lead">No downloads, no in-game purchases. One email opens the whole bookshelf.</p>
       </div>
     </div>
     <div class="steps">
-      <div class="step"><div class="num">1</div><b>Choose a game</b><p>Every card on this page is a game that works on its own.</p></div>
-      <div class="step"><div class="num">2</div><b>Play straight away</b><p>The game opens in the browser and starts. Nothing to install, nothing to sign up for.</p></div>
-      <div class="step"><div class="num">3</div><b>Come back any time</b><p>Add the page to the home screen and the whole library is one tap away.</p></div>
+      <div class="step"><div class="num">1</div><b>Enter your email</b><p>It opens 6 hours of the whole library, free, with no card.</p></div>
+      <div class="step"><div class="num">2</div><b>The bookshelf opens</b><p>Twenty-three games and read-along stories, all in one place, on the phone, tablet or laptop.</p></div>
+      <div class="step"><div class="num">3</div><b>Stay if you like it</b><p>$3 a month, cancel any time, and a 24-hour refund on your first payment.</p></div>
     </div>
 
     <div class="band">
