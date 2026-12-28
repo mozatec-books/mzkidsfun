@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Draw yourself · MZ Kids</title>
+<style>
+ *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ html,body{margin:0;height:100%;background:#2b2450;color:#fff7e8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+ #top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#191a4a;z-index:3}
+ #top a,#top button{border:0;border-radius:999px;padding:9px 13px;font-weight:700;font-size:.92rem;background:#ffd24d;color:#191a4a;text-decoration:none}
+ #top .sp{flex:1}
+ #stage{position:fixed;inset:52px 0 92px 0;display:flex;align-items:center;justify-content:center;padding:8px}
+ canvas{background:#fffdf7;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35);touch-action:none;max-width:100%;max-height:100%}
+ #tools{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#191a4a;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;z-index:3}
+ .sw{width:34px;height:34px;border-radius:50%;border:3px solid #fffdf7;padding:0}
+ .sw[aria-pressed="true"]{outline:3px solid #ffd24d;outline-offset:2px}
+ .sz{width:38px;height:38px;border-radius:12px;border:0;background:#3f2d63;color:#fff7e8;font-weight:800}
+ .sz[aria-pressed="true"]{background:#ffd24d;color:#191a4a}
+ .act{border:0;border-radius:12px;padding:9px 12px;font-weight:700;background:#3f2d63;color:#fff7e8}
+ #hint{position:fixed;top:56px;left:0;right:0;text-align:center;font-size:.85rem;opacity:.85;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="top">
+  <a href="/members/">← Back to shelf</a>
+  <span class="sp"></span>
+  <button id="save" type="button">Save picture</button>
+</div>
+<div id="stage"><canvas id="c" width="900" height="1200" aria-label="Drawing board"></canvas></div>
+<div id="hint">Draw with your finger</div>
+<div id="tools">
+  <button class="sw" data-col="#1c1d45" style="background:#1c1d45" aria-pressed="true" aria-label="Ink"></button>
+  <button class="sw" data-col="#e2452f" style="background:#e2452f" aria-pressed="false" aria-label="Red"></button>
+  <button class="sw" data-col="#f2a30f" style="background:#f2a30f" aria-pressed="false" aria-label="Orange"></button>
+  <button class="sw" data-col="#2e9e5b" style="background:#2e9e5b" aria-pressed="false" aria-label="Green"></button>
+  <button class="sw" data-col="#2a6fd6" style="background:#2a6fd6" aria-pressed="false" aria-label="Blue"></button>
+  <button class="sw" data-col="#8b4bd6" style="background:#8b4bd6" aria-pressed="false" aria-label="Purple"></button>
+  <button class="sw" data-col="#e07aa8" style="background:#e07aa8" aria-pressed="false" aria-label="Pink"></button>
+  <button class="sz" data-size="6" aria-pressed="false" aria-label="Thin brush">S</button>
+  <button class="sz" data-size="16" aria-pressed="true" aria-label="Medium brush">M</button>
+  <button class="sz" data-size="34" aria-pressed="false" aria-label="Thick brush">L</button>
+  <button class="act" id="erase" type="button">Eraser</button>
+  <button class="act" id="undo" type="button">Undo</button>
+  <button class="act" id="clear" type="button">Clear</button>
+</div>
+<script>
+(function(){
+  var c=document.getElementById("c"), ctx=c.getContext("2d");
+  var col="#1c1d45", size=16, erasing=false, drawing=false, snaps=[];
+  function paintBg(){ ctx.fillStyle="#fffdf7"; ctx.fillRect(0,0,c.width,c.height); }
+  paintBg();
+  function snap(){ snaps.push(ctx.getImageData(0,0,c.width,c.height)); if(snaps.length>12) snaps.shift(); }
+  function pos(e){
+    var r=c.getBoundingClientRect(), p=e.touches?e.touches[0]:e;
+    return { x:(p.clientX-r.left)*(c.width/r.width), y:(p.clientY-r.top)*(c.height/r.height) };
+  }
+  function down(e){ e.preventDefault(); snap(); drawing=true; var q=pos(e); ctx.beginPath(); ctx.moveTo(q.x,q.y); ctx.lineWidth=erasing?size*2.2:size; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle=erasing?"#fffdf7":col; }
+  function move(e){ if(!drawing) return; e.preventDefault(); var q=pos(e); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+  function up(){ drawing=false; }
+  c.addEventListener("pointerdown",down); c.addEventListener("pointermove",move);
+  window.addEventListener("pointerup",up); window.addEventListener("pointercancel",up);
+  document.querySelectorAll(".sw").forEach(function(b){
+    b.addEventListener("click",function(){ col=b.getAttribute("data-col"); erasing=false; document.getElementById("erase").textContent="Eraser";
+      document.querySelectorAll(".sw").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); });
+  });
+  document.querySelectorAll(".sz").forEach(function(b){
+    b.addEventListener("click",function(){ size=+b.getAttribute("data-size");
+      document.querySelectorAll(".sz").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); }); });
+  });
+  document.getElementById("erase").addEventListener("click",function(){
+    erasing=!erasing; this.textContent = erasing ? "Eraser on" : "Eraser";
+  });
+  document.getElementById("undo").addEventListener("click",function(){
+    var s=snaps.pop(); if(s) ctx.putImageData(s,0,0);
+  });
+  document.getElementById("clear").addEventListener("click",function(){ snap(); paintBg(); });
+  document.getElementById("save").addEventListener("click",function(){
+    var a=document.createElement("a");
+    a.download="my-picture.png"; a.href=c.toDataURL("image/png"); a.click();
+    document.getElementById("hint").textContent="Saved to your pictures";
+    setTimeout(function(){ document.getElementById("hint").textContent="Draw with your finger"; },2500);
+  });
+  document.getElementById("hint").textContent="Draw with your finger";
+  setTimeout(function(){ var h=document.getElementById("hint"); if(h.textContent==="Draw with your finger") h.textContent=""; },6000);
+})();
+</script>
+</body>
+</html>
