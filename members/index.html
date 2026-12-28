@@ -926,16 +926,52 @@ var BOXES = {
   learninggames: { title: "Learning games", sub: "Everything that teaches something.", filter: function(g){ return g.cat === "Learning"; } },
   fungames:      { title: "Just-for-fun games", sub: "No lesson, just play.", filter: function(g){ return g.cat === "Fun"; } },
   skills:        { title: "Other skills", sub: "Making, building and thinking games.", filter: function(g){ return g.cat === "Create & think"; } },
-  stories:       { title: "Standalone stories", sub: "These stories are approved. The reader is being set up on this site; each book opens here as soon as it is ready.", filter: null },
+  stories:       { title: "Standalone stories", sub: "Tap a book and it opens right here. Tap the right side of the page to turn it.", filter: null },
   hold:          { title: "Civilizations", sub: "This shelf is on hold while the civilization stories are finished. Nothing is hidden from you.", filter: null },
   calm:          { title: "Calm & focus", sub: "The Calm Breath story is approved. The reader is being set up on this site and this shelf opens as soon as it is ready.", filter: null },
-  cinema:        { title: "Story cinema", sub: "The films are approved and being prepared for the player here. Until then the screen plays the story scenes.", filter: null },
+  cinema:        { title: "Story cinema", sub: "Tap a film and it plays right here.", filter: null },
   draw:          { title: "Draw yourself", sub: "Not open yet.", filter: null }
 };
 
+var BOOKS = [
+  { b: "01", title: "The Invitation Fold", pages: 28 },
+  { b: "03", title: "The Door With No Label", pages: 28 },
+  { b: "14", title: "M & Z: How We Became Best Friends", pages: 15 },
+  { b: "29", title: "The Dragon in the Laundry Room", pages: 24 }
+];
+var FILMS = [
+  { f: "01-number-one", title: "Number One" },
+  { f: "02-the-little-engineer", title: "The Little Engineer" },
+  { f: "04-the-missing-corner", title: "The Missing Corner" },
+  { f: "07-noor-s-small-sign-mural", title: "Noor's Small Sign Mural" },
+  { f: "09-the-dry-doorstep", title: "The Dry Doorstep" }
+];
+var MEDIA = "https://mz-library.mzhse82.workers.dev";
+function bookItems(){
+  if(!(pass && pass.token)) return '<a class="item" href="#trialbox"><span>Start the free 6 hours to open the books</span></a>';
+  return BOOKS.map(function(k){
+    var href = "read.html?b=" + k.b + "&t=" + encodeURIComponent(pass.token);
+    var cover = MEDIA + "/media/books/" + k.b + "/page-001.png?t=" + encodeURIComponent(pass.token);
+    return '<a class="item" href="' + href + '"><img src="' + cover + '" alt="" loading="lazy"><span>' + esc(k.title) + '</span></a>';
+  }).join("");
+}
+function filmItems(){
+  if(!(pass && pass.token)) return '<a class="item" href="#trialbox"><span>Start the free 6 hours to watch the films</span></a>';
+  return FILMS.map(function(k){
+    var href = "player.html?f=" + k.f + "&t=" + encodeURIComponent(pass.token);
+    return '<a class="item" href="' + href + '"><span>&#9654;&#160;' + esc(k.title) + '</span></a>';
+  }).join("");
+}
 function openBox(key){
   if(key === "map"){ openMap(); return; }
   var box = BOXES[key]; if(!box) return;
+  if(key === "stories" || key === "cinema"){
+    document.getElementById("sheetTitle").textContent = box.title;
+    document.getElementById("sheetSub").textContent = box.sub;
+    document.getElementById("sheetItems").innerHTML = (key === "stories" ? bookItems() : filmItems());
+    document.getElementById("sheet").classList.add("on");
+    return;
+  }
   document.getElementById("sheetTitle").textContent = box.title;
   document.getElementById("sheetSub").textContent = box.sub;
   var wrap = document.getElementById("sheetItems");
