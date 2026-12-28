@@ -22,6 +22,16 @@
   .games a:hover{border-color:var(--coral)}
   .hidden{display:none}
   .fine{font-size:.92rem;color:rgba(28,29,69,.75);margin-top:18px}
+  .trial{background:rgba(255,210,77,.28);border:2px dashed rgba(25,26,74,.22);border-radius:20px;padding:18px 20px;margin:0 0 26px}
+  .trial h2{margin:0 0 6px;font-size:1.2rem}
+  .trial p{margin:0 0 12px;font-size:.98rem}
+  .trial .row{display:flex;gap:10px;flex-wrap:wrap}
+  .trial input[type=email]{flex:1 1 220px;padding:13px 14px;font:inherit;border:2px solid rgba(25,26,74,.18);border-radius:14px;background:#fff}
+  .trial button{padding:13px 20px;font:inherit;font-weight:700;color:#fff;background:var(--coral);border:0;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 rgba(25,26,74,.25)}
+  .trial button[disabled]{opacity:.6;box-shadow:none;cursor:default}
+  .trial .msg{margin-top:10px;font-size:.95rem;min-height:1.2em}
+  .trial .msg.err{color:#b3261e}
+  .privacy{font-size:.86rem;color:rgba(28,29,69,.72);margin-top:10px}
 </style>
 </head>
 <body>
@@ -40,6 +50,17 @@
 
 <section>
   <div class="wrap gate">
+    <section id="trialbox" class="trial">
+      <h2>Try the whole library free for 6 hours</h2>
+      <p>Enter your email and every game opens for six hours. No card, no sign-up.</p>
+      <div class="row">
+        <input id="trialEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+        <button id="trialGo" type="button">Start the 6 hours</button>
+      </div>
+      <div id="trialMsg" class="msg" role="status" aria-live="polite"></div>
+      <p class="privacy">What we keep: a scrambled copy of your email, only so the six hours cannot be restarted with the same address. We do not email you, and we do not sell or share it. The six hours are checked on our server, so closing the page does not reset them.</p>
+    </section>
+
     <section id="entry">
       <h1>The members' library</h1>
       <p>Enter the licence key from your Creem receipt to open the games. One key works on two devices.</p>
@@ -107,6 +128,7 @@ function showLibrary(data){
     box.appendChild(a);
   });
   $("entry").classList.add("hidden");
+  $("trialbox").classList.add("hidden");
   $("library").classList.remove("hidden");
 }
 
@@ -151,6 +173,48 @@ function unlock(){
   });
 }
 
+function trialSay(text, isError){
+  var el = $("trialMsg");
+  el.textContent = text || "";
+  el.className = "msg" + (isError ? " err" : "");
+}
+
+function trialReason(reason){
+  switch(reason){
+    case "bad_email": return "That email does not look right. Check it and try again.";
+    case "trial_used": return "This email has already used its six free hours. The membership opens it again for $3 a month.";
+    default: return "We could not start the trial. Try again in a moment.";
+  }
+}
+
+function startTrial(){
+  var email = $("trialEmail").value.trim();
+  if(!email){ trialSay("Type your email first.", true); return; }
+  $("trialGo").disabled = true;
+  trialSay("Opening the library...");
+  fetch(GATE + "/api/trial", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email })
+  }).then(function(res){
+    return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+  }).then(function(r){
+    if(r.ok && r.data.ok){
+      trialSay("");
+      showLibrary(r.data);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      trialSay(trialReason(r.data.reason), true);
+    }
+  }).catch(function(){
+    trialSay("Could not reach the library. Check your connection and try again.", true);
+  }).then(function(){
+    $("trialGo").disabled = false;
+  });
+}
+
+$("trialGo").addEventListener("click", startTrial);
+$("trialEmail").addEventListener("keydown", function(e){ if(e.key === "Enter") startTrial(); });
 $("go").addEventListener("click", unlock);
 $("key").addEventListener("keydown", function(e){ if(e.key === "Enter") unlock(); });
 $("signout").addEventListener("click", function(e){
@@ -159,6 +223,7 @@ $("signout").addEventListener("click", function(e){
   $("key").value = "";
   $("library").classList.add("hidden");
   $("entry").classList.remove("hidden");
+  $("trialbox").classList.remove("hidden");
   say("");
 });
 
