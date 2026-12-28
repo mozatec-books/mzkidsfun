@@ -472,7 +472,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-var GAMES = [{"id":"recess-rush","title":"Recess Rush","cat":"Fun","poster":"../assets/posters/recess-rush.webp"},{"id":"little-sky-lab","title":"Little Sky Lab","cat":"Fun","poster":"../assets/posters/little-sky-lab.webp"},{"id":"snowlight-express","title":"Snowlight Express","cat":"Fun","poster":"../assets/posters/snowlight-express.webp"},{"id":"temple-three-gates","title":"Temple of Light: Three Gates","cat":"Fun","poster":"../assets/posters/temple-three-gates.webp"},{"id":"oceans-whale-game","title":"Ocean’s Whale: The Treasure Quest","cat":"Fun","poster":"../assets/posters/oceans-whale-game.webp"},{"id":"ride-learn-3d","title":"Ride & Learn 3D","cat":"Fun","poster":"../assets/posters/ride-learn-3d.webp"},{"id":"hinds-windmill","title":"Hind’s Windmill","cat":"Learning","poster":"../assets/posters/hinds-windmill.webp"},{"id":"happy-number-stars","title":"Happy Number Stars","cat":"Learning","poster":"../assets/posters/happy-number-stars.webp"},{"id":"harbor-balance","title":"Harbor Balance","cat":"Learning","poster":"../assets/posters/harbor-balance.webp"},{"id":"sound-garden","title":"Sound Garden","cat":"Learning","poster":"../assets/posters/sound-garden.webp"},{"id":"seed-seasons","title":"Seed Seasons","cat":"Learning","poster":"../assets/posters/seed-seasons.webp"},{"id":"measuring-market","title":"Measuring Market","cat":"Learning","poster":"../assets/posters/measuring-market.webp"},{"id":"echo-courtyard","title":"Echo Courtyard","cat":"Learning","poster":"../assets/posters/echo-courtyard.webp"},{"id":"paper-bridge","title":"Paper Bridge Lab","cat":"Learning","poster":"../assets/posters/paper-bridge.webp"},{"id":"magic-train-adventure","title":"MZ Magic Train Adventure","cat":"Learning","poster":"../assets/posters/magic-train-adventure.webp"},{"id":"shape-parade","title":"Shape Parade","cat":"Learning","poster":"../assets/posters/shape-parade.webp"},{"id":"lantern-workshop","title":"Lantern Workshop","cat":"Create & think","poster":"../assets/posters/lantern-workshop.webp"},{"id":"pattern-loom","title":"Pattern Loom","cat":"Create & think","poster":"../assets/posters/pattern-loom.webp"},{"id":"creature-footprints","title":"Creature Footprints","cat":"Create & think","poster":"../assets/posters/creature-footprints.webp"},{"id":"parcel-coordinates","title":"Parcel Coordinates","cat":"Create & think","poster":"../assets/posters/parcel-coordinates.webp"},{"id":"shadow-theatre","title":"Shadow Theatre","cat":"Create & think","poster":"../assets/posters/shadow-theatre.webp"},{"id":"story-switchboard","title":"Story Switchboard","cat":"Create & think","poster":"../assets/posters/story-switchboard.webp"},{"id":"moon-bridge","title":"Moon Bridge","cat":"Create & think","poster":"../assets/posters/moon-bridge.webp"}];
+var GAMES = [{"id":"recess-rush","title":"Recess Rush","cat":"Fun","poster":"../assets/posters/recess-rush.webp"},{"id":"little-sky-lab","title":"Little Sky Lab","cat":"Fun","poster":"../assets/posters/little-sky-lab.webp"},{"id":"snowlight-express","title":"Snowlight Express","cat":"Fun","poster":"../assets/posters/snowlight-express.webp"},{"id":"temple-three-gates","title":"Temple of Light: Three Gates","cat":"Fun","poster":"../assets/posters/temple-three-gates.webp"},{"id":"oceans-whale-game","title":"Ocean’s Whale: The Treasure Quest","cat":"Fun","poster":"../assets/posters/oceans-whale-game.webp"},{"id":"ride-learn-3d","title":"Ride & Learn 3D","cat":"Fun","poster":"../assets/posters/ride-learn-3d.webp"},{"id":"hinds-windmill","title":"Hind’s Windmill","cat":"Learning","poster":"../assets/posters/hinds-windmill.webp"},{"id":"happy-number-stars","title":"Happy Number Stars","cat":"Learning","poster":"../assets/posters/happy-number-stars.webp"},{"id":"harbor-balance","title":"Harbor Balance","cat":"Learning","poster":"../assets/posters/harbor-balance.webp"},{"id":"sound-garden","title":"Sound Garden","cat":"Learning","poster":"../assets/posters/sound-garden.webp"},{"id":"seed-seasons","title":"Seed Seasons","cat":"Learning","poster":"../assets/posters/seed-seasons.webp"},{"id":"measuring-market","title":"Measuring Market","cat":"Learning","poster":"../assets/posters/measuring-market.webp"},{"id":"echo-courtyard","title":"Echo Courtyard","cat":"Learning","poster":"../assets/posters/echo-courtyard.webp"},{"id":"paper-bridge","title":"Paper Bridge Lab","cat":"Learning","poster":"../assets/posters/paper-bridge.webp"},{"id":"magic-train-adventure","title":"MZ Magic Train Adventure","cat":"Learning","poster":"../assets/posters/magic-train-adventure.webp"},{"id":"shape-parade","title":"Shape Parade","cat":"Learning","poster":"../assets/posters/shape-parade.webp"},{"id":"lantern-workshop","title":"Lantern Workshop","cat":"Fun","poster":"../assets/posters/lantern-workshop.webp"},{"id":"pattern-loom","title":"Pattern Loom","cat":"Learning","poster":"../assets/posters/pattern-loom.webp"},{"id":"creature-footprints","title":"Creature Footprints","cat":"Learning","poster":"../assets/posters/creature-footprints.webp"},{"id":"parcel-coordinates","title":"Parcel Coordinates","cat":"Learning","poster":"../assets/posters/parcel-coordinates.webp"},{"id":"shadow-theatre","title":"Shadow Theatre","cat":"Fun","poster":"../assets/posters/shadow-theatre.webp"},{"id":"story-switchboard","title":"Story Switchboard","cat":"Learning","poster":"../assets/posters/story-switchboard.webp"},{"id":"moon-bridge","title":"Moon Bridge","cat":"Learning","poster":"../assets/posters/moon-bridge.webp"}];
 var GATE = "https://mz-members-gate.mzhse82.workers.dev";
 var STORE = "mz-members";
 var GROUPS = ["Fun", "Learning", "Create & think"];
@@ -949,28 +949,28 @@ document.getElementById("shelfClose").addEventListener("click", function(){ clos
 document.getElementById("sheetClose").addEventListener("click", function(){ document.getElementById("sheet").classList.remove("on"); });
 
 var BOXES = {
-  learning:      { title: "Learning", sub: "Learning games from the library.", filter: function(g){ return g.cat === "Learning"; } },
-  learninggames: { title: "Learning games", sub: "Everything that teaches something.", filter: function(g){ return g.cat === "Learning"; } },
-  fungames:      { title: "Just-for-fun games", sub: "No lesson, just play.", filter: function(g){ return g.cat === "Fun"; } },
-  skills:        { title: "Other skills", sub: "Making, building and thinking games.", filter: function(g){ return g.cat === "Create & think"; } },
-  stories:       { title: "Standalone stories", sub: "Tap a book and it opens right here. Tap the right side of the page to turn it.", filter: null },
-  hold:          { title: "Civilizations", sub: "This shelf is on hold while the civilization stories are finished. Nothing is hidden from you.", filter: null },
-  calm:          { title: "Calm & focus", sub: "The Calm Breath story, ready to read here.", filter: null },
-  cinema:        { title: "Story cinema", sub: "Tap a film and it plays right here.", filter: null },
-  draw:          { title: "Draw yourself", sub: "Not open yet.", filter: null }
+  learning:      { kind: "books", shelf: "learning", title: "Learning", sub: "Books that teach letters, puzzles and thinking. Tap one and it opens right here." },
+  calm:          { kind: "books", shelf: "calm", title: "Calm & focus", sub: "The Portal of Balance books: breathing, calm and self-control." },
+  skills:        { kind: "books", shelf: "skills", title: "Other skills", sub: "Books to colour, build and keep things tidy." },
+  stories:       { kind: "books", shelf: "stories", title: "Standalone stories", sub: "Stories to read together. Tap a book and tap the right side of the page to turn it." },
+  hold:          { kind: "empty", title: "Civilizations", sub: "This shelf is on hold while the civilization stories are finished. Nothing is hidden from you." },
+  learninggames: { kind: "games", cat: "Learning", title: "Learning games", sub: "Games that teach something. Tap one to play." },
+  fungames:      { kind: "games", cat: "Fun", title: "Just-for-fun games", sub: "No lesson, just play." },
+  cinema:        { kind: "films", title: "Story cinema", sub: "Tap a film and it plays right here." },
+  draw:          { kind: "empty", title: "Draw yourself", sub: "Not open yet." }
 };
 
 var BOOKS = [
-  { b: "01", title: "The Invitation Fold", pages: 28 },
-  { b: "03", title: "The Door With No Label", pages: 28 },
-  { b: "04", title: "The Mind Lab: The Last Puzzle Tile", pages: 24 },
-  { b: "05", title: "Thank You, Baba", pages: 35 },
-  { b: "06", title: "Lulu: The Reef That Rang", pages: 24 },
-  { b: "07", title: "Always Be Number One: The Big Bridge", pages: 43 },
-  { b: "14", title: "M & Z: How We Became Best Friends", pages: 15 },
-  { b: "26", title: "The Silver Key of the Calm Breath", pages: 29 },
-  { b: "29", title: "The Dragon in the Laundry Room", pages: 24 },
-  { b: "30", title: "Whale of the Depths", pages: 32 }
+  { b: "01", title: "The Invitation Fold", pages: 28, shelf: "calm" },
+  { b: "03", title: "The Door With No Label", pages: 28, shelf: "learning" },
+  { b: "04", title: "The Mind Lab: The Last Puzzle Tile", pages: 24, shelf: "learning" },
+  { b: "05", title: "Thank You, Baba", pages: 35, shelf: "stories" },
+  { b: "06", title: "Lulu: The Reef That Rang", pages: 24, shelf: "stories" },
+  { b: "07", title: "Always Be Number One: The Big Bridge", pages: 43, shelf: "skills" },
+  { b: "14", title: "M & Z: How We Became Best Friends", pages: 15, shelf: "skills" },
+  { b: "26", title: "The Silver Key of the Calm Breath", pages: 29, shelf: "calm" },
+  { b: "29", title: "The Dragon in the Laundry Room", pages: 24, shelf: "skills" },
+  { b: "30", title: "Whale of the Depths", pages: 32, shelf: "stories" }
 ];
 var FILMS = [
   { f: "01-number-one", title: "Number One" },
@@ -980,9 +980,11 @@ var FILMS = [
   { f: "09-the-dry-doorstep", title: "The Dry Doorstep" }
 ];
 var MEDIA = "https://mz-library.mzhse82.workers.dev";
-function bookItems(){
+function bookItems(shelf){
   if(!(pass && pass.token)) return '<a class="item" href="#trialbox"><span>Start the free 6 hours to open the books</span></a>';
-  return BOOKS.map(function(k){
+  var list = shelf ? BOOKS.filter(function(k){ return k.shelf === shelf; }) : BOOKS;
+  if(!list.length) return '<span class="empty">Nothing on this shelf yet.</span>';
+  return list.map(function(k){
     var href = "read.html?b=" + k.b + "&t=" + encodeURIComponent(pass.token);
     var cover = MEDIA + "/media/books/" + k.b + "/page-001.png?t=" + encodeURIComponent(pass.token);
     return '<a class="item" href="' + href + '"><img src="' + cover + '" alt="" loading="lazy"><span>' + esc(k.title) + '</span></a>';
@@ -998,25 +1000,20 @@ function filmItems(){
 function openBox(key){
   if(key === "map"){ openMap(); return; }
   var box = BOXES[key]; if(!box) return;
-  if(key === "stories" || key === "cinema"){
-    document.getElementById("sheetTitle").textContent = box.title;
-    document.getElementById("sheetSub").textContent = box.sub;
-    document.getElementById("sheetItems").innerHTML = (key === "stories" ? bookItems() : filmItems());
-    document.getElementById("sheet").classList.add("on");
-    return;
-  }
   document.getElementById("sheetTitle").textContent = box.title;
   document.getElementById("sheetSub").textContent = box.sub;
   var wrap = document.getElementById("sheetItems");
-  if(!box.filter){ wrap.innerHTML = ""; }
-  else {
-    var list = GAMES.filter(box.filter);
+  if(box.kind === "books"){ wrap.innerHTML = bookItems(box.shelf); }
+  else if(box.kind === "films"){ wrap.innerHTML = filmItems(); }
+  else if(box.kind === "games"){
+    var list = GAMES.filter(function(g){ return g.cat === box.cat; });
     wrap.innerHTML = list.map(function(g){
       var href = pass && pass.token ? (GATE + "/g/" + g.id + "?t=" + encodeURIComponent(pass.token)) : "#trialbox";
       var target = pass && pass.token ? ' target="_blank" rel="noopener"' : "";
       return '<a class="item" href="' + href + '"' + target + '><img src="' + esc(g.poster) + '" alt="" loading="lazy"><span>' + esc(g.title) + '</span></a>';
     }).join("");
   }
+  else { wrap.innerHTML = ""; }
   document.getElementById("sheet").classList.add("on");
 }
 
