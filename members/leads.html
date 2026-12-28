@@ -62,9 +62,10 @@ function load(){
     try { sessionStorage.setItem('mz-list-key', key); } catch(e) {}
     rows = r.d.leads || [];
     document.getElementById('count').textContent = rows.length + (rows.length === 1 ? ' address' : ' addresses');
-    var html = '<table><thead><tr><th>Email</th><th>Gifts and news</th><th>When</th></tr></thead><tbody>';
+    var html = '<table><thead><tr><th>Email</th><th>Gifts and news</th><th>When</th><th></th></tr></thead><tbody>';
     for (var i = 0; i < rows.length; i++) {
-      html += '<tr><td>' + esc(rows[i].email) + '</td><td>' + (rows[i].news ? 'Yes' : 'No') + '</td><td>' + esc(when(rows[i].at)) + '</td></tr>';
+      html += '<tr><td>' + esc(rows[i].email) + '</td><td>' + (rows[i].news ? 'Yes' : 'No') + '</td><td>' + esc(when(rows[i].at)) + '</td>' +
+        '<td><button type="button" class="rm" data-email="' + esc(rows[i].email) + '" style="margin:0;padding:7px 12px;font-size:.85rem;background:#fff;border:2px solid #b23b2e;color:#b23b2e;box-shadow:none">Remove</button></td></tr>';
     }
     document.getElementById('out').innerHTML = rows.length ? html + '</tbody></table>' : '<p class="lead" style="margin-top:14px">Nobody yet.</p>';
   }).catch(function(){
@@ -72,6 +73,23 @@ function load(){
     msg.textContent = 'Could not reach the list. Check the connection and try again.';
   });
 }
+
+document.getElementById('out').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button.rm') : null;
+  if(!b) return;
+  var email = b.getAttribute('data-email');
+  var key = document.getElementById('key').value.trim();
+  var msg = document.getElementById('msg');
+  if(!key){ msg.textContent = 'Type the key first.'; return; }
+  if(!confirm('Remove ' + email + ' from the list?')) return;
+  b.disabled = true;
+  fetch(API + '/delete?key=' + encodeURIComponent(key), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email })
+  }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); }).then(function(r){
+    if(r.ok && r.d.ok){ msg.textContent = 'Removed ' + email + '.'; load(); }
+    else { b.disabled = false; msg.textContent = r.d && r.d.reason === 'forbidden' ? 'That key is not right.' : 'Could not remove it.'; }
+  }).catch(function(){ b.disabled = false; msg.textContent = 'Could not reach the list.'; });
+});
 
 document.getElementById('go').addEventListener('click', load);
 document.getElementById('key').addEventListener('keydown', function(e){ if(e.key === 'Enter') load(); });
