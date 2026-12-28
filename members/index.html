@@ -214,6 +214,8 @@
   @keyframes wpop{to{transform:none;opacity:1}}
 
 
+  #shelfView [data-fb]{cursor:pointer}
+  #shelfView [data-fb]:focus-visible{outline:3px solid #ffd24d;outline-offset:3px}
   /* ---- world map ---- */
   #mapView{position:fixed;inset:0;z-index:141;display:none;background:#fff7e8;overflow:auto;-webkit-overflow-scrolling:touch}
   #mapView.on{display:block}
@@ -389,7 +391,7 @@
   <div class="shelf3d" id="shelf3d"><iframe id="shelf3dFrame" title="MZ Kids bookshelf" scrolling="no" allow="fullscreen"></iframe></div>
   <div class="shelf-body">
 
-  <div class="unit"><div class="grain"></div><div class="clock"></div>
+  <div class="unit"><div class="grain"></div><div class="clock" role="button" tabindex="0" data-fb="clock" aria-label="Story clock"></div>
     <div class="row">
       <button class="box" type="button" data-box="learning"><div class="stack"><i style="left:8px"></i><i style="left:34px;border-left-color:#2f7f6b"></i></div><div class="bin" style="background:linear-gradient(180deg,#39c4b0,#1f9c8b)"></div><div class="plate">Learning</div></button>
       <button class="box" type="button" data-box="stories"><div class="stack"><i style="left:12px"></i><i style="left:40px;border-left-color:#7a4fa8"></i></div><div class="bin" style="background:linear-gradient(180deg,#f2688f,#d63f6b)"></div><div class="plate">Standalone stories</div></button>
@@ -401,7 +403,7 @@
     <div class="row">
       <button class="box" type="button" data-box="calm"><div class="stack"><i style="left:10px"></i><i style="left:36px;border-left-color:#3f7fc4"></i></div><div class="bin" style="background:linear-gradient(180deg,#a98ae8,#7d5fd0)"></div><div class="plate">Calm &amp; focus</div></button>
       <button class="box" type="button" data-box="skills"><div class="stack"><i style="left:12px"></i><i style="left:38px;border-left-color:#c9482f"></i></div><div class="bin" style="background:linear-gradient(180deg,#4fb98a,#2c9268)"></div><div class="plate">Other skills</div></button>
-      <div class="globe-wrap"><div class="globe" role="img" aria-label="Rotating globe"></div><div class="globe-stand"></div><div class="globe-base"></div></div>
+      <div class="globe-wrap" role="button" tabindex="0" data-fb="map" aria-label="World map"><div class="globe" role="img" aria-label="Rotating globe"></div><div class="globe-stand"></div><div class="globe-base"></div></div>
     </div>
   </div>
 
@@ -415,7 +417,7 @@
   <div class="unit"><div class="grain"></div>
     <div class="row">
       <button class="box film" type="button" data-box="cinema"><div class="tv"><div class="tv-screen"><i></i><img class="s2" src="../assets/posters/little-sky-lab.webp" alt=""><img class="s3" src="../assets/posters/snowlight-express.webp" alt=""></div></div><div class="tag">Story cinema</div><div class="plate">Playing now</div></button>
-      <div class="tank" role="img" aria-label="Aquarium"><span class="fish f1"></span><span class="fish f2"></span><span class="fish f3"></span><span class="weed" style="left:12px"></span><span class="weed" style="left:30px;height:18px"></span><span class="weed" style="right:16px;height:22px"></span></div>
+      <div class="tank" role="button" tabindex="0" data-fb="keep" aria-label="The aquarium, keep the library"><span class="fish f1"></span><span class="fish f2"></span><span class="fish f3"></span><span class="weed" style="left:12px"></span><span class="weed" style="left:30px;height:18px"></span><span class="weed" style="right:16px;height:22px"></span></div>
     </div>
   </div>
 
@@ -943,6 +945,16 @@ function openBox(key){
 
 Array.prototype.forEach.call(document.querySelectorAll("#shelfView [data-box]"), function(el){
   el.addEventListener("click", function(){ openBox(el.getAttribute("data-box")); });
+});
+Array.prototype.forEach.call(document.querySelectorAll("#shelfView [data-fb]"), function(el){
+  function act(){
+    var k = el.getAttribute("data-fb");
+    if(k === "map"){ openMap(); return; }
+    if(k === "clock"){ say("It is always story time here."); return; }
+    openBox(k);
+  }
+  el.addEventListener("click", act);
+  el.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); act(); } });
 });
 document.querySelector('#shelfView [data-box="keep"]').addEventListener("click", function(){
   document.getElementById("sheetTitle").textContent = "Get your gift";
