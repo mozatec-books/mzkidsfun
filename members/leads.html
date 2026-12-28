@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>MZ list</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{background:#fff7e8}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-family:'Baloo 2','Fredoka',sans-serif;color:#191a4a;font-size:1.7rem;margin:0 0 6px}
+  p.lead{color:#4a4d75;margin:0 0 20px}
+  .card{background:#fff;border:2.5px solid #191a4a;border-radius:18px;padding:16px;box-shadow:0 8px 0 rgba(25,26,74,.12)}
+  label{display:block;font-weight:700;color:#191a4a;margin-bottom:8px}
+  input{width:100%;font:inherit;padding:13px 14px;border:2px solid rgba(25,26,74,.18);border-radius:12px;background:#fbfaf6}
+  input:focus{outline:none;border-color:#191a4a;box-shadow:0 0 0 4px rgba(91,200,245,.35)}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 20px;background:#ffd24d;color:#2a2000;box-shadow:0 4px 0 #c99512;cursor:pointer;margin-top:12px}
+  button:active{transform:translateY(2px);box-shadow:0 1px 0 #c99512}
+  .msg{margin-top:12px;color:#b23b2e;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.95rem}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid rgba(25,26,74,.12)}
+  th{color:#4a4d75;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+  .count{margin-top:14px;font-weight:700;color:#191a4a}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gifts and news</h1>
+  <p class="lead">The addresses people typed, and whether they ticked the box. Private: this page shows nothing without the key.</p>
+  <div class="card">
+    <label for="key">List key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="mzlist-...">
+    <div class="row">
+      <button id="go" type="button">Open the list</button>
+      <button id="copy" type="button" style="background:#fff;border:2px solid #191a4a;box-shadow:none">Copy all as text</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="count" id="count"></div>
+    <div id="out"></div>
+  </div>
+</div>
+<script>
+var API = 'https://mz-library.mzhse82.workers.dev/api/leads';
+var rows = [];
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function when(ms){ try { return new Date(ms).toLocaleString('en-GB', { dateStyle:'medium', timeStyle:'short' }); } catch(e){ return String(ms); } }
+
+function load(){
+  var key = document.getElementById('key').value.trim();
+  var msg = document.getElementById('msg');
+  msg.textContent = '';
+  if(!key){ msg.textContent = 'Type the key first.'; return; }
+  document.getElementById('go').disabled = true;
+  fetch(API + '?key=' + encodeURIComponent(key)).then(function(r){
+    return r.json().then(function(d){ return { ok: r.ok, d: d }; });
+  }).then(function(r){
+    document.getElementById('go').disabled = false;
+    if(!r.ok || !r.d.ok){ msg.textContent = r.d && r.d.reason === 'forbidden' ? 'That key is not right.' : 'Could not load the list.'; return; }
+    try { sessionStorage.setItem('mz-list-key', key); } catch(e) {}
+    rows = r.d.leads || [];
+    document.getElementById('count').textContent = rows.length + (rows.length === 1 ? ' address' : ' addresses');
+    var html = '<table><thead><tr><th>Email</th><th>Gifts and news</th><th>When</th></tr></thead><tbody>';
+    for (var i = 0; i < rows.length; i++) {
+      html += '<tr><td>' + esc(rows[i].email) + '</td><td>' + (rows[i].news ? 'Yes' : 'No') + '</td><td>' + esc(when(rows[i].at)) + '</td></tr>';
+    }
+    document.getElementById('out').innerHTML = rows.length ? html + '</tbody></table>' : '<p class="lead" style="margin-top:14px">Nobody yet.</p>';
+  }).catch(function(){
+    document.getElementById('go').disabled = false;
+    msg.textContent = 'Could not reach the list. Check the connection and try again.';
+  });
+}
+
+document.getElementById('go').addEventListener('click', load);
+document.getElementById('key').addEventListener('keydown', function(e){ if(e.key === 'Enter') load(); });
+document.getElementById('copy').addEventListener('click', function(){
+  if(!rows.length){ document.getElementById('msg').textContent = 'Open the list first.'; return; }
+  var text = 'email\tgifts and news\twhen\n' + rows.map(function(r){ return r.email + '\t' + (r.news ? 'yes' : 'no') + '\t' + when(r.at); }).join('\n');
+  var ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); document.getElementById('msg').textContent = 'Copied. Paste it into a sheet.'; } catch(e) { document.getElementById('msg').textContent = 'Select the table and copy it.'; }
+  document.body.removeChild(ta);
+});
+try { var k = sessionStorage.getItem('mz-list-key'); if(k){ document.getElementById('key').value = k; } } catch(e) {}
+</script>
+</body>
+</html>
