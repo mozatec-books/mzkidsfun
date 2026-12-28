@@ -32,6 +32,13 @@
   .trial .msg{margin-top:10px;font-size:.95rem;min-height:1.2em}
   .trial .msg.err{color:#b3261e}
   .privacy{font-size:.86rem;color:rgba(28,29,69,.72);margin-top:10px}
+  .sub{background:var(--indigo);color:#fff;border-radius:22px;padding:22px 20px;margin:0 0 26px;text-align:center;box-shadow:0 6px 0 rgba(25,26,74,.18)}
+  .sub h2{margin:0 0 8px;font-size:1.35rem}
+  .sub p{margin:0 0 14px;font-size:.98rem;color:rgba(255,255,255,.93)}
+  .sub .btn{display:inline-block;padding:15px 26px;font-weight:700;font-size:1.05rem;color:var(--indigo);background:#FFD24D;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+  .sub .btn:hover{background:#FFC61F}
+  .sub .small{margin:12px 0 0;font-size:.86rem;color:rgba(255,255,255,.82)}
+  .sub .small a{color:#fff}
 </style>
 </head>
 <body>
@@ -61,6 +68,13 @@
       <p class="privacy">What we keep: a scrambled copy of your email, only so the six hours cannot be restarted with the same address. We do not email you, and we do not sell or share it. The six hours are checked on our server, so closing the page does not reset them.</p>
     </section>
 
+    <section id="subscribe" class="sub">
+      <h2>Become a member</h2>
+      <p><strong>$3 a month.</strong> Cancel any time. If it is not right for you, write to us within 24 hours of your first payment and we refund it in full.</p>
+      <a class="btn" href="https://www.creem.io/product/prod_70JTOwZE56EkqRWy32NToG" target="_blank" rel="noopener">Subscribe for $3 a month</a>
+      <p class="small">Payment is handled by Creem, our payment provider. You get a licence key by email. See <a href="../privacy.html">Privacy</a> and <a href="../refunds.html">Refunds</a>.</p>
+    </section>
+
     <section id="entry">
       <h1>The members' library</h1>
       <p>Enter the licence key from your Creem receipt to open the games. One key works on two devices.</p>
@@ -70,7 +84,7 @@
         <button id="go" type="button">Open the library</button>
         <div id="msg" class="msg" role="status" aria-live="polite"></div>
       </div>
-      <p class="fine">No key yet? The membership is not open for sale yet. Questions go to <a href="mailto:hello@mzkidsfun.com">hello@mzkidsfun.com</a>.</p>
+      <p class="fine">No key yet? Subscribe above, or try the six hours free. Questions go to <a href="mailto:hello@mzkidsfun.com">hello@mzkidsfun.com</a>.</p>
     </section>
 
     <section id="library" class="hidden">
@@ -129,6 +143,7 @@ function showLibrary(data){
   });
   $("entry").classList.add("hidden");
   $("trialbox").classList.add("hidden");
+  $("subscribe").classList.add("hidden");
   $("library").classList.remove("hidden");
 }
 
@@ -224,6 +239,7 @@ $("signout").addEventListener("click", function(e){
   $("library").classList.add("hidden");
   $("entry").classList.remove("hidden");
   $("trialbox").classList.remove("hidden");
+  $("subscribe").classList.remove("hidden");
   say("");
 });
 
