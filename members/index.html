@@ -951,6 +951,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#shelfView [data-fb]"), 
     var k = el.getAttribute("data-fb");
     if(k === "map"){ openMap(); return; }
     if(k === "clock"){ say("It is always story time here."); return; }
+    if(k === "keep"){ var g=document.querySelector('#shelfView [data-box="keep"]'); if(g){ g.click(); return; } }
     openBox(k);
   }
   el.addEventListener("click", act);
