@@ -815,6 +815,7 @@ function trialReason(reason){
   try{
     var m=/[?&]email=([^&]+)/.exec(location.search);
     if(m){ var v=decodeURIComponent(m[1].replace(/\+/g," ")); var f=document.getElementById("trialEmail"); if(f&&!f.value){ f.value=v; var b=document.getElementById("trialGo"); if(b) b.focus({preventScroll:true}); } var nw=document.getElementById("trialNews"); if(nw && /[?&]news=1/.test(location.search)) nw.checked=true; }
+      try { var e=JSON.parse(sessionStorage.getItem("mz-entry")||"null"); if(e && e.email){ var f2=document.getElementById("trialEmail"); if(f2 && !f2.value){ f2.value=e.email; var b2=document.getElementById("trialGo"); if(b2) b2.focus({preventScroll:true}); } var n2=document.getElementById("trialNews"); if(n2 && e.news) n2.checked=true; } } catch(err) {}
   }catch(e){}
 })();
 function startTrial(){
