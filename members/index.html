@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members — MZ Kids Fun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .gate{max-width:640px;margin:0 auto}
+  .gate .card{background:var(--paper);border:2px solid rgba(25,26,74,.1);border-radius:20px;padding:22px;box-shadow:0 6px 0 rgba(25,26,74,.08)}
+  .gate label{display:block;font-weight:700;margin-bottom:8px;color:var(--indigo)}
+  .gate input[type=text]{width:100%;padding:14px 16px;font:inherit;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;border:2px solid rgba(25,26,74,.18);border-radius:14px;background:#fff}
+  .gate button{margin-top:14px;width:100%;padding:14px 18px;font:inherit;font-size:1.05rem;font-weight:700;color:#fff;background:var(--indigo);border:0;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 rgba(25,26,74,.35)}
+  .gate button[disabled]{opacity:.6;cursor:default;box-shadow:none}
+  .gate .msg{margin-top:14px;font-size:.98rem;min-height:1.2em}
+  .gate .msg.err{color:#b3261e}
+  .games{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:24px}
+  .games a{display:block;padding:16px 18px;background:var(--paper);border:2px solid rgba(25,26,74,.1);border-radius:16px;text-decoration:none;color:var(--indigo);font-weight:700;box-shadow:0 5px 0 rgba(25,26,74,.08)}
+  .games a:hover{border-color:var(--coral)}
+  .hidden{display:none}
+  .fine{font-size:.92rem;color:rgba(28,29,69,.75);margin-top:18px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../logo.jpg" alt="MZ Kids Fun logo">MZ Kids Fun</a>
+    <nav class="main">
+      <a href="../index.html#games">Games</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refunds.html">Refunds</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap gate">
+    <section id="entry">
+      <h1>The members' library</h1>
+      <p>Enter the licence key from your Creem receipt to open the games. One key works on two devices.</p>
+      <div class="card">
+        <label for="key">Licence key</label>
+        <input id="key" type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHIJ-KLMNO-PQRST-UVWXY">
+        <button id="go" type="button">Open the library</button>
+        <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      </div>
+      <p class="fine">No key yet? The membership is not open for sale yet. Questions go to <a href="mailto:hello@mzkidsfun.com">hello@mzkidsfun.com</a>.</p>
+    </section>
+
+    <section id="library" class="hidden">
+      <h1>Your games</h1>
+      <p>Tap a game to play. Your pass lasts 30 minutes, then the key is checked again.</p>
+      <div id="games" class="games"></div>
+      <p class="fine"><a href="#" id="signout">Use a different key</a></p>
+    </section>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 MZ Kids Fun. All rights reserved.</div>
+    <div>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refunds.html">Refunds</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+var GATE = "https://mz-members-gate.mzhse82.workers.dev";
+var STORE = "mz-members";
+
+function $(id){ return document.getElementById(id); }
+
+function deviceId(){
+  var id = null;
+  try { id = localStorage.getItem(STORE + ":device"); } catch(e) {}
+  if(!id){
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
+    try { localStorage.setItem(STORE + ":device", id); } catch(e) {}
+  }
+  return id;
+}
+
+function say(text, isError){
+  var el = $("msg");
+  el.textContent = text || "";
+  el.className = "msg" + (isError ? " err" : "");
+}
+
+function showLibrary(data){
+  var box = $("games");
+  box.innerHTML = "";
+  (data.games || []).forEach(function(g){
+    var a = document.createElement("a");
+    a.href = GATE + "/g/" + g.id + "?t=" + encodeURIComponent(data.token);
+    a.textContent = g.title;
+    a.target = "_blank";
+    a.rel = "noopener";
+    box.appendChild(a);
+  });
+  $("entry").classList.add("hidden");
+  $("library").classList.remove("hidden");
+}
+
+function reasonText(reason){
+  switch(reason){
+    case "bad_key_format": return "That does not look like a licence key. It has five groups of five characters.";
+    case "unknown_key": return "That key was not found. Check it against your Creem receipt.";
+    case "activation_limit": return "This key is already active on two devices. Write to us and we will free one up.";
+    case "subscription_canceled":
+    case "subscription_expired":
+    case "subscription_paused":
+    case "subscription_unpaid":
+    case "subscription_period_ended": return "This membership is no longer active.";
+    case "license_expired": return "This key has expired.";
+    default: return "We could not open the library with that key.";
+  }
+}
+
+function unlock(){
+  var key = $("key").value.trim();
+  if(!key){ say("Type your key first.", true); return; }
+  $("go").disabled = true;
+  say("Checking your key...");
+  fetch(GATE + "/api/unlock", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ key: key, deviceId: deviceId() })
+  }).then(function(res){
+    return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+  }).then(function(r){
+    if(r.ok && r.data.ok){
+      try { sessionStorage.setItem(STORE + ":pass", JSON.stringify(r.data)); } catch(e) {}
+      say("");
+      showLibrary(r.data);
+    } else {
+      say(reasonText(r.data.reason), true);
+    }
+  }).catch(function(){
+    say("Could not reach the library. Check your connection and try again.", true);
+  }).then(function(){
+    $("go").disabled = false;
+  });
+}
+
+$("go").addEventListener("click", unlock);
+$("key").addEventListener("keydown", function(e){ if(e.key === "Enter") unlock(); });
+$("signout").addEventListener("click", function(e){
+  e.preventDefault();
+  try { sessionStorage.removeItem(STORE + ":pass"); } catch(err) {}
+  $("key").value = "";
+  $("library").classList.add("hidden");
+  $("entry").classList.remove("hidden");
+  say("");
+});
+
+try {
+  var saved = JSON.parse(sessionStorage.getItem(STORE + ":pass") || "null");
+  if(saved && saved.token && saved.expiresAt > Date.now()) showLibrary(saved);
+} catch(e) {}
+</script>
+</body>
+</html>
