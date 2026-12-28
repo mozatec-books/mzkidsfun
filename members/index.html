@@ -1058,5 +1058,56 @@ try {
 } catch(e) {}
 </script>
 <script data-goatcounter="https://mzbooks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+/* Checkout helper: fills the buyer's email into the Creem checkout when we know it,
+   and warns people who open the page inside an app's browser that Apple Pay and
+   Google Pay need a real browser. Any failure falls back to the plain payment link. */
+(function () {
+  var ENDPOINT = "https://mz-checkout.mzhse82.workers.dev/api/checkout";
+  function knownEmail() {
+    var el = document.getElementById("trialEmail");
+    var v = (el && el.value || "").trim();
+    if (!v) { try { var e = JSON.parse(sessionStorage.getItem("mz-entry") || "null"); if (e && e.email) v = String(e.email).trim(); } catch (x) {} }
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v : "";
+  }
+  function go(url) { window.location.href = url; }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+    if (!a || !a.href || a.href.indexOf("creem.io/product") === -1) return;
+    var email = knownEmail();
+    if (!email) return; /* nothing to prefill: the plain link is fine */
+    ev.preventDefault();
+    var fallback = a.href;
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; go(fallback); } }, 5000);
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email })
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        go(j && j.ok && j.url ? j.url : fallback);
+      })
+      .catch(function () {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        go(fallback);
+      });
+  }, true);
+
+  var ua = navigator.userAgent || "";
+  var inApp = /Telegram|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Snapchat|Twitter/i.test(ua);
+  if (!inApp) return;
+  var note = document.createElement("p");
+  note.className = "inapp-note";
+  note.textContent = "Paying from inside an app? Open this page in Safari (iPhone) or Chrome (Android) first, so Apple Pay or Google Pay can show.";
+  note.style.cssText = "margin:14px 0 0;font-size:.86rem;line-height:1.45;opacity:.85";
+  var cta = document.querySelector('a[href*="creem.io/product"]');
+  if (cta && cta.parentNode) cta.parentNode.insertBefore(note, cta);
+})();
+</script>
 </body>
 </html>
