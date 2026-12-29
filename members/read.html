@@ -73,8 +73,13 @@
     if(clip){ clip.pause(); clip=null; }
     clip=new Audio(url(clipName(i)));
     clip.preload="auto";
-    clip.addEventListener("ended",function(){ if(i+1<M.pages){ show(i+1); playClip(); } });
-    clip.addEventListener("error",function(){ clip=null; note.textContent="This page has no narration: tap Next page when you are ready."; setTimeout(function(){ if(note.textContent.indexOf("no narration")>0) note.textContent=""; },4000); });
+    var startedAt=Date.now();
+    function advance(){
+      var wait=Math.max(0,2400-(Date.now()-startedAt));
+      setTimeout(function(){ if(i+1<M.pages){ show(i+1); playClip(); } }, wait);
+    }
+    clip.addEventListener("ended",advance);
+    clip.addEventListener("error",function(){ clip=null; note.textContent="This page has no narration: it turns on its own in a moment."; setTimeout(function(){ if(note.textContent.indexOf("no narration")>0) note.textContent=""; },4000); setTimeout(function(){ if(i+1<M.pages){ show(i+1); playClip(); } },2600); });
     clip.play().then(function(){ note.textContent=""; }).catch(function(){ note.textContent="Tap the page, then Play narration."; });
   }
   fetch(url("book.json")).then(function(r){ if(!r.ok) throw new Error("book "+r.status); return r.json(); })
