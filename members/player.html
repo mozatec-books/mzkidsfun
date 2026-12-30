@@ -46,6 +46,15 @@
     .then(function(m){
       document.getElementById("title").textContent = m.title || "MZ film";
       document.title = (m.title || "MZ film") + " · MZ Kids";
+      // A single-file film is handed straight to the player: the browser streams it
+      // and can seek, instead of us downloading the whole thing before the first frame.
+      if(m.segments === 1){
+        v.preload = "metadata";
+        v.src = BASE + "/media/films/" + n + "/seg-00.mp4?t=" + encodeURIComponent(t);
+        note.textContent = "";
+        v.play().catch(function(){ note.textContent = "Press play to start."; });
+        return;
+      }
       var parts = [], got = 0;
       note.textContent = "Loading…";
       function step(i){
