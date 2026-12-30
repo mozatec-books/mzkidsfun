@@ -27,6 +27,19 @@
   var t = q.get("t")||"";
   var note = document.getElementById("note");
   var v = document.getElementById("v");
+  function mzHit(path){
+    try{ (new Image()).src = "https://mzbooks.goatcounter.com/count?p=" + encodeURIComponent(path) + "&e=true&rnd=" + Math.random().toString(36).slice(2); }catch(e){}
+  }
+  var mzStart = Date.now(), mzDone = false, mzStay = false;
+  function mzTime(){
+    if(mzStay || !n) return;
+    mzStay = true;
+    var m = (Date.now() - mzStart) / 60000;
+    var b = m < 1 ? "u1" : m < 3 ? "1to3" : m < 10 ? "3to10" : "o10";
+    mzHit("time/film/" + n + "/" + b);
+  }
+  window.addEventListener("pagehide", mzTime);
+  v.addEventListener("ended", function(){ if(!mzDone){ mzDone = true; mzHit("reached/film/" + n); } });
   if(!n || !t){ note.textContent = "Open this film from the members' shelf."; return; }
   fetch(BASE + "/media/films/" + n + "/manifest.json?t=" + encodeURIComponent(t))
     .then(function(r){ if(!r.ok) throw new Error("manifest " + r.status); return r.json(); })
