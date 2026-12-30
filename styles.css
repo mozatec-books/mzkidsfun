@@ -160,7 +160,7 @@ footer.site a:hover{color:#fff;text-decoration:underline}
   .band{padding:28px;border-radius:24px}
   nav.main{gap:4px}
   nav.main a{padding:8px 10px;font-size:.9rem}
-  nav.main a[href="#games"]:not(.nav-cta),nav.main a[href="#how"]{display:none}
+  nav.main a[href="#how"]{display:none}
   header.site .wrap{gap:8px}
   .brand{font-size:1.1rem}
   .game__art{height:150px}
