@@ -38,10 +38,25 @@
   if(!b||!t){ note.textContent="Open this book from the members' shelf."; return; }
   var M=null, i=0, audio=null, clipMode=false, clip=null;
   function url(name){ return BASE+"/media/books/"+b+"/"+name+"?t="+encodeURIComponent(t); }
+  function mzHit(path){
+    try{ (new Image()).src = "https://mzbooks.goatcounter.com/count?p=" + encodeURIComponent(path) + "&e=true&rnd=" + Math.random().toString(36).slice(2); }catch(e){}
+  }
+  var mzBook = (new URLSearchParams(location.search)).get("b") || "";
+  var mzStart = Date.now(), mzDone = false, mzStay = false;
+  function mzTime(){
+    if(mzStay || !mzBook) return;
+    mzStay = true;
+    var m = (Date.now() - mzStart) / 60000;
+    var b = m < 1 ? "u1" : m < 3 ? "1to3" : m < 10 ? "3to10" : "o10";
+    mzHit("time/book/" + mzBook + "/" + b);
+  }
+  window.addEventListener("pagehide", mzTime);
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "hidden") mzTime(); });
   function show(k){
     if(!M) return;
     if(k<0) k=0; if(k>=M.pages) k=M.pages-1;
     i=k;
+    if(mzBook && !mzDone && k === (M.pages - 1)){ mzDone = true; mzHit("reached/book/" + mzBook); }
     img.src=url("page-"+String(i+1).padStart(3,"0")+".png");
     count.textContent=(i+1)+" / "+M.pages;
     document.title=(M.title||"MZ book")+" · MZ Kids";
