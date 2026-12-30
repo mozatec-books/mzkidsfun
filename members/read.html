@@ -34,8 +34,9 @@
   var q=new URLSearchParams(location.search);
   var b=(q.get("b")||"").replace(/[^0-9]/g,"");
   var t=q.get("t")||"";
+  var song=q.get("song")||"";
   var img=document.getElementById("page"), note=document.getElementById("note"), count=document.getElementById("count");
-  if(!b||!t){ note.textContent="Open this book from the members' shelf."; return; }
+  if(!b||(!t&&!song)){ note.textContent="Open this book from the members' shelf."; return; }
   var M=null, i=0, audio=null, clipMode=false, clip=null;
   function url(name){ return BASE+"/media/books/"+b+"/"+name+"?t="+encodeURIComponent(t); }
   function mzHit(path){
@@ -69,6 +70,7 @@
   document.getElementById("back").addEventListener("click",function(){ history.length>1?history.back():location.href="/members/"; });
   var btn=document.getElementById("play");
   btn.addEventListener("click",function(){
+    if(song) return;
     if(clipMode){
       if(clip && !clip.paused){ clip.pause(); btn.textContent="Play narration"; return; }
       btn.textContent="Pause narration"; playClip(); return;
@@ -99,6 +101,26 @@
   }
   fetch(url("book.json")).then(function(r){ if(!r.ok) throw new Error("book "+r.status); return r.json(); })
     .then(function(m){ M=m; note.textContent=""; show(0);
+      if(song){
+        var SONG="https://mozatec-books.github.io/mz-kids/free/m-and-z/the-day-we-said-hello.mp3";
+        var s=new Audio(SONG); s.preload="auto";
+        document.title="The MZ friends song \u00b7 MZ Kids";
+        function startSong(){
+          s.play().then(function(){ btn.textContent="Pause the song"; note.textContent="The Day We Said Hello"; })
+            .catch(function(){ note.textContent="Tap anywhere to play the friends song"; });
+        }
+        btn.textContent="Play the song";
+        startSong();
+        document.addEventListener("pointerdown",function once(){
+          document.removeEventListener("pointerdown",once);
+          if(s.paused) startSong();
+        });
+        btn.addEventListener("click",function(){
+          if(s.paused){ startSong(); } else { s.pause(); btn.textContent="Play the song"; }
+        });
+        s.addEventListener("ended",function(){ btn.textContent="Play the song"; });
+        return;
+      }
       if(!m.cues || !m.cues.length){
         var probe=new Audio(url(clipName(Math.min(3,Math.max(0,m.pages-1)))));
         probe.preload="auto";
