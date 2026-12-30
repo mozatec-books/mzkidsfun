@@ -39,6 +39,7 @@
     mzHit("time/film/" + n + "/" + b);
   }
   window.addEventListener("pagehide", mzTime);
+  v.addEventListener("playing", function(){ if(note.textContent === "Press play to start.") note.textContent = ""; });
   v.addEventListener("ended", function(){ if(!mzDone){ mzDone = true; mzHit("reached/film/" + n); } });
   if(!n || !t){ note.textContent = "Open this film from the members' shelf."; return; }
   fetch(BASE + "/media/films/" + n + "/manifest.json?t=" + encodeURIComponent(t))
