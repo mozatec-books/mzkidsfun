@@ -119,6 +119,12 @@
           if(s.paused){ startSong(); } else { s.pause(); btn.textContent="Play the song"; }
         });
         s.addEventListener("ended",function(){ btn.textContent="Play the song"; });
+        var dl=document.createElement("a");
+        dl.href="https://mz-members-gate.mzhse82.workers.dev/members/friends-book.pdf";
+        dl.setAttribute("download","MZ-Friends-Book-M-and-Z.pdf");
+        dl.textContent="Download";
+        dl.style.cssText="background:#ffd24d;color:#191a4a;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:.95rem;text-decoration:none;display:inline-block";
+        document.getElementById("bar").insertBefore(dl, document.getElementById("back"));
         return;
       }
       if(!m.cues || !m.cues.length){
