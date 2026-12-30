@@ -55,6 +55,18 @@
   .facts{justify-content:flex-start}
   .entry-form{margin-left:0}
 }
+
+.proof{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;text-align:left}
+.proof li{background:#fff;border:2px solid rgba(25,26,74,.12);border-radius:16px;padding:11px 15px;font-size:.98rem;color:#3a3d63}
+.starter{margin:26px 0 0;padding:18px 16px 6px;background:#fff;border:2.5px solid rgba(25,26,74,.14);border-radius:22px;box-shadow:0 8px 0 rgba(25,26,74,.08)}
+.starter h2{margin:0;font-size:1.28rem;color:var(--indigo)}
+.shelfnote{margin:6px 0 14px;color:#4a4d75;font-size:.95rem}
+.shelf3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.shelf3 li{text-align:center;font-size:.82rem;font-weight:600;color:var(--indigo);line-height:1.25}
+.shelf3 img{width:100%;height:auto;border-radius:12px;display:block;margin:0 0 7px;box-shadow:0 4px 10px rgba(25,26,74,.18)}
+@media(max-width:520px){.shelf3{gap:8px}.shelf3 li{font-size:.74rem}}
+.entry-row{row-gap:10px;margin-bottom:8px}
+@media(max-width:520px){.entry-row{flex-direction:column}.entry-row input{flex:0 0 auto;width:100%}.entry-row button{width:100%}}
 </style>
 </head>
 <body>
@@ -76,15 +88,17 @@
     <div class="hero-grid">
     <a class="shelfshot" href="#email" aria-label="Open the library"><picture><source media="(max-width:640px)" srcset="assets/shelf-phone.webp"><img src="assets/shelf.webp" alt="The MZ Kids bookshelf" width="700" height="1083"></picture></a>
     <div class="copy">
-    <h1>Learning that feels like play.</h1>
-    <p class="shelfsub">An educational and fun home for children, with interactive games that practise thinking, memory, focus and problem solving.</p>
+    <h1>Picture books that read themselves aloud, plus films and games. Free for six hours, then $3 a month.</h1>
+    <p class="shelfsub">Screen time with no guilt: nothing to install, and nothing to pay to start.</p>
+    <ul class="proof">
+      <li>Picture books that read themselves aloud, page by page</li>
+      <li>Story films to watch together</li>
+      <li>Learning games that practise thinking, memory and focus</li>
+    </ul>
     <ul class="facts">
-      <li>6 hours free</li>
-      <li>$3 a month</li>
+      <li>Ages 4 to 8</li>
       <li>24-hour refund</li>
     </ul>
-    <p class="madewith" id="games"><a class="memberlink" href="games/" style="margin:12px 0 0">Free games &rarr;</a></p>
-    <p class="madewith">Made with care by the MZ team, for a brighter future.</p>
     <form id="email" class="entry-form" action="members/index.html" method="get">
       <label for="entryEmail">Your email opens the library</label>
       <div class="entry-row">
@@ -92,8 +106,19 @@
         <button type="submit">Open the library</button>
       </div>
       <label class="consent"><input type="checkbox" name="news" value="1"> <span>Send me MZ gifts and news. You can unsubscribe at any time.</span></label>
-      <p class="entry-note">We keep your email whether or not you tick the box, to open your trial and see who is reading. Offers and news only if you tick the box.</p>
+      <p class="entry-note"><b>No card, no app.</b> We keep your email whether or not you tick the box, to open your trial and see who is reading. Offers and news only if you tick the box.</p>
     </form>
+    <section class="starter">
+      <h2>The Bedtime Shelf</h2>
+      <p class="shelfnote">Three to start tonight. Each one reads itself aloud, page by page.</p>
+      <ul class="shelf3">
+        <li><img src="assets/bedtime-dragon.webp" alt="The Dragon in the Laundry Room" width="480" height="480"><span>The Dragon in the Laundry Room</span></li>
+        <li><img src="assets/bedtime-moon.webp" alt="The Moon That Kept Missing" width="480" height="480"><span>The Moon That Kept Missing</span></li>
+        <li><img src="assets/bedtime-whale.webp" alt="Whale of the Depths" width="480" height="480"><span>Whale of the Depths</span></li>
+      </ul>
+    </section>
+    <p class="madewith"><a class="memberlink" href="games/" style="margin:0 0 8px">Play the free games &rarr;</a></p>
+    <p class="madewith">Made with care by the MZ team, for a brighter future.</p>
     <a class="memberlink" href="members/index.html">Already have a licence? Open the library &rarr;</a>
     </div>
     </div>
