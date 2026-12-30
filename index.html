@@ -9,11 +9,12 @@
 <meta property="og:title" content="MZ Kids Fun — The MZ Kids library">
 <meta property="og:description" content="Learning that feels like play. Interactive games for children that practise thinking, memory, focus and problem solving.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-weight:600 800;font-display:swap;src:url(assets/fonts/baloo2.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/fredoka.woff2) format('woff2')}
 /* ---- outside view: the library's look, a few words, the email field ---- */
 .home{background:var(--cream);padding:26px 0 10px;text-align:center}
 .hero-grid{display:grid;gap:26px;align-items:center;justify-items:center}
