@@ -197,4 +197,54 @@ function boot(){try{scene=new THREE.Scene();scene.background=new THREE.Color(0xa
 let finger=null;el('stage').addEventListener('pointerdown',e=>{if(e.button===0&&e.isPrimary!==false)finger=[e.pointerId,e.clientX,e.clientY];});el('stage').addEventListener('pointercancel',()=>finger=null);el('stage').addEventListener('pointerup',e=>{if(!finger||finger[0]!==e.pointerId)return;const dx=e.clientX-finger[1],dy=e.clientY-finger[2];finger=null;if(Math.abs(dx)>34&&Math.abs(dx)>Math.abs(dy)*1.2){choose((pick<0?1:pick)+(dx>0?1:-1));return;}if(mode==='stop'&&draw&&Math.hypot(dx,dy)<15){const r=draw.domElement.getBoundingClientRect();const vx=e.clientX-r.left,vy=e.clientY-r.top;const closest=spots.map((spot,i)=>{const q=spot.clone().project(camera);return {i,d:Math.hypot((q.x+1)*r.width/2-vx,(1-q.y)*r.height/2-vy)};}).sort((a,b)=>a.d-b.d)[0];if(closest&&closest.d<36)choose(closest.i);}});
 window.addEventListener('keydown',e=>{if(mode!=='vehicle'&&mode!=='stop'||busy||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose((pick<0?1:pick)+(e.key==='ArrowRight'?1:-1));}if(e.key==='ArrowUp'){e.preventDefault();act();}});
 bindTap(el('sound'),()=>{muted=!muted;el('sound').textContent=muted?'Sound off':'Sound on';el('sound').setAttribute('aria-pressed',String(!muted));if(muted){window.speechSynthesis?.cancel();if(ac?.state==='running')void ac.suspend().catch(()=>{});}else sound([523]);});bindTap(el('go'),start);bindTap(el('action'),act);bindTap(el('hint'),()=>clue());boot();
-</script></body></html>
+</script><style id="mzfix">
+.stage{min-height:188px}
+.stage canvas{aspect-ratio:2.02;min-height:188px;max-height:300px}
+#mzbar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#123c56;color:#fff1ca;font:850 11px/1.2 system-ui;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+#mzbar .tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+#mzbar .tag{position:static;left:auto;top:auto;padding:2px 8px;border-radius:7px;background:#fbe199;color:#1d3a4b}
+#mzbar .mzhint{margin-left:auto;font:700 10px/1.2 system-ui;color:#a9c8d6;letter-spacing:.02em;text-transform:none}
+#mzarrows{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#e8f4f7;border-top:1px solid #cfe3e9}
+#mzarrows button{flex:1;min-height:48px;border:1.5px solid #7fb0bd;border-radius:12px;background:#fff;color:#123c56;font:850 15px/1 system-ui;display:flex;align-items:center;justify-content:center;gap:8px}
+#mzarrows button span.arw{font-size:19px;line-height:1}
+#mzarrows button:active{background:#d7ecef}
+#mzarrows .mzlbl{font:700 10px/1.25 system-ui;color:#41697a;text-align:center;max-width:118px;text-transform:uppercase;letter-spacing:.05em}
+</style>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), tag=document.getElementById('placard');
+  if(!stage||!tag||document.getElementById('mzbar')) return;
+  var bar=document.createElement('div'); bar.id='mzbar';
+  var hint=document.createElement('span'); hint.className='mzhint'; hint.textContent='Swipe, or tap the arrows';
+  stage.parentNode.insertBefore(bar, stage);
+  bar.appendChild(tag); bar.appendChild(hint);
+  var row=document.createElement('div'); row.id='mzarrows';
+  function mk(dir,word,label){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',label);
+    var a=document.createElement('span'); a.className='arw'; a.textContent=dir<0?'\u25C0':'\u25B6';
+    var t=document.createElement('span'); t.textContent=word;
+    if(dir<0){b.appendChild(a);b.appendChild(t);}else{b.appendChild(t);b.appendChild(a);}
+    b.addEventListener('click',function(){
+      try{
+        if(typeof choose==='function'&&typeof pick==='number'){
+          var base=(pick<0)?(dir>0?-1:0):pick;
+          choose((base+dir+3)%3);
+        }
+      }catch(e){}
+    });
+    return b;
+  }
+  var lbl=document.createElement('span'); lbl.className='mzlbl'; lbl.textContent='Tap to change your pick';
+  row.appendChild(mk(-1,'Back','Previous choice'));
+  row.appendChild(lbl);
+  row.appendChild(mk(1,'Next','Next choice'));
+  row.style.display='none';
+  stage.parentNode.insertBefore(row, stage.nextSibling);
+  setInterval(function(){
+    var on=false;
+    try{ on=(typeof mode==='string')&&(mode==='vehicle'||mode==='stop'); }catch(e){}
+    row.style.display = on?'flex':'none';
+  },300);
+})();
+</script>
+</body></html>
