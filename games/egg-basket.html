@@ -721,6 +721,7 @@ requestAnimationFrame(loop);
     var q = new URLSearchParams(location.search);
     var t = q.get('t') || '';
     if (!t || t.length < 40) return;
+    try{ if(q.has('t')){ q.delete('t'); var qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); } }catch(e){}
     var ITEM = "egg-basket", KIND = "game", BUILD_ID = "b80a8f8d";
     var GATE = "https://mz-members-gate.mzhse82.workers.dev";
     var CHIPS = [['pictures','Pictures'],['story','Story'],['voice','Voice'],['broken',"Didn't work"],['length','Too long or too short']];

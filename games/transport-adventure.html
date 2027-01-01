@@ -49,6 +49,7 @@ Error generating stack: `+a.message+`
     var q = new URLSearchParams(location.search);
     var t = q.get('t') || '';
     if (!t || t.length < 40) return;
+    try{ if(q.has('t')){ q.delete('t'); var qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); } }catch(e){}
     var ITEM = "transport-adventure", KIND = "game", BUILD_ID = "76cf0795";
     var GATE = "https://mz-members-gate.mzhse82.workers.dev";
     var CHIPS = [['pictures','Pictures'],['story','Story'],['voice','Voice'],['broken',"Didn't work"],['length','Too long or too short']];

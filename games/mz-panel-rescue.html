@@ -21,4 +21,108 @@ function wire(btn,i){btn.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.b
 function pick(i){if(mode!=='parts')return;selected=i;parts.forEach((p,j)=>p.setAttribute('aria-pressed',String(i===j)));hint(`Selected ${rounds[idx].q[i]}. Tap the opening or drag the piece.`)}
 wire(panel,-1);parts.forEach(wire);press('slot',()=>{const k=document.activeElement===slot;fit(selected);if(k&&mode==='power'){const next=el('next');(next.hidden?el('boat'):next).focus({preventScroll:true})}});press('boat',()=>{if(!el('choices').hidden)power('boat')});press('cove',()=>{if(!el('choices').hidden)power('cove')});press('next',()=>{idx=(idx+1)%rounds.length;init();panel.focus({preventScroll:true})});init();
 })();</script><p id="mz-lang" style="position:fixed;left:0;right:0;bottom:3px;margin:0;text-align:center;pointer-events:none;z-index:9"><span style="display:inline-block;background:rgba(20,18,48,.62);color:#fff7e8;font:600 11px system-ui,-apple-system,'Segoe UI',sans-serif;padding:2px 9px;border-radius:999px">English • Sound controls</span></p>
+<script>/* MZ star rating: shown only to a visitor who arrived with a pass in the URL */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var t = q.get('t') || '';
+    if (!t || t.length < 40) return;
+    try{ if(q.has('t')){ q.delete('t'); var qs=q.toString(); history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash); } }catch(e){}
+    var ITEM = "panel-rescue", KIND = "game", BUILD_ID = "452cbdc8";
+    var GATE = "https://mz-members-gate.mzhse82.workers.dev";
+    var CHIPS = [['pictures','Pictures'],['story','Story'],['voice','Voice'],['broken',"Didn't work"],['length','Too long or too short']];
+    if (document.getElementById('mzRate')) return;
+    var box = document.createElement('div');
+    box.id = 'mzRate';
+    box.setAttribute('role','group');
+    box.setAttribute('aria-label','Rate this');
+    box.style.cssText = 'position:fixed;right:12px;bottom:46px;z-index:2147483000;display:flex;align-items:center;gap:6px;'+
+      'font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;color:#191a4a;background:rgba(255,255,255,.95);'+
+      'border:1px solid rgba(25,26,74,.18);border-radius:999px;padding:6px 10px;box-shadow:0 4px 14px rgba(25,26,74,.16);max-width:calc(100% - 24px)';
+    var label = document.createElement('span');
+    label.textContent = 'Rate';
+    box.appendChild(label);
+    function post(path, body, done){
+      if (path === '/api/rate' && !window.__mzConsent) { askConsent(path, body, done); return; }
+      send(path, body, done);
+    }
+    function askConsent(path, body, done){
+      box.textContent = ''; box.style.flexWrap = 'wrap'; box.style.justifyContent = 'flex-end'; box.style.padding = '8px 10px';
+      var q = document.createElement('span'); q.style.cssText = 'flex:1 1 100%;margin-bottom:2px'; q.textContent = 'Save this rating with your account?';
+      var yes = document.createElement('button'); yes.type = 'button'; yes.textContent = 'Save';
+      var no = document.createElement('button'); no.type = 'button'; no.textContent = 'Don’t save';
+      var pol = document.createElement('a'); pol.href = 'https://mzkidsfun.com/privacy.html';
+      pol.textContent = 'Privacy'; pol.target = '_blank'; pol.rel = 'noopener';
+      var bs = 'border:1px solid rgba(25,26,74,.25);background:#fff7e8;color:#191a4a;border-radius:999px;min-height:34px;padding:6px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;margin-left:4px';
+      yes.style.cssText = bs; no.style.cssText = bs;
+      pol.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:600 14px system-ui,sans-serif;color:#191a4a;text-decoration:underline;margin-left:4px';
+      yes.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); window.__mzConsent = 1; box.textContent = 'Sending\u2026'; send(path, body, done); };
+      no.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); box.textContent = ''; box.style.display = 'none'; };
+      box.appendChild(q); box.appendChild(yes); box.appendChild(no); box.appendChild(pol);
+    }
+    function send(path, body, done){
+      fetch(GATE + path + '?t=' + encodeURIComponent(t), { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(body) })
+        .then(function(r){ return r.json(); })
+        .then(function(d){ done(d && d.ok); })
+        .catch(function(){ done(false); });
+    }
+    function askWhy(){
+      box.textContent = '';
+      var wrap = document.createElement('span');
+      wrap.style.cssText = 'display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap';
+      var closed = false, timer = null;
+      function close(){ if(closed) return; closed = true; if(timer){clearTimeout(timer);timer=null;} box.textContent = 'Thank you'; }
+      CHIPS.forEach(function(c){
+        var chip = document.createElement('button');
+        chip.type = 'button'; chip.textContent = c[1];
+        chip.style.cssText = 'border:1px solid rgba(25,26,74,.18);background:#fff7e8;color:#191a4a;border-radius:999px;padding:4px 8px;font:600 11px system-ui,sans-serif;cursor:pointer';
+        chip.onclick = function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          if (closed) return;
+          closed = true; if(timer){clearTimeout(timer);timer=null;}
+          box.textContent = 'Sending\u2026';
+          post('/api/rate/why', { item: ITEM, kind: KIND, why: c[0], v: 'game@' + ITEM + '@' + BUILD_ID }, function(){ box.textContent = 'Thank you'; });
+        };
+        wrap.appendChild(chip);
+      });
+      box.appendChild(wrap);
+      timer = setTimeout(close, 8000);
+    }
+    function star(n){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = '\u2605'; b.setAttribute('aria-label', n + ' of 5');
+      b.style.cssText = 'border:0;background:none;padding:0 1px;font-size:16px;line-height:1;cursor:pointer;color:#c9a227';
+      b.onclick = function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        box.textContent = 'Sending\u2026';
+        post('/api/rate', { item: ITEM, kind: KIND, stars: n, v: 'game@' + ITEM + '@' + BUILD_ID }, function(ok){
+          if (!ok) { box.textContent = 'Could not save'; return; }
+          if (n <= 3) { askWhy(); } else { box.textContent = 'Thank you'; }
+        });
+      };
+      return b;
+    }
+    function open(){
+      box.textContent = '';
+      var lab = document.createElement('span'); lab.textContent = 'How was it?';
+      box.appendChild(lab);
+      for (var i = 1; i <= 5; i++) box.appendChild(star(i));
+      box.onclick = null;
+    }
+    box.onclick = open;
+    box.style.cursor = 'pointer';
+    box.style.display = 'none';
+    (document.body || document.documentElement).appendChild(box);
+    /* The clock starts on the first tap, never at load, and a title screen nobody
+       touches never reveals it. Reveal needs 8 taps AND 20s of play since that first tap. */
+    var taps = 0, firstTap = 0, shown = false, timer = 0;
+    function reveal(){ if (shown) return; shown = true; box.style.display = 'flex'; }
+    function check(){ if (taps >= 8 && firstTap && (Date.now() - firstTap) >= 20000) reveal(); }
+    document.addEventListener('pointerdown', function(){
+      if (!firstTap) { firstTap = Date.now(); timer = setInterval(check, 1000); }
+      taps++; check();
+    }, true);
+  }catch(e){}
+})();
+</script>
 </body></html>
