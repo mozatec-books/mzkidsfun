@@ -136,14 +136,15 @@
     <button type="button" class="play" id="mz-sample-play" aria-label="Play the narration">Play narration</button>
     <button type="button" id="mz-sample-next" aria-label="Next page">Next &rarr;</button>
   </div>
-  <div class="mz-dots" id="mz-sample-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
-  <p class="mz-note">The full book is inside the library.</p>
+  <div class="mz-dots" id="mz-sample-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+  <p class="mz-note">Four pages of the book, free. The rest is inside the library.</p>
   <script>
   (function(){
     var PAGES = [
       {img:'/assets/sample/72-page-1.webp', w:900, h:900, alt:'Cover of The Elbow That Lifts a Bucket', cap:'The Elbow That Lifts a Bucket', audio:'/assets/sample/72-clip-1.mp3'},
       {img:'/assets/sample/72-page-2.webp', w:900, h:504, alt:'A bone with a muscle attached at the front, circled, with an arrow showing it pulling the bone up', cap:'A rope that pulls.', audio:'/assets/sample/72-clip-2.mp3'},
-      {img:'/assets/sample/72-page-3.webp', w:900, h:504, alt:'Two arms side by side: one bent with the muscle short, one straight', cap:'Pull, never push.', audio:'/assets/sample/72-clip-3.mp3'}
+      {img:'/assets/sample/72-page-3.webp', w:900, h:504, alt:'Two arms side by side: one bent with the muscle short, one straight', cap:'Pull, never push.', audio:'/assets/sample/72-clip-3.mp3'},
+      {img:'/assets/sample/72-page-4.webp', w:900, h:504, alt:'A joint seen as a lever, with a red muscle above and a blue muscle below and arrows showing each one pulling', cap:'One pulls, the other lets go.', audio:'/assets/sample/72-clip-4.mp3'}
     ];
     var i = 0, audio = null, img = document.getElementById('mz-sample-img'), cap = document.getElementById('mz-sample-cap');
     var prev = document.getElementById('mz-sample-prev'), next = document.getElementById('mz-sample-next'), play = document.getElementById('mz-sample-play');
