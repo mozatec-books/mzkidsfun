@@ -103,6 +103,72 @@
       <li>Ages 4 to 8</li>
       <li>24-hour refund</li>
     </ul>
+<!-- MZ free sample: three pages of one book, read aloud, no email. -->
+<section class="mz-sample" id="mz-look-inside" aria-labelledby="mz-sample-title">
+  <style>
+    .mz-sample{--ink:#191a4a;--cream:#fff7e8;--gold:#e8b23a;background:#3f2f7a;color:var(--cream);
+      padding:28px 16px 34px;border-radius:22px;margin:26px auto;max-width:720px;box-sizing:border-box}
+    .mz-sample h2{font-family:'Baloo 2',system-ui,sans-serif;font-size:1.45rem;line-height:1.2;margin:0 0 6px;text-align:center;color:#fff7e8}
+    .mz-sample p.lead{margin:0 auto 18px;max-width:34em;text-align:center;font-size:.98rem;opacity:.95;color:#fff7e8}
+    .mz-stage{position:relative;background:#241a52;border-radius:18px;padding:10px;box-sizing:border-box}
+    .mz-stage img{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+    .mz-stage figcaption{margin:10px 2px 2px;font-size:.92rem;line-height:1.35;opacity:.95;color:#fff7e8;min-height:2.6em}
+    .mz-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+    .mz-controls button{min-height:44px;min-width:44px;border:0;border-radius:999px;cursor:pointer;
+      font:700 15px/1 'Baloo 2',system-ui,sans-serif;color:var(--ink);background:var(--cream);padding:0 16px}
+    .mz-controls button[disabled]{opacity:.35;cursor:default}
+    .mz-controls .play{background:var(--gold)}
+    .mz-dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .mz-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,247,232,.35)}
+    .mz-dots span.on{background:var(--gold)}
+    .mz-note{text-align:center;font-size:.82rem;opacity:.8;color:#fff7e8;margin:12px 0 0}
+    @media (max-width:420px){.mz-sample{margin:20px 10px;padding:22px 12px 26px}.mz-sample h2{font-size:1.25rem}}
+  </style>
+  <h2 id="mz-sample-title">Look inside a book, free</h2>
+  <p class="lead">A page from <b>The Elbow That Lifts a Bucket</b>, read aloud. No email, nothing to sign up for.</p>
+  <div class="mz-stage">
+    <img id="mz-sample-img" src="/assets/sample/72-page-1.webp" width="900" height="900"
+         alt="Cover of The Elbow That Lifts a Bucket" loading="lazy" decoding="async">
+    <figcaption id="mz-sample-cap">The Elbow That Lifts a Bucket</figcaption>
+  </div>
+  <div class="mz-controls">
+    <button type="button" id="mz-sample-prev" disabled aria-label="Previous page">&larr; Back</button>
+    <button type="button" class="play" id="mz-sample-play" aria-label="Play the narration">Play narration</button>
+    <button type="button" id="mz-sample-next" aria-label="Next page">Next &rarr;</button>
+  </div>
+  <div class="mz-dots" id="mz-sample-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+  <p class="mz-note">The full book is inside the library.</p>
+  <script>
+  (function(){
+    var PAGES = [
+      {img:'/assets/sample/72-page-1.webp', w:900, h:900, alt:'Cover of The Elbow That Lifts a Bucket', cap:'The Elbow That Lifts a Bucket', audio:'/assets/sample/72-clip-1.mp3'},
+      {img:'/assets/sample/72-page-2.webp', w:900, h:504, alt:'A boy carrying a bucket past a well at sunset', cap:'He carried the bucket the way his grandmother taught him.', audio:'/assets/sample/72-clip-2.mp3'},
+      {img:'/assets/sample/72-page-3.webp', w:900, h:504, alt:'A close-up of an arm bending at the elbow', cap:'Bend at the elbow, not at the back.', audio:'/assets/sample/72-clip-3.mp3'}
+    ];
+    var i = 0, audio = null, img = document.getElementById('mz-sample-img'), cap = document.getElementById('mz-sample-cap');
+    var prev = document.getElementById('mz-sample-prev'), next = document.getElementById('mz-sample-next'), play = document.getElementById('mz-sample-play');
+    var dots = document.getElementById('mz-sample-dots').children;
+    function stop(){ if(audio){ audio.pause(); audio = null; } play.textContent = 'Play narration'; }
+    function show(n){
+      stop(); i = Math.max(0, Math.min(PAGES.length - 1, n));
+      var p = PAGES[i];
+      img.src = p.img; img.width = p.w; img.height = p.h; img.alt = p.alt; cap.textContent = p.cap;
+      prev.disabled = i === 0; next.disabled = i === PAGES.length - 1;
+      for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : '';
+    }
+    play.addEventListener('click', function(){
+      if (audio && !audio.paused) { stop(); return; }
+      stop();
+      audio = new Audio(PAGES[i].audio);
+      audio.play().then(function(){ play.textContent = 'Pause'; }).catch(function(){ play.textContent = 'Play narration'; });
+      audio.addEventListener('ended', function(){ play.textContent = 'Play narration'; });
+    });
+    prev.addEventListener('click', function(){ show(i - 1); });
+    next.addEventListener('click', function(){ show(i + 1); });
+    show(0);
+  })();
+  </script>
+</section>
     <section id="sample" class="sample-slot" hidden>
       <video id="sampleClip" muted autoplay loop playsinline preload="metadata" poster="assets/sample-poster.webp" aria-label="A short sample of a story page reading itself aloud"></video>
     </section>
