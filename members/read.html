@@ -160,5 +160,75 @@
 })();
 </script>
 
+<script>/* MZ star rating on the story end card: only for a visitor with a pass */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var t = q.get('t') || '', b = (q.get('b')||'').replace(/[^0-9]/g,'');
+    if (!t || t.length < 40 || !b) return;
+    var BUILD_ID = 'bbb4f20e';
+    var box = document.createElement('div');
+    box.id = 'mzRate'; box.setAttribute('role','group'); box.setAttribute('aria-label','Rate this story');
+    box.style.cssText = 'position:fixed;right:12px;bottom:100px;z-index:2147483000;display:none;align-items:center;gap:6px;'+
+      'font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;color:#191a4a;background:rgba(255,255,255,.95);'+
+      'border:1px solid rgba(25,26,74,.18);border-radius:999px;padding:6px 10px;box-shadow:0 4px 14px rgba(25,26,74,.16)';
+    var lab = document.createElement('span'); lab.textContent = 'Rate this story'; box.appendChild(lab);
+    function send(path, body, done){
+      fetch('https://mz-members-gate.mzhse82.workers.dev'+path+'?t='+encodeURIComponent(t),{method:'POST',
+        headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify(body)})
+        .then(function(r){return r.json();})
+        .then(function(d){ done(d && d.ok); })
+        .catch(function(){ done(false); });
+    }
+    function post(path, body, done){
+      if (path === '/api/rate' && !window.__mzConsent) { askConsent(path, body, done); return; }
+      send(path, body, done);
+    }
+    function askConsent(path, body, done){
+      box.textContent = ''; box.style.flexWrap = 'wrap'; box.style.justifyContent = 'flex-end'; box.style.padding = '8px 10px';
+      var q = document.createElement('span'); q.style.cssText = 'flex:1 1 100%;margin-bottom:2px'; q.textContent = 'Save this rating with your account?';
+      var yes = document.createElement('button'); yes.type = 'button'; yes.textContent = 'Save';
+      var no = document.createElement('button'); no.type = 'button'; no.textContent = 'Don’t save';
+      var pol = document.createElement('a'); pol.href = 'https://mzkidsfun.com/privacy.html';
+      pol.textContent = 'Privacy'; pol.target = '_blank'; pol.rel = 'noopener';
+      var bs = 'border:1px solid rgba(25,26,74,.25);background:#fff7e8;color:#191a4a;border-radius:999px;min-height:44px;padding:6px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;margin-left:4px';
+      yes.style.cssText = bs; no.style.cssText = bs;
+      pol.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:600 14px system-ui,sans-serif;color:#191a4a;text-decoration:underline;margin-left:4px';
+      yes.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); window.__mzConsent = 1; box.textContent = 'Sending…'; send(path, body, done); };
+      no.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation();
+        // A decline is not the end: put the star row back so a change of mind is one tap away.
+        box.textContent = ''; box.style.flexWrap = ''; box.style.justifyContent = ''; box.style.padding = '6px 10px';
+        var again = document.createElement('span'); again.textContent = 'Rate this story'; box.appendChild(again);
+        for (var k = 1; k <= 5; k++) box.appendChild(star(k));
+      };
+      box.appendChild(q); box.appendChild(yes); box.appendChild(no); box.appendChild(pol);
+    }
+    function star(n){
+      var s = document.createElement('button'); s.type='button'; s.textContent='★';
+      s.setAttribute('aria-label', n + ' of 5');
+      s.style.cssText='border:0;background:none;padding:0 1px;font-size:16px;line-height:1;cursor:pointer;color:#c9a227';
+      s.onclick=function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        box.textContent='Sending…';
+        post('/api/rate', {item:b, kind:'book', stars:n, v:'book@'+b+'@'+BUILD_ID}, function(ok){
+          box.textContent = ok ? 'Thank you' : 'Could not save';
+        });
+      };
+      return s;
+    }
+    for (var i=1;i<=5;i++) box.appendChild(star(i));
+    document.body.appendChild(box);
+    var seen=false;
+    setInterval(function(){
+      if (seen) return;
+      var c = document.getElementById('count');
+      if (!c) return;
+      var m = /^(\d+)\s*\/\s*(\d+)$/.exec((c.textContent||'').trim());
+      if (m && m[1] === m[2] && +m[2] > 1) { seen = true; box.style.display = 'flex'; }
+    }, 700);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
