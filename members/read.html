@@ -160,46 +160,5 @@
 })();
 </script>
 
-<script>/* MZ star rating on the story end card: only for a visitor with a pass */
-(function(){
-  try{
-    var q = new URLSearchParams(location.search);
-    var t = q.get('t') || '', b = (q.get('b')||'').replace(/[^0-9]/g,'');
-    if (!t || t.length < 40 || !b) return;
-    var box = document.createElement('div');
-    box.id = 'mzRate'; box.setAttribute('role','group'); box.setAttribute('aria-label','Rate this story');
-    box.style.cssText = 'position:fixed;right:12px;bottom:100px;z-index:2147483000;display:none;align-items:center;gap:6px;'+
-      'font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;color:#191a4a;background:rgba(255,255,255,.95);'+
-      'border:1px solid rgba(25,26,74,.18);border-radius:999px;padding:6px 10px;box-shadow:0 4px 14px rgba(25,26,74,.16)';
-    var lab = document.createElement('span'); lab.textContent = 'Rate this story'; box.appendChild(lab);
-    function star(n){
-      var s = document.createElement('button'); s.type='button'; s.textContent='★';
-      s.setAttribute('aria-label', n + ' of 5');
-      s.style.cssText='border:0;background:none;padding:0 1px;font-size:16px;line-height:1;cursor:pointer;color:#c9a227';
-      s.onclick=function(ev){
-        ev.preventDefault(); ev.stopPropagation();
-        box.textContent='Sending…';
-        fetch('https://mz-members-gate.mzhse82.workers.dev/api/rate?t='+encodeURIComponent(t),{method:'POST',
-          headers:{'Content-Type':'text/plain'},
-          body:JSON.stringify({item:b, kind:'book', stars:n})})
-          .then(function(r){return r.json();})
-          .then(function(d){ box.textContent = d && d.ok ? 'Thank you' : 'Could not save'; })
-          .catch(function(){ box.textContent='Could not save'; });
-      };
-      return s;
-    }
-    for (var i=1;i<=5;i++) box.appendChild(star(i));
-    document.body.appendChild(box);
-    var seen=false;
-    setInterval(function(){
-      if (seen) return;
-      var c = document.getElementById('count');
-      if (!c) return;
-      var m = /^(\d+)\s*\/\s*(\d+)$/.exec((c.textContent||'').trim());
-      if (m && m[1] === m[2] && +m[2] > 1) { seen = true; box.style.display = 'flex'; }
-    }, 700);
-  }catch(e){}
-})();
-</script>
 </body>
 </html>
