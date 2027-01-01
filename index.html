@@ -17,8 +17,11 @@
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/fredoka.woff2) format('woff2')}
 /* ---- outside view: the library's look, a few words, the email field ---- */
 .home{background:var(--cream);padding:26px 0 10px;text-align:center}
+    .copy .trial{margin:6px 0 0;font:600 .95rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#6b6480;opacity:.65}
 .hero-grid{display:grid;gap:26px;align-items:center;justify-items:center}
-.shelfshot{display:block;width:100%;max-width:560px;border-radius:26px;overflow:hidden;line-height:0;
+.copy .sample-slot{max-width:100%;margin:14px 0 4px;padding:0;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px rgba(25,26,74,.16);aspect-ratio:1/1;background:#191a4a}
+    .copy .sample-slot video{display:block;width:100%;height:100%;object-fit:cover;background:#191a4a}
+    .shelfshot{display:block;width:100%;max-width:560px;border-radius:26px;overflow:hidden;line-height:0;
   box-shadow:0 22px 44px rgba(25,26,74,.24),0 4px 0 rgba(25,26,74,.10);transition:transform .18s,box-shadow .18s}
 .shelfshot:hover{transform:translateY(-3px);box-shadow:0 26px 52px rgba(25,26,74,.28),0 4px 0 rgba(25,26,74,.10)}
 .shelfshot img{width:100%;height:auto;display:block}
@@ -88,10 +91,10 @@
     <div class="hero-grid">
     <a class="shelfshot" href="#email" aria-label="Open the library"><picture><source media="(max-width:640px)" srcset="assets/shelf-phone.webp"><img src="assets/shelf.webp" alt="The MZ Kids bookshelf" width="700" height="1083"></picture></a>
     <div class="copy">
-    <h1>Picture books that read themselves aloud, plus films and games. Free for six hours, then $3 a month.</h1>
+    <h1>Picture books that read themselves aloud, plus films and games.</h1>
+    <p class="trial">Free for six hours, then $3 a month.</p>
     <p class="shelfsub">Screen time with no guilt: nothing to install, and nothing to pay to start.</p>
     <ul class="proof">
-      <li>Picture books that read themselves aloud, page by page</li>
       <li>Story films to watch together</li>
       <li>Learning games that practise thinking, memory and focus</li>
     </ul>
@@ -99,6 +102,9 @@
       <li>Ages 4 to 8</li>
       <li>24-hour refund</li>
     </ul>
+    <section id="sample" class="sample-slot" hidden>
+      <video id="sampleClip" muted autoplay loop playsinline preload="metadata" poster="assets/sample-poster.webp" aria-label="A short sample of a story page reading itself aloud"></video>
+    </section>
     <form id="email" class="entry-form" action="members/index.html" method="get">
       <label for="entryEmail">Your email opens the library</label>
       <div class="entry-row">
@@ -160,5 +166,28 @@
 })();
 </script>
 <script data-goatcounter="https://mzbooks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var sec=document.getElementById('sample'), v=document.getElementById('sampleClip');
+  if(!sec||!v) return;
+  var src='assets/sample.mp4', caps='assets/sample.vtt', still='assets/sample-poster.webp';
+  function head(u){ return fetch(u,{method:'HEAD'}).then(function(r){return r.ok;}).catch(function(){return false;}); }
+  function hide(){ sec.hidden=true; try{ v.pause(); }catch(e){} }
+  v.addEventListener('error', hide);              /* if it fails after the checks passed, take it away */
+  Promise.all([head(src),head(caps),head(still)]).then(function(res){
+    if(!res[0]||!res[1]||!res[2]) return;         /* any piece missing: the slot never appears */
+    var t=document.createElement('track');
+    t.kind='captions'; t.src=caps; t.srclang='en'; t.label='English';   /* default OFF */
+    v.appendChild(t);
+    sec.hidden=false;                              /* the 1:1 box with the poster is painted now, no flash */
+    function load(){ if(v.getAttribute('src')) return; v.setAttribute('src',src); v.play().catch(function(){}); }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); load(); } }); },{rootMargin:'400px 0px'});
+      io.observe(sec);
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ v.play().catch(function(){}); } else { v.pause(); } }); },{threshold:.5}).observe(v);
+    } else { load(); }
+  });
+})();
+</script>
 </body>
 </html>
