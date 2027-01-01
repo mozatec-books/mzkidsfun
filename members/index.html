@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2b2450">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MZ Library">
 <title>Members — MZ Kids Fun</title>
 <meta name="description" content="The MZ Kids Fun members' library: picture books with narration, story films and play games in the browser. Try six hours free, or join for $3 a month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -502,7 +510,132 @@ section.cinema, section#library { display: none !important; }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* MZ Library: keep the library pass so an installed app opens straight into the shelf.
+   Runs before the library script. It never invents a pass: it only moves the record the
+   app already reads (mz-members:pass) between sessionStorage and localStorage, and turns
+   a pass arriving as ?t= into that same record using the token's own expiry. */
+(function(){
+  try{
+    var KEY = 'mz-members:pass';
+    function expOf(tok){
+      try{
+        var b = String(tok).split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+        while(b.length % 4) b += '=';
+        var p = JSON.parse(atob(b));
+        return (p && p.exp) ? p.exp : 0;
+      }catch(e){ return 0; }
+    }
+    var q = new URLSearchParams(location.search), t = q.get('t') || '';
+    if(t && t.length >= 40){
+      var exp = expOf(t);
+      if(exp > Date.now()){
+        var rec = JSON.stringify({ data: { token: t, expiresAt: exp }, mode: 'trial' });
+        try { sessionStorage.setItem(KEY, rec); } catch(e){}
+        try { localStorage.setItem(KEY, rec); } catch(e){}
+      }
+      q.delete('t');
+      try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash); } catch(e){}
+    } else {
+      var ss = null;
+      try { ss = sessionStorage.getItem(KEY); } catch(e){}
+      if(!ss){
+        var ls = null;
+        try { ls = localStorage.getItem(KEY); } catch(e){}
+        if(ls){
+          var r = null; try { r = JSON.parse(ls); } catch(e){}
+          if(r && r.data && r.data.token && r.data.expiresAt > Date.now()){
+            try { sessionStorage.setItem(KEY, ls); } catch(e){}
+          }
+        }
+      }
+    }
+    try { localStorage.removeItem('mz-pwa-pass'); } catch(e){}
+  }catch(e){}
+})();
+</script>
 <script src="https://mz-members-gate.mzhse82.workers.dev/app.js?v=20261229"></script>
 <script data-goatcounter="https://mzbooks.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+/* MZ Library: installable from the browser. The pass flow is untouched: this only
+   registers a shell service worker and offers an install button. */
+(function(){
+  try { if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function(){}); }); } } catch(e){}
+  var KEY = 'mz-pwa-dismiss';
+  function dismissed(){ try { return localStorage.getItem(KEY) === '1'; } catch(e){ return false; } }
+  function remember(){ try { localStorage.setItem(KEY, '1'); } catch(e){} }
+  var pill = null, deferred = null;
+  var base = 'position:fixed;left:12px;bottom:12px;z-index:2147482000;background:#fff7e8;color:#191a4a;'
+           + 'font:700 14px/1.25 Fredoka,system-ui,-apple-system,"Segoe UI",sans-serif;'
+           + 'box-shadow:0 6px 18px rgba(0,0,0,.28);border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer';
+  function hide(){ if (pill && pill.parentNode) pill.parentNode.removeChild(pill); pill = null; }
+  function button(text, onClick){
+    if (dismissed() || pill) return;
+    pill = document.createElement('button');
+    pill.type = 'button'; pill.textContent = text; pill.style.cssText = base;
+    pill.onclick = onClick; document.body.appendChild(pill);
+  }
+  function sheet(){
+    if (!pill) return;
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;max-width:340px;z-index:2147482001;'
+      + 'background:#fff7e8;color:#191a4a;border-radius:18px;padding:14px 16px 12px;box-shadow:0 10px 28px rgba(0,0,0,.32);'
+      + 'font:600 14px/1.4 Fredoka,system-ui,-apple-system,"Segoe UI",sans-serif';
+    var t = document.createElement('p');
+    t.textContent = 'Add MZ Library to your home screen: tap the Share button, then "Add to Home Screen".';
+    t.style.cssText = 'margin:0 0 10px';
+    var ok = document.createElement('button');
+    ok.type = 'button'; ok.textContent = 'Got it';
+    ok.style.cssText = 'min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#191a4a;color:#fff7e8;font:700 14px/1 Fredoka,system-ui,sans-serif;cursor:pointer';
+    ok.onclick = function(){ remember(); if (box.parentNode) box.parentNode.removeChild(box); hide(); };
+    box.appendChild(t); box.appendChild(ok); document.body.appendChild(box);
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    button('Install app', function(){
+      if (deferred) { deferred.prompt(); deferred = null; }
+      hide();
+    });
+  });
+  window.addEventListener('appinstalled', function(){ remember(); hide(); });
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (ios && !standalone) {
+    window.addEventListener('load', function(){ setTimeout(function(){ button('Add to Home Screen', sheet); }, 5000); });
+  }
+})();
+</script>
+
+<script>
+/* Mirror the library pass into localStorage while it lives in sessionStorage, so the next
+   launch of the installed app can restore it; clear the copy the moment the reader signs out. */
+(function(){
+  var KEY = 'mz-members:pass', seen = false;
+  function tick(){
+    var ss = null, ls = null;
+    try { ss = sessionStorage.getItem(KEY); } catch(e){}
+    try { ls = localStorage.getItem(KEY); } catch(e){}
+    if(ss){ seen = true; if(ss !== ls){ try { localStorage.setItem(KEY, ss); } catch(e){} } }
+    else if(seen && ls){ try { localStorage.removeItem(KEY); } catch(e){} }
+  }
+  function watchSignout(){
+    var so = document.getElementById('signout');
+    if(so && !so.__mzPwa){
+      so.__mzPwa = 1;
+      so.addEventListener('click', function(){
+        setTimeout(function(){
+          var ss = null; try { ss = sessionStorage.getItem(KEY); } catch(e){}
+          if(!ss){ try { localStorage.removeItem(KEY); } catch(e){} }
+        }, 60);
+      });
+    }
+  }
+  setInterval(function(){ tick(); watchSignout(); }, 1000);
+  window.addEventListener('pagehide', tick);
+  document.addEventListener('visibilitychange', tick);
+  watchSignout(); tick();
+})();
+</script>
 </body>
 </html>
