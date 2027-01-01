@@ -10,9 +10,12 @@
  html,body{margin:0;height:100%;background:#2b2450;color:var(--paper);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
  #page{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.4)}
- #bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;background:linear-gradient(to top,rgba(20,16,40,.92),rgba(20,16,40,.55) 70%,transparent)}
- #bar button{background:#ffd24d;color:#191a4a;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:.95rem}
- #bar .count{margin-left:auto;opacity:.85;font-size:.9rem}
+ #bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:3px;align-items:center;background:linear-gradient(to top,rgba(20,16,40,.92),rgba(20,16,40,.55) 70%,transparent)}
+ #bar button{background:#ffd24d;color:#191a4a;border:0;border-radius:999px;padding:8px 8px;font-weight:700;font-size:.86rem;white-space:nowrap}
+ #bar button#play{background:#191a4a;color:#fff7e8;box-shadow:0 3px 10px rgba(25,26,74,.28);letter-spacing:.01em;display:inline-flex;align-items:center;gap:7px}
+ #bar button#play .dot{width:9px;height:9px;border-radius:2px;background:#ffd24d;display:inline-block}
+ #bar .count{margin-left:auto;opacity:.85;font-size:.78rem;letter-spacing:-.2px;white-space:nowrap;padding-right:2px}
+ @media (max-width:379px){#bar{gap:2px;padding:9px 5px calc(9px + env(safe-area-inset-bottom))} #bar button{padding:7px 6px;font-size:.74rem} #bar .count{font-size:.72rem;padding-right:1px}}
  #note{position:fixed;top:12px;left:0;right:0;text-align:center;font-size:.9rem;opacity:.9;padding:0 14px}
  .nav{position:fixed;top:0;bottom:70px;width:35%;z-index:2}
  #prev{left:0} #next{right:0}
@@ -23,7 +26,7 @@
 <div class="nav" id="prev" aria-label="Previous page"></div><div class="nav" id="next" aria-label="Next page"></div>
 <div id="note">Loading…</div>
 <div id="bar">
-  <button id="play">Play narration</button>
+  <button id="play" style="visibility:hidden"><span class="dot" aria-hidden="true"></span><span class="lbl">Play narration</span></button>
   <button id="turn">Next page ›</button>
   <button id="back">Back</button>
   <span class="count" id="count"></span>
@@ -37,6 +40,8 @@
   var song=q.get("song")||"";
   var img=document.getElementById("page"), note=document.getElementById("note"), count=document.getElementById("count");
   if(!b||(!t&&!song)){ note.textContent="Open this book from the members' shelf."; return; }
+  var playBtn=document.getElementById("play");
+  if(!song && playBtn) playBtn.style.visibility="visible";
   var M=null, i=0, audio=null, clipMode=false, clip=null;
   function url(name){ return BASE+"/media/books/"+b+"/"+name+"?t="+encodeURIComponent(t); }
   function mzHit(path){
@@ -59,7 +64,7 @@
     i=k;
     if(mzBook && !mzDone && k === (M.pages - 1)){ mzDone = true; mzHit("reached/book/" + mzBook); }
     img.src=url("page-"+String(i+1).padStart(3,"0")+".png");
-    count.textContent=(i+1)+" / "+M.pages;
+    count.textContent=(i+1)+"/"+M.pages;
     document.title=(M.title||"MZ book")+" · MZ Kids";
     if(i+1<M.pages){ var pre=new Image(); pre.src=url("page-"+String(i+2).padStart(3,"0")+".png"); }
   }
@@ -102,23 +107,34 @@
   fetch(url("book.json")).then(function(r){ if(!r.ok) throw new Error("book "+r.status); return r.json(); })
     .then(function(m){ M=m; note.textContent=""; show(0);
       if(song){
-        var SONG="https://mozatec-books.github.io/mz-kids/free/m-and-z/the-day-we-said-hello.mp3";
+        var SONG="https://mz-library.mzhse82.workers.dev/media/songs/the-day-we-said-hello.mp3?t="+encodeURIComponent(t);
         var s=new Audio(SONG); s.preload="auto";
-        document.title="The MZ friends song \u00b7 MZ Kids";
+        /* No song button at all: the song starts as the book opens. If the browser
+           blocks that first attempt, the next tap anywhere on the page starts it. */
+        /* No play control: the song starts as the book opens. The only control is Stop. */
+        var lbl = btn.querySelector('.lbl');
+        if (lbl) lbl.textContent = "Stop"; else btn.textContent = "Stop";
+        btn.style.visibility = "visible";
         function startSong(){
-          s.play().then(function(){ btn.textContent="Pause the song"; note.textContent="The Day We Said Hello"; })
-            .catch(function(){ note.textContent="Tap anywhere to play the friends song"; });
+          s.play().then(function(){ note.textContent = "The Day We Said Hello"; })
+            .catch(function(){
+              note.textContent = "";
+              var go = function(ev){
+                /* a tap on the stop control is the control's business, never the retry */
+                if (btn && (ev.target === btn || btn.contains(ev.target))) return;
+                document.removeEventListener("pointerdown", go, true);
+                if (s.paused) startSong();
+              };
+              document.addEventListener("pointerdown", go, true);
+            });
         }
-        btn.textContent="Play the song";
+        btn.addEventListener("click", function(){
+          s.pause(); s.currentTime = 0;
+          btn.style.visibility = "hidden";   /* nothing left to stop */
+          note.textContent = "";
+        });
+        s.addEventListener("ended", function(){ btn.style.visibility = "hidden"; });
         startSong();
-        document.addEventListener("pointerdown",function once(){
-          document.removeEventListener("pointerdown",once);
-          if(s.paused) startSong();
-        });
-        btn.addEventListener("click",function(){
-          if(s.paused){ startSong(); } else { s.pause(); btn.textContent="Play the song"; }
-        });
-        s.addEventListener("ended",function(){ btn.textContent="Play the song"; });
         var dl=document.createElement("a");
         dl.href="https://mz-members-gate.mzhse82.workers.dev/members/friends-book.pdf";
         dl.setAttribute("download","MZ-Friends-Book-M-and-Z.pdf");
@@ -141,6 +157,48 @@
       }
     })
     .catch(function(e){ note.textContent="This book did not load ("+e.message+")."; });
+})();
+</script>
+
+<script>/* MZ star rating on the story end card: only for a visitor with a pass */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var t = q.get('t') || '', b = (q.get('b')||'').replace(/[^0-9]/g,'');
+    if (!t || t.length < 40 || !b) return;
+    var box = document.createElement('div');
+    box.id = 'mzRate'; box.setAttribute('role','group'); box.setAttribute('aria-label','Rate this story');
+    box.style.cssText = 'position:fixed;right:12px;bottom:100px;z-index:2147483000;display:none;align-items:center;gap:6px;'+
+      'font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;color:#191a4a;background:rgba(255,255,255,.95);'+
+      'border:1px solid rgba(25,26,74,.18);border-radius:999px;padding:6px 10px;box-shadow:0 4px 14px rgba(25,26,74,.16)';
+    var lab = document.createElement('span'); lab.textContent = 'Rate this story'; box.appendChild(lab);
+    function star(n){
+      var s = document.createElement('button'); s.type='button'; s.textContent='★';
+      s.setAttribute('aria-label', n + ' of 5');
+      s.style.cssText='border:0;background:none;padding:0 1px;font-size:16px;line-height:1;cursor:pointer;color:#c9a227';
+      s.onclick=function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        box.textContent='Sending…';
+        fetch('https://mz-members-gate.mzhse82.workers.dev/api/rate?t='+encodeURIComponent(t),{method:'POST',
+          headers:{'Content-Type':'text/plain'},
+          body:JSON.stringify({item:b, kind:'book', stars:n})})
+          .then(function(r){return r.json();})
+          .then(function(d){ box.textContent = d && d.ok ? 'Thank you' : 'Could not save'; })
+          .catch(function(){ box.textContent='Could not save'; });
+      };
+      return s;
+    }
+    for (var i=1;i<=5;i++) box.appendChild(star(i));
+    document.body.appendChild(box);
+    var seen=false;
+    setInterval(function(){
+      if (seen) return;
+      var c = document.getElementById('count');
+      if (!c) return;
+      var m = /^(\d+)\s*\/\s*(\d+)$/.exec((c.textContent||'').trim());
+      if (m && m[1] === m[2] && +m[2] > 1) { seen = true; box.style.display = 'flex'; }
+    }, 700);
+  }catch(e){}
 })();
 </script>
 </body>
