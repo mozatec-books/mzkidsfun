@@ -551,6 +551,30 @@ section.cinema, section#library { display: none !important; }
       }
     }
     try { localStorage.removeItem('mz-pwa-pass'); } catch(e){}
+    // The library does not store a pass by itself, so keep the one the gate hands it.
+    // This only observes the response of the gate's own call; the request is untouched.
+    var of = window.fetch;
+    if(of){
+      window.fetch = function(input, init){
+        var url = (typeof input === 'string') ? input : ((input && input.url) || '');
+        var p = of.apply(this, arguments);
+        try{
+          if(/\/api\/(trial|unlock|owner)(\?|$)/.test(url)){
+            p.then(function(res){
+              if(!res || !res.ok) return;
+              res.clone().json().then(function(d){
+                if(d && d.ok && d.token && d.expiresAt){
+                  var rec2 = JSON.stringify({ data: { token: d.token, expiresAt: d.expiresAt }, mode: /\/api\/trial/.test(url) ? 'trial' : 'key' });
+                  try { sessionStorage.setItem(KEY, rec2); } catch(e){}
+                  try { localStorage.setItem(KEY, rec2); } catch(e){}
+                }
+              }).catch(function(){});
+            }).catch(function(){});
+          }
+        }catch(e){}
+        return p;
+      };
+    }
   }catch(e){}
 })();
 </script>
