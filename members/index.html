@@ -124,6 +124,18 @@
   .box .plate{margin-top:-14px;position:relative;display:inline-block;background:#fdf6e7;color:#3a2410;font-weight:800;
     font-size:.72rem;padding:4px 7px;border-radius:5px;box-shadow:0 2px 4px rgba(0,0,0,.25);max-width:100%;
     line-height:1.15;white-space:normal;word-break:break-word}
+
+  /* Category plates: each shelf section keeps its own tone so it reads as a button.
+     Light tint with dark ink of the same hue, so every label stays readable. */
+  .box .plate{border:1px solid rgba(58,36,16,.16)}
+  .box[data-box="learning"] .plate{background:linear-gradient(180deg,#e6f7f1,#cfeade);color:#0f5245;border-color:#0f524533}
+  .box[data-box="stories"] .plate{background:linear-gradient(180deg,#fde7ee,#f9d0dd);color:#7e1c39;border-color:#7e1c3933}
+  .box[data-box="hold"] .plate{background:linear-gradient(180deg,#fcefcf,#f7e0ab);color:#6f4304;border-color:#6f430433}
+  .box[data-box="calm"] .plate{background:linear-gradient(180deg,#eee7fc,#ddcffa);color:#43257e;border-color:#43257e33}
+  .box[data-box="skills"] .plate{background:linear-gradient(180deg,#e2f3e7,#cbe8d4);color:#1a5535;border-color:#1a553533}
+  .box[data-box="learninggames"] .plate{background:linear-gradient(180deg,#fde8dd,#fbd3c1);color:#7f2f10;border-color:#7f2f1033}
+  .box[data-box="fungames"] .plate{background:linear-gradient(180deg,#e0effc,#c9e2fa);color:#114a72;border-color:#114a7233}
+  .box.film .plate{background:linear-gradient(180deg,#e6e8fc,#d3d7f8);color:#2b2f7a;border-color:#2b2f7a33}
   .box[disabled]{cursor:default;opacity:.92}
   .box .hold{position:absolute;top:-10px;right:2px;background:#f7e6a8;color:#4a3410;font-size:.62rem;font-weight:800;
     padding:2px 6px;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
@@ -188,12 +200,12 @@
     padding:16px 16px 22px;max-height:78vh;overflow:auto;transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.8,.2,1);
     box-shadow:0 -12px 30px rgba(0,0,0,.3)}
   .sheet.on{transform:none}
-  .sheet h2{margin:0 0 4px;font-size:1.15rem;color:var(--indigo)}
-  .sheet p.sub{margin:0 0 12px;font-size:.9rem;color:#4b5a6b}
+  .sheet h2{margin:0 0 4px;font-size:1.15rem;color:var(--indigo);padding-right:86px}
+  .sheet p.sub{margin:0 0 12px;font-size:.9rem;color:#4b5a6b;padding-right:86px}
   .sheet .close{position:absolute;right:14px;top:12px;border:0;background:#ece9dc;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
   .sheet .items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .sheet .item{display:block;text-decoration:none;color:inherit;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 0 rgba(25,26,74,.08)}
-  .sheet .item img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff7e8;display:block}
+  .sheet .item img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff7e8;display:block}
   .notecopy{margin:10px 2px;line-height:1.45;font-size:.97rem}
   .sheet .item.pay{grid-column:1/-1;background:var(--coral);box-shadow:0 5px 0 rgba(25,26,74,.22)}
   .sheet .item.pay span{color:#2a0d0a;font-size:.98rem;padding:14px 12px;text-align:center}
