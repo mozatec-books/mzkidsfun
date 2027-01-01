@@ -69,35 +69,52 @@ const Sound = (() => {
   let muted = false;
   function build() {
     if (ctx) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0.55;
-    const dest = ctx.createMediaStreamDestination();
-    master.connect(dest); master.connect(ctx.destination);
-    el = document.createElement('audio');
-    el.autoplay = true; el.playsInline = true;
-    el.srcObject = dest.stream;
-    el.style.display = 'none';
-    document.body.appendChild(el);
-    el.play().catch(() => {});
-    musicGain = ctx.createGain(); musicGain.gain.value = 1; musicGain.connect(master);
-    sfxGain = ctx.createGain(); sfxGain.gain.value = 1; sfxGain.connect(master);
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.55;
+      /* iPhone silent switch: the graph also feeds an <audio> element through a
+         media stream. Where that is not available the graph still reaches the
+         speakers directly, and any failure here leaves the game running. */
+      if (ctx.createMediaStreamDestination) {
+        try {
+          const dest = ctx.createMediaStreamDestination();
+          master.connect(dest);
+          el = document.createElement('audio');
+          el.autoplay = true;
+          el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
+          el.playsInline = true;
+          el.style.display = 'none';
+          document.body.appendChild(el);
+          el.srcObject = dest.stream;
+          const p = el.play(); if (p && p.catch) p.catch(() => {});
+        } catch (e) { el = null; }
+      }
+      master.connect(ctx.destination);
+      musicGain = ctx.createGain(); musicGain.gain.value = 1; musicGain.connect(master);
+      sfxGain = ctx.createGain(); sfxGain.gain.value = 1; sfxGain.connect(master);
+    } catch (e) {
+      /* no sound on this device is never a reason for the game to stop */
+      ctx = null; master = null; musicGain = null; sfxGain = null;
+    }
   }
-  function resume() { build(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); }
+  function resume() {
+    try { build(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); } catch (e) {}
+  }
   function tone(freq, dur, type, vol, when, dest) {
-    if (!ctx) return;
+    if (!ctx || !master) return;
     const t0 = ctx.currentTime + (when || 0);
     const o = ctx.createOscillator(), gn = ctx.createGain();
     o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
     gn.gain.setValueAtTime(0, t0);
     gn.gain.linearRampToValueAtTime(vol == null ? 0.3 : vol, t0 + 0.012);
     gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(gn); gn.connect(dest || sfxGain);
+    o.connect(gn); gn.connect(dest || sfxGain || master);
     o.start(t0); o.stop(t0 + dur + 0.02);
   }
   function noise(dur, vol, hp) {
-    if (!ctx) return;
+    if (!ctx || !master) return;
     const n = Math.floor(ctx.sampleRate * dur);
     const buf = ctx.createBuffer(1, n, ctx.sampleRate);
     const d = buf.getChannelData(0);
@@ -105,7 +122,7 @@ const Sound = (() => {
     const src = ctx.createBufferSource(); src.buffer = buf;
     const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 600;
     const gn = ctx.createGain(); gn.gain.value = vol == null ? 0.2 : vol;
-    src.connect(f); f.connect(gn); gn.connect(sfxGain); src.start();
+    src.connect(f); f.connect(gn); gn.connect(sfxGain || master); src.start();
   }
   const SFX = {
     tap:   () => tone(640, 0.08, 'triangle', 0.28),
@@ -120,7 +137,7 @@ const Sound = (() => {
     win:   () => { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.42, 'triangle', 0.32, i * 0.1)); }
   };
   function music() {
-    if (timer || !ctx || muted) return;
+    if (timer || !ctx || !master || muted) return;
     const scale = [261.63, 329.63, 392, 440, 523.25, 587.33];
     let step = 0;
     const tick = () => {
@@ -141,7 +158,18 @@ const Sound = (() => {
 })();
 
 /* ---------- helpers ---------- */
-function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function rr(x, y, w, h, r) {
+  g.beginPath();
+  if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+  /* iPhone Safari before 16.4 has no roundRect: draw the same path by hand */
+  const k = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+  g.moveTo(x + k, y);
+  g.lineTo(x + w - k, y); g.quadraticCurveTo(x + w, y, x + w, y + k);
+  g.lineTo(x + w, y + h - k); g.quadraticCurveTo(x + w, y + h, x + w - k, y + h);
+  g.lineTo(x + k, y + h); g.quadraticCurveTo(x, y + h, x, y + h - k);
+  g.lineTo(x, y + k); g.quadraticCurveTo(x, y, x + k, y);
+  g.closePath();
+}
 function fillRR(x, y, w, h, r, col) { g.fillStyle = col; rr(x, y, w, h, r); g.fill(); }
 function strokeRR(x, y, w, h, r, col, lw) { g.strokeStyle = col; g.lineWidth = lw || 2; rr(x, y, w, h, r); g.stroke(); }
 function txt(s, x, y, size, col, align, weight) {
