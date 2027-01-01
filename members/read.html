@@ -104,7 +104,53 @@
     clip.addEventListener("error",function(){ clip=null; note.textContent="This page has no narration: it turns on its own in a moment."; setTimeout(function(){ if(note.textContent.indexOf("no narration")>0) note.textContent=""; },4000); setTimeout(function(){ if(i+1<M.pages){ show(i+1); playClip(); } },2600); });
     clip.play().then(function(){ note.textContent=""; }).catch(function(){ note.textContent="Tap the page, then Play narration."; });
   }
-  fetch(url("book.json")).then(function(r){ if(!r.ok) throw new Error("book "+r.status); return r.json(); })
+  function mzClearPass(){
+    try{ localStorage.removeItem("mz-members:pass"); sessionStorage.removeItem("mz-members:pass"); }catch(e){}
+  }
+  /* Two friendly screens instead of a raw error. A rejected pass gets the two ways
+     forward; anything else (network, server, bad answer) gets a try-again and keeps
+     the pass exactly as it is. No status code is ever shown. */
+  function failScreen(stale){
+    var old=document.getElementById("mzFail"); if(old && old.parentNode) old.parentNode.removeChild(old);
+    note.textContent="";
+    var w=document.createElement("div"); w.id="mzFail";
+    w.setAttribute("role","alertdialog"); w.setAttribute("aria-labelledby","mzFailTitle");
+    w.style.cssText="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:22px;background:#2b2450";
+    var card=document.createElement("div");
+    card.tabIndex=-1;
+    card.style.cssText="max-width:420px;width:100%;background:#fff7e8;color:#191a4a;border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35);font:400 1rem/1.45 system-ui,-apple-system,'Segoe UI',sans-serif";
+    var h=document.createElement("h1"); h.id="mzFailTitle";
+    h.style.cssText="margin:0 0 10px;font-size:1.3rem;line-height:1.25";
+    h.textContent = stale ? "Your pass has finished" : "The book did not open";
+    var p=document.createElement("p"); p.style.cssText="margin:0 0 18px;font-size:1rem;opacity:.9";
+    p.textContent = stale ? "The books are still here, waiting for you. Start six more hours free, or join for $3 a month." : "Something got in the way. Check the connection, then try again.";
+    card.appendChild(h); card.appendChild(p);
+    function link(label,href,bg,fg){
+      var a=document.createElement("a"); a.textContent=label; a.href=href;
+      a.style.cssText="display:block;min-height:46px;line-height:46px;border-radius:999px;margin:0 0 10px;font-weight:700;text-decoration:none;font-size:1rem;background:"+bg+";color:"+fg;
+      card.appendChild(a); return a;
+    }
+    if(stale){
+      link("Start 6 more hours","/members/","#ffd24d","#191a4a");
+      link("Subscribe for $3 a month","https://www.creem.io/product/prod_70JTOwZE56EkqRWy32NToG","#191a4a","#fff7e8");
+      mzClearPass();
+    } else {
+      var again=document.createElement("button"); again.type="button"; again.textContent="Try again";
+      again.style.cssText="display:block;width:100%;min-height:46px;border:0;border-radius:999px;margin:0 0 10px;font:700 1rem system-ui,-apple-system,'Segoe UI',sans-serif;background:#ffd24d;color:#191a4a;cursor:pointer";
+      again.addEventListener("click",function(){ location.reload(); });
+      card.appendChild(again);
+    }
+    var back=document.createElement("a"); back.textContent="Back to the shelf"; back.href="/members/";
+    back.style.cssText="display:inline-block;margin-top:8px;padding-bottom:2px;font-size:.9rem;color:#191a4a;opacity:.8;text-decoration:none;border-bottom:1px solid rgba(25,26,74,.45)";
+    card.appendChild(back);
+    w.appendChild(card); document.body.appendChild(w);
+    try{ card.focus(); }catch(e){}
+    var bar=document.getElementById("bar"); if(bar) bar.style.display="none";
+  }
+  fetch(url("book.json")).then(function(r){
+      if(!r.ok){ var er=new Error("book"); er.stale=(r.status===401||r.status===403); throw er; }
+      return r.json();
+    })
     .then(function(m){ M=m; note.textContent=""; show(0);
       if(song){
         var SONG="https://mz-library.mzhse82.workers.dev/media/songs/the-day-we-said-hello.mp3?t="+encodeURIComponent(t);
@@ -156,7 +202,7 @@
         btn0.addEventListener("click", function(){ setTimeout(autoTurn, 300); });
       }
     })
-    .catch(function(e){ note.textContent="This book did not load ("+e.message+")."; });
+    .catch(function(e){ failScreen(!!(e&&e.stale)); });
 })();
 </script>
 
