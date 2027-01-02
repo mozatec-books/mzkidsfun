@@ -381,7 +381,7 @@
   });
 })();
 </script>
-<script data-goatcounter="https://mzbooks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://mzbooks.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function(){
   var sec=document.getElementById('sample'), v=document.getElementById('sampleClip');
@@ -403,6 +403,38 @@
       new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ v.play().catch(function(){}); } else { v.pause(); } }); },{threshold:.5}).observe(v);
     } else { load(); }
   });
+})();
+</script>
+
+<script>
+/* Counting, honestly.
+   1. Our own test visits are marked once with ?internal=1, remembered in this browser, and
+      then never counted again. Nothing else is used to guess who is internal.
+   2. A campaign is counted as its own path (src/<campaign>), so page totals stay clean and
+      the campaign is readable on its own line. One campaign hit per visit, per campaign.
+   3. No name, no email, no id, no referrer: only the path and the campaign tag. */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var FLAG = 'mz-internal';
+    if(q.get('internal') === '1'){ try{ localStorage.setItem(FLAG, '1'); }catch(e){} }
+    var internal = false;
+    try{ internal = localStorage.getItem(FLAG) === '1'; }catch(e){}
+    window.__mzInternal = internal;
+    if(internal) return;
+    var GC = 'https://mzbooks.goatcounter.com/count';
+    function hit(path, isEvent){
+      var u = GC + '?p=' + encodeURIComponent(path) + '&rnd=' + Math.random().toString(36).slice(2) + (isEvent ? '&e=true' : '');
+      try{ (new Image()).src = u; }catch(e){}
+    }
+    hit(location.pathname);
+    var c = (q.get('campaign') || q.get('utm_campaign') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+    if(c){
+      var K = 'mz-src-' + c, seen = false;
+      try{ seen = sessionStorage.getItem(K) === '1'; }catch(e){}
+      if(!seen){ try{ sessionStorage.setItem(K, '1'); }catch(e){} hit('src/' + c, true); }
+    }
+  }catch(e){}
 })();
 </script>
 </body>
