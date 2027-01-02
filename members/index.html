@@ -398,7 +398,7 @@ section.cinema, section#library { display: none !important; }
         <p>Six hours free with just an email, then $3 a month.</p>
         <label for="trialEmail">Your email</label>
         <input id="trialEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
-        <label class="consent" for="trialNews"><input type="checkbox" id="trialNews"> <span>Send me MZ gifts and news. We will email you now and then about new books and games; every email has a one-tap unsubscribe, and you can ask us to delete your address at any time.</span></label>
+        <label class="consent" for="trialNews"><input type="checkbox" id="trialNews"> <span><b>Email me MZ news and offers.</b> Now and then: new books, games and the occasional free gift. Every email has a one-tap unsubscribe, and you can ask us to delete your address at any time. Leave this unticked and we will only email you about your own account.</span></label>
         <button class="go" id="trialGo" type="button">Start the Six-Hour Pass</button>
         <p class="trust">No app, no card, no downloads.</p>
         <div class="msg" id="trialMsg" role="status" aria-live="polite"></div>
@@ -641,7 +641,22 @@ section.cinema, section#library { display: none !important; }
     if(of){
       window.fetch = function(input, init){
         var url = (typeof input === 'string') ? input : ((input && input.url) || '');
-        var p = of.apply(this, arguments);
+        /* Where the person came from, and which consent wording they were shown, ride
+           along with the trial request so the record can be attributed later. The rest
+           of the request is untouched. */
+        if(/\/api\/trial(\?|$)/.test(url) && init && typeof init.body === 'string'){
+          try{
+            var b0 = JSON.parse(init.body);
+            if(b0 && typeof b0 === 'object'){
+              var qq = new URLSearchParams(location.search);
+              if(!b0.campaign) b0.campaign = qq.get('campaign') || qq.get('utm_campaign') || '';
+              if(!b0.src) b0.src = qq.get('src') || qq.get('utm_source') || '';
+              if(!b0.consent_version) b0.consent_version = 'mz-consent-2027-01-02';
+              init = Object.assign({}, init, { body: JSON.stringify(b0) });
+            }
+          }catch(e){}
+        }
+        var p = of.call(this, input, init);
         try{
           if(/\/api\/(trial|unlock|owner)(\?|$)/.test(url)){
             p.then(function(res){
