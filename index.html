@@ -71,6 +71,30 @@
 @media(max-width:520px){.shelf3{gap:8px}.shelf3 li{font-size:.74rem}}
 .entry-row{row-gap:10px;margin-bottom:8px}
 @media(max-width:520px){.entry-row{flex-direction:column}.entry-row input{flex:0 0 auto;width:100%}.entry-row button{width:100%}}
+
+/* ---- MZ app band: Android APK now, iPhone and iPad coming soon ---- */
+.mz-app{background:#191a4a;color:#fff7e8;padding:16px 0}
+.mz-app .wrap{display:grid;gap:14px;align-items:center}
+.mz-app-kicker{margin:0;font:700 .74rem/1 'Baloo 2',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8b23a}
+.mz-app h2{margin:6px 0 0;font-size:1.22rem;line-height:1.2;color:#fff7e8;font-weight:800}
+.mz-app-sub{margin:6px 0 0;font-size:.92rem;line-height:1.45;color:#cfd0e8;max-width:30em}
+.mz-app-actions{display:grid;gap:10px;justify-items:start;max-width:400px}
+.mz-app-btn{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:10px 18px;border-radius:14px;
+  background:#e8b23a;color:#2a2000;text-decoration:none;box-shadow:0 4px 0 #b9861a;transition:transform .15s,box-shadow .15s}
+.mz-app-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b9861a}
+.mz-app-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b9861a}
+.mz-app-btn svg{flex:0 0 auto;display:block}
+.mz-app-btn strong{display:block;font:700 1rem/1.15 'Baloo 2',system-ui,sans-serif}
+.mz-app-btn small{display:block;font:500 .78rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#4a3a00;margin-top:2px}
+.mz-app-note{margin:0;font-size:.8rem;line-height:1.35;color:#b9bad6;max-width:34em}
+.mz-app-soon{margin:0;font-size:.86rem;line-height:1.4;color:#cfd0e8;max-width:36em}
+.mz-app-soon-tag{display:inline-block;margin-right:6px;padding:3px 9px;border-radius:999px;background:rgba(255,247,232,.14);
+  border:1px solid rgba(255,247,232,.28);color:#fff7e8;font:700 .72rem/1.1 system-ui,sans-serif;letter-spacing:.02em}
+@media (min-width:760px){
+  .mz-app{padding:18px 0}
+  .mz-app .wrap{grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:34px;align-items:center}
+  .mz-app h2{font-size:1.34rem}
+}
 </style>
 </head>
 <body>
@@ -86,6 +110,25 @@
     </nav>
   </div>
 </header>
+
+<!-- MZ app: Android download now, iPhone and iPad coming soon. No store badges until the apps are live. -->
+<section class="mz-app" id="app" aria-labelledby="mz-app-title">
+  <div class="wrap">
+    <div class="mz-app-copy">
+      <p class="mz-app-kicker">The MZ app</p>
+      <h2 id="mz-app-title">Take the MZ games with you</h2>
+      <p class="mz-app-sub">The MZ games in one app on your phone. Android is ready to install today. iPhone and iPad are still on the way.</p>
+    </div>
+    <div class="mz-app-actions">
+      <a class="mz-app-btn" href="assets/app/mz-kids-1.2.apk" download="mz-kids-1.2.apk">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4" fill="none" stroke="#2a2000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="#2a2000" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span><strong>Download for Android</strong><small>Version 1.2 &middot; 5.3 MB &middot; APK file</small></span>
+      </a>
+      <p class="mz-app-note">No charge, and the games work offline. Android will ask you to allow the install from this page.</p>
+      <p class="mz-app-soon"><span class="mz-app-soon-tag">Coming soon</span> iPhone and iPad: not on the App Store yet. For now, open mzkidsfun.com in Safari and add it to your home screen.</p>
+    </div>
+  </div>
+</section>
 
 <main class="home">
   <section id="library" class="wrap">
