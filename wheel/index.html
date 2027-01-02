@@ -339,9 +339,11 @@
     var title = document.getElementById('profTitle'), line = document.getElementById('profLine');
     if (rec && rec.data && rec.data.expiresAt && rec.data.expiresAt > Date.now()){
       var left = rec.data.expiresAt - Date.now();
-      var h = Math.floor(left/3600000), m = Math.round((left%3600000)/60000);
+      var mins = Math.max(1, Math.round(left/60000));
+      var h = Math.floor(mins/60), m = mins % 60;
+      var span = h ? (h + ' h' + (m ? ' ' + m + ' min' : '')) : (m + ' min');
       title.textContent = 'Your library pass is open';
-      line.textContent = 'About ' + h + ' h ' + m + ' min left on this device. A win adds to the end of it.';
+      line.textContent = 'About ' + span + ' left on this device. A win adds to the end of it.';
     }
   }
   profile();
