@@ -142,13 +142,13 @@
   <button class="w-go" id="spinBtn" type="button">Spin the wheel</button>
   <section class="w-sharebox" id="shareBox">
     <h2>Spin again by sharing</h2>
-    <p class="w-share-lead">Share your link with three people. When 3 new friends open it, your second spin today unlocks. Win again and the time stacks.</p>
-    <div class="w-share-progress"><span id="refCount">0</span> / 3 friends</div>
+    <p class="w-share-lead">Share your link. Every 3 new devices that open it unlock one more spin today, and every win stacks. Three more friends unlock another.</p>
+    <div class="w-share-progress"><span id="refCount">0</span> / 3 friends this round &middot; <span id="spinCount">0</span> extra spins unlocked</div>
     <ul class="w-milestones" id="milestones">
-      <li data-n="3"><b>3 friends</b><span>your second spin today, with better odds</span></li>
+      <li data-n="3"><b>3 friends</b><span>one more spin, and better odds. Repeats every 3 friends, up to 10 extra spins a day.</span></li>
     </ul>
     <button class="w-share" id="shareBtn" type="button">Share the wheel</button>
-    <p class="w-share-note" id="shareNote">We count each new device that opens your link once. We cannot tell whether a message was actually sent, so the second spin is paid for real visits, not for taps.</p>
+    <p class="w-share-note" id="shareNote">We count each new device that opens your link once, whether it is a friend, a family member or a second phone. We cannot tell whether a message was actually sent, so spins are paid for real visits, not for taps.</p>
   </section>
   <details class="w-fair" id="fairPlay">
     <summary>Fair play: how this wheel works</summary>
@@ -160,7 +160,7 @@
         <li>Time you already have is kept: a win adds to the end of it.</li>
         <li>No purchase, no email, no name, no card, and nothing is shipped.</li>
         <li>The free six-hour pass on the library page still works exactly as before.</li>
-        <li>Sharing pays when new devices open your link: at 3 friends your second spin unlocks that day, and from then your draw uses a better table (Star 40%, Gift 40%, Plane 15%, Rocket 5%). Each device counts once, and we cannot tell whether a message was actually sent, so nothing is paid for a tap alone.</li>
+        <li>Sharing pays when new devices open your link: every 3 new devices unlock one more spin that day, up to 10 extra spins a day, and from 3 friends your draw uses a better table (Star 40%, Gift 40%, Plane 15%, Rocket 5%). Each device counts once, and we cannot tell whether a message was actually sent, so nothing is paid for a tap alone.</li>
       </ul>
     </div>
   </details>
@@ -473,11 +473,15 @@
     profile();
   }
   function renderRefs(count){
-    document.getElementById('refCount').textContent = count || 0;
+    count = count || 0;
+    var round = count % 3;
+    document.getElementById('refCount').textContent = (count > 0 && round === 0) ? 3 : round;
+    var sc = document.getElementById('spinCount');
+    if (sc) sc.textContent = Math.min(Math.floor(count / 3), 10);
     var items = document.querySelectorAll('#milestones li');
     for (var i=0;i<items.length;i++){
       var n = +items[i].getAttribute('data-n');
-      if ((count||0) >= n) items[i].classList.add('done'); else items[i].classList.remove('done');
+      if (count >= n) items[i].classList.add('done'); else items[i].classList.remove('done');
     }
   }
   (function captureRef(){
