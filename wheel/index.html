@@ -500,15 +500,21 @@
     renderRefs(d.referrals);
     if (d.expiresAt) setPassLine(d.expiresAt);
     if (d.spun_today) { showUsed(); }
-    else if (d.extra_spins > 0) { btn.disabled = false; btn.textContent = 'Spin again'; }
+    else if (d.extra_spins > 0) {
+      try { localStorage.removeItem('mz-wheel:spun'); } catch(e){}
+      btn.disabled = false; btn.textContent = 'Spin again';
+      result.textContent = 'Your second spin is unlocked.';
+    }
   }).catch(function(){});
   function refreshState(){
     return fetch(GATE + '/api/wheel/state?device=' + DEV).then(function(r){ return r.json(); }).then(function(d){
       if (!d || !d.ok) return;
       renderRefs(d.referrals);
       if (d.expiresAt) setPassLine(d.expiresAt);
-      if (d.extra_spins > 0 && d.spun_today === false) { btn.disabled = false; btn.textContent = 'Spin again'; }
-      else if (d.extra_spins > 0 && btn.textContent === 'Come back tomorrow') { btn.disabled = false; btn.textContent = 'Spin again'; }
+      if (d.extra_spins > 0) {
+        try { localStorage.removeItem('mz-wheel:spun'); } catch(e){}
+        btn.disabled = false; btn.textContent = 'Spin again';
+      }
     }).catch(function(){});
   }
   document.getElementById('shareBtn').addEventListener('click', function(){
@@ -533,12 +539,7 @@
       } else { note.textContent = 'Copy this link: ' + url; afterShare(); }
     }
   });
-  if (spunToday()){
-    var hasPass = false;
-    try { var r0 = JSON.parse(sessionStorage.getItem('mz-members:pass') || 'null'); hasPass = !!(r0 && r0.data && r0.data.expiresAt > Date.now()); } catch(e){}
-    showUsed();
-    if (hasPass) document.getElementById('winCard').classList.remove('w-hide');
-  }
+  if (spunToday()){ showUsed(); }
   btn.addEventListener('click', function(){
     if (spinning) return;
     if (spunToday()){ showUsed(); return; }
