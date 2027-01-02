@@ -39,12 +39,49 @@
   var t=q.get("t")||"";
   var song=q.get("song")||"";
   var lang=(q.get("lang")||"").toLowerCase().replace(/[^a-z-]/g,"");
+  /* The reader's own words. English is written here as the default; when the
+     address asks for Azerbaijani the labels and the two narration notes change
+     with it. The two error screens stay in English for now. */
+  var AZ = (lang === "az");
+  var W = AZ ? {
+    next: "Növbəti səhifə \u203a",
+    back: "Geri",
+    play: "Hekayəni dinlə",
+    pause: "Fasilə ver",
+    noStart: "Hekayə başlamadı",
+    loading: "Yüklənir\u2026",
+    clipOn: "Hər səhifənin öz səsi var: \u201cHekayəni dinlə\u201d düyməsini bas, ya da səhifəni özün çevir.",
+    clipOff: "Dinləyərkən səhifəni özün çevir: sağ tərəfə və ya \u201cNövbəti səhifə\u201d düyməsini bas.",
+    noNarr: "Bu səhifədə səs yoxdur: bir anda özü çevriləcək.",
+    tapPlay: "Səhifəyə toxun, sonra \u201cHekayəni dinlə\u201d düyməsini bas."
+  } : {
+    next: "Next page \u203a",
+    back: "Back",
+    play: "Play narration",
+    pause: "Pause narration",
+    noStart: "Narration did not start",
+    loading: "Loading\u2026",
+    clipOn: "Each page plays its own clip: tap Play narration, or turn the page yourself.",
+    clipOff: "Turn the page yourself as you listen: tap the right side, or Next page.",
+    noNarr: "This page has no narration: it turns on its own in a moment.",
+    tapPlay: "Tap the page, then Play narration."
+  };
+  (function labels(){
+    try{
+      var t=document.getElementById("turn"), bk=document.getElementById("back"), pl=document.querySelector("#play .lbl");
+      if(t) t.textContent = W.next;
+      if(bk) bk.textContent = W.back;
+      if(pl) pl.textContent = W.play;
+      var nt=document.getElementById("note");
+      if(nt && /Loading/.test(nt.textContent||"")) nt.textContent = W.loading;
+    }catch(e){}
+  })();
   var img=document.getElementById("page"), note=document.getElementById("note"), count=document.getElementById("count");
   if(!b||(!t&&!song&&b!=="14")){ note.textContent="Open this book from the members' shelf."; return; }
   var playBtn=document.getElementById("play");
   if(!song && playBtn) playBtn.style.visibility="visible";
   var M=null, i=0, audio=null, clipMode=false, clip=null;
-  var MZV="20270102c";
+  var MZV="20270102d";
   /* An edition in the chosen language lives one folder up from the English one:
      /media/books/az/23/page-001.png. With no language in the address this is
      exactly the address the reader has always used. */
@@ -82,12 +119,12 @@
   btn.addEventListener("click",function(){
     if(song) return;
     if(clipMode){
-      if(clip && !clip.paused){ clip.pause(); btn.textContent="Play narration"; return; }
-      btn.textContent="Pause narration"; playClip(); return;
+      if(clip && !clip.paused){ clip.pause(); btn.textContent=W.play; return; }
+      btn.textContent=W.pause; playClip(); return;
     }
     if(!audio){ audio=new Audio(url("narration.mp3")); audio.preload="auto"; }
-    if(audio.paused){ audio.play().then(function(){ btn.textContent="Pause narration"; }).catch(function(){ btn.textContent="Narration did not start"; }); }
-    else { audio.pause(); btn.textContent="Play narration"; }
+    if(audio.paused){ audio.play().then(function(){ btn.textContent=W.pause; }).catch(function(){ btn.textContent=W.noStart; }); }
+    else { audio.pause(); btn.textContent=W.play; }
   });
   function autoTurn(){
     if(!M || !M.cues || !M.cues.length || !audio) return;
@@ -106,8 +143,8 @@
       setTimeout(function(){ if(i+1<M.pages){ show(i+1); playClip(); } }, wait);
     }
     clip.addEventListener("ended",advance);
-    clip.addEventListener("error",function(){ clip=null; note.textContent="This page has no narration: it turns on its own in a moment."; setTimeout(function(){ if(note.textContent.indexOf("no narration")>0) note.textContent=""; },4000); setTimeout(function(){ if(i+1<M.pages){ show(i+1); playClip(); } },2600); });
-    clip.play().then(function(){ note.textContent=""; }).catch(function(){ note.textContent="Tap the page, then Play narration."; });
+    clip.addEventListener("error",function(){ clip=null; note.textContent=W.noNarr; setTimeout(function(){ if(note.textContent===W.noNarr) note.textContent=""; },4000); setTimeout(function(){ if(i+1<M.pages){ show(i+1); playClip(); } },2600); });
+    clip.play().then(function(){ note.textContent=""; }).catch(function(){ note.textContent=W.tapPlay; });
   }
   function mzClearPass(){
     try{ localStorage.removeItem("mz-members:pass"); sessionStorage.removeItem("mz-members:pass"); }catch(e){}
@@ -227,8 +264,8 @@
       if(!m.cues || !m.cues.length){
         var probe=new Audio(url(clipName(Math.min(3,Math.max(0,m.pages-1)))));
         probe.preload="auto";
-        probe.addEventListener("canplay",function(){ clipMode=true; note.textContent="Each page plays its own clip: tap Play narration, or turn the page yourself."; });
-        probe.addEventListener("error",function(){ note.textContent="Turn the page yourself as you listen: tap the right side, or Next page."; });
+        probe.addEventListener("canplay",function(){ clipMode=true; note.textContent=W.clipOn; });
+        probe.addEventListener("error",function(){ note.textContent=W.clipOff; });
       }
       if(m.cues && m.cues.length){
         if(!audio){ audio=new Audio(url("narration.mp3")); audio.preload="auto"; }
