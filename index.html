@@ -10,6 +10,7 @@
 <meta property="og:title" content="MZ Kids Fun — The MZ Kids library">
 <meta property="og:description" content="Learning that feels like play. Interactive games for children that practise thinking, memory, focus and problem solving.">
 <meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="members/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -73,27 +74,55 @@
 @media(max-width:520px){.entry-row{flex-direction:column}.entry-row input{flex:0 0 auto;width:100%}.entry-row button{width:100%}}
 
 /* ---- MZ app band: Android APK now, iPhone and iPad coming soon ---- */
-.mz-app{background:#191a4a;color:#fff7e8;padding:16px 0}
-.mz-app .wrap{display:grid;gap:14px;align-items:center}
-.mz-app-kicker{margin:0;font:700 .74rem/1 'Baloo 2',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8b23a}
-.mz-app h2{margin:6px 0 0;font-size:1.22rem;line-height:1.2;color:#fff7e8;font-weight:800}
-.mz-app-sub{margin:6px 0 0;font-size:.92rem;line-height:1.45;color:#cfd0e8;max-width:30em}
-.mz-app-actions{display:grid;gap:10px;justify-items:start;max-width:400px}
-.mz-app-btn{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:10px 18px;border-radius:14px;
-  background:#e8b23a;color:#2a2000;text-decoration:none;box-shadow:0 4px 0 #b9861a;transition:transform .15s,box-shadow .15s}
-.mz-app-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b9861a}
-.mz-app-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b9861a}
-.mz-app-btn svg{flex:0 0 auto;display:block}
-.mz-app-btn strong{display:block;font:700 1rem/1.15 'Baloo 2',system-ui,sans-serif}
-.mz-app-btn small{display:block;font:500 .78rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#4a3a00;margin-top:2px}
-.mz-app-note{margin:0;font-size:.8rem;line-height:1.35;color:#b9bad6;max-width:34em}
-.mz-app-soon{margin:0;font-size:.86rem;line-height:1.4;color:#cfd0e8;max-width:36em}
-.mz-app-soon-tag{display:inline-block;margin-right:6px;padding:3px 9px;border-radius:999px;background:rgba(255,247,232,.14);
-  border:1px solid rgba(255,247,232,.28);color:#fff7e8;font:700 .72rem/1.1 system-ui,sans-serif;letter-spacing:.02em}
-@media (min-width:760px){
-  .mz-app{padding:18px 0}
-  .mz-app .wrap{grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:34px;align-items:center}
-  .mz-app h2{font-size:1.34rem}
+.mz-app{position:relative;overflow:hidden;background:#191a4a;color:#fff7e8;padding:18px 0 20px}
+.mz-app::before{content:'';position:absolute;inset:-40% -10% auto -10%;height:180%;pointer-events:none;
+  background:radial-gradient(60% 60% at 15% 0%,rgba(232,178,58,.20),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(91,200,245,.16),transparent 70%)}
+.mz-app .wrap{position:relative;display:grid;gap:14px;align-items:center}
+.mz-app-kicker{margin:0;font:700 .72rem/1 'Baloo 2',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8b23a}
+.mz-app h2{margin:6px 0 0;font-size:1.2rem;line-height:1.2;color:#fff7e8;font-weight:800}
+.mz-app-sub{margin:6px 0 0;font-size:.92rem;line-height:1.45;color:#cfd0e8;max-width:32em}
+.mz-app-actions{display:grid;gap:9px}
+.mz-pick{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:16px;text-decoration:none;
+  background:rgba(255,247,232,.07);border:1px solid rgba(255,247,232,.18);color:#fff7e8;
+  transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+.mz-pick--live{background:linear-gradient(180deg,#ffd166,#e8b23a);border-color:#ffd166;color:#2a2000;
+  box-shadow:0 5px 0 #b9861a}
+.mz-pick--live:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b9861a}
+.mz-pick--live:active{transform:translateY(2px);box-shadow:0 2px 0 #b9861a}
+.mz-pick--soon{cursor:default}
+.mz-pick-ico{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;
+  background:rgba(25,26,74,.10)}
+.mz-pick--soon .mz-pick-ico{background:rgba(255,247,232,.10)}
+.mz-pick-ico--robot{background:#fff7e8 !important}
+.mz-pick-body{flex:1 1 auto;min-width:0}
+.mz-pick-body strong{display:block;font:700 1rem/1.15 'Baloo 2',system-ui,sans-serif}
+.mz-pick-body small{display:block;margin-top:2px;font:500 .78rem/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#4a3a00}
+.mz-pick--soon .mz-pick-body small{color:#b9bad6}
+.mz-pick-body small b{color:#fff7e8;font-weight:700}
+.mz-pick-body small.mz-pick-soon{margin-top:4px;color:#8f88b8;font-size:.72rem;letter-spacing:.02em}
+.mz-pick-go{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:rgba(25,26,74,.12)}
+.mz-ios summary{list-style:none;cursor:pointer}
+.mz-ios summary::-webkit-details-marker{display:none}
+.mz-ios summary::marker{content:''}
+.mz-ios[open] summary{border-color:rgba(255,247,232,.42);background:rgba(255,247,232,.13)}
+.mz-steps{margin:8px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,247,232,.08);
+  border:1px solid rgba(255,247,232,.18);font:400 .84rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#d7d8ee}
+.mz-steps p{margin:0 0 8px}
+.mz-steps ol{margin:0 0 8px;padding-left:18px}
+.mz-steps li{margin-bottom:5px}
+.mz-steps b{color:#fff7e8}
+.mz-steps-note{color:#a9aacb;font-size:.78rem;margin:0 !important}
+.mz-pick-tag{flex:0 0 auto;align-self:flex-start;padding:3px 8px;border-radius:999px;background:rgba(255,247,232,.14);
+  border:1px solid rgba(255,247,232,.3);font:700 .68rem/1.1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff7e8}
+.mz-app-note{margin:2px 0 0;font-size:.78rem;line-height:1.35;color:#a9aacb;max-width:38em}
+@media (min-width:600px){
+  .mz-app{padding:22px 0}
+  .mz-app .wrap{grid-template-columns:minmax(0,1fr) minmax(330px,380px);gap:34px}
+  .mz-app h2{font-size:1.32rem}
+  .mz-app-actions{grid-template-columns:1fr;gap:9px}
+  .mz-pick-tag{align-self:center}
 }
 </style>
 </head>
@@ -118,14 +147,29 @@
       <p class="mz-app-kicker">The MZ app</p>
       <h2 id="mz-app-title">Take the MZ games with you</h2>
       <p class="mz-app-sub">The MZ games in one app on your phone. Android is ready to install today. iPhone and iPad are still on the way.</p>
+      <p class="mz-app-note">No charge. The Android app works offline, and Android will ask you to allow the install from this page.</p>
     </div>
     <div class="mz-app-actions">
-      <a class="mz-app-btn" href="assets/app/mz-kids-1.2.apk" download="mz-kids-1.2.apk">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4" fill="none" stroke="#2a2000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="#2a2000" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <span><strong>Download for Android</strong><small>Version 1.2 &middot; 5.3 MB &middot; APK file</small></span>
+      <a class="mz-pick mz-pick--live" href="assets/app/mz-kids-1.2.apk" download="mz-kids-1.2.apk">
+        <span class="mz-pick-ico mz-pick-ico--robot" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4.6 9.6h14.8v6.1a2.4 2.4 0 0 1-2.4 2.4H7a2.4 2.4 0 0 1-2.4-2.4V9.6Z" fill="#3ddc84"/><path d="M4.9 9.6C4.9 5.9 8.1 3 12 3s7.1 2.9 7.1 6.6H4.9Z" fill="#3ddc84"/><circle cx="9.3" cy="6.9" r="1.05" fill="#0f2b1c"/><circle cx="14.7" cy="6.9" r="1.05" fill="#0f2b1c"/><path d="M6.6 2.5 8.2 4.6M17.4 2.5 15.8 4.6" stroke="#3ddc84" stroke-width="1.5" stroke-linecap="round"/><rect x="1.9" y="10.6" width="1.9" height="5.1" rx="0.95" fill="#3ddc84"/><rect x="20.2" y="10.6" width="1.9" height="5.1" rx="0.95" fill="#3ddc84"/></svg></span>
+        <span class="mz-pick-body"><strong>Android</strong><small>Download the app &middot; 5.3 MB</small></span>
+        <span class="mz-pick-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v12m0 0 5-5m-5 5-5-5" stroke="#2a2000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20h14" stroke="#2a2000" stroke-width="2.4" stroke-linecap="round"/></svg></span>
       </a>
-      <p class="mz-app-note">No charge, and the games work offline. Android will ask you to allow the install from this page.</p>
-      <p class="mz-app-soon"><span class="mz-app-soon-tag">Coming soon</span> iPhone and iPad: not on the App Store yet. For now, open mzkidsfun.com in Safari and add it to your home screen.</p>
+      <details class="mz-ios">
+        <summary class="mz-pick mz-pick--soon">
+          <span class="mz-pick-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" stroke="#cfd0e8" stroke-width="1.8"/><path d="M12 8.6v5.2M9.4 11.2h5.2" stroke="#cfd0e8" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 17.6h5" stroke="#cfd0e8" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="mz-pick-body"><strong>Install on iPhone &amp; iPad</strong><small>A few taps in Safari: Share, then Add to Home Screen &middot; opens the online site</small><small class="mz-pick-soon">App Store version: coming soon</small></span>
+          <span class="mz-pick-tag">How</span>
+        </summary>
+        <div class="mz-steps">
+          <p>Apple does not let a website install itself, so here is the short way in Safari:</p>
+          <ol>
+            <li>Tap the <b>Share</b> button at the bottom of Safari (a square with an arrow pointing up).</li>
+            <li>Scroll the list and choose <b>Add to Home Screen</b>, then tap Add.</li>
+          </ol>
+          <p class="mz-steps-note">This adds a shortcut that opens the site in your browser: it is the online library, not the offline Android app, and it is not an App Store install. The MZ icon sits on your home screen and opens this site. The App Store version is coming later.</p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
