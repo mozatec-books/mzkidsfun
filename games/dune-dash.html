@@ -225,7 +225,17 @@ function repeatVoice() { if (lastVoice.length) { voiceQ = lastVoice.slice(); voi
 function stopVoice() { voiceQ = []; voiceBusy = false; Sound.duck(false); }
 
 /* ---------- drawing helpers ---------- */
-function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function rr(x, y, w, h, r) { rrOn(g, x, y, w, h, r); }
+function rrOn(c, x, y, w, h, r) {
+  c.beginPath();
+  if (c.roundRect) { c.roundRect(x, y, w, h, r); return; }   // iOS < 16.4 has no roundRect
+  const k = Math.min(r, w / 2, h / 2);
+  c.moveTo(x + k, y);
+  c.arcTo(x + w, y, x + w, y + h, k); c.arcTo(x + w, y + h, x, y + h, k);
+  c.arcTo(x, y + h, x, y, k); c.arcTo(x, y, x + w, y, k);
+  c.closePath();
+}
+
 function fillRR(x, y, w, h, r, col) { g.fillStyle = col; rr(x, y, w, h, r); g.fill(); }
 function strokeRR(x, y, w, h, r, col, lw) { g.strokeStyle = col; g.lineWidth = lw || 2; rr(x, y, w, h, r); g.stroke(); }
 function txt(s, x, y, size, col, align, weight) {
@@ -698,13 +708,13 @@ function drawSled() {
   g.closePath(); g.fill();
   // body
   g.fillStyle = '#2f6b3a';
-  g.beginPath(); g.roundRect(-10, -18, 20, 24, 8); g.fill();
+  g.beginPath(); rrOn(g, -10, -18, 20, 24, 8); g.fill();
   g.fillStyle = '#3f8a4a';
-  g.beginPath(); g.roundRect(-10, -18, 20, 10, 6); g.fill();
+  g.beginPath(); rrOn(g, -10, -18, 20, 10, 6); g.fill();
   // legs folded in front
   g.fillStyle = '#3a2a18';
-  g.beginPath(); g.roundRect(4, -2, 16, 9, 4); g.fill();
-  g.beginPath(); g.roundRect(6, 5, 15, 8, 4); g.fill();
+  g.beginPath(); rrOn(g, 4, -2, 16, 9, 4); g.fill();
+  g.beginPath(); rrOn(g, 6, 5, 15, 8, 4); g.fill();
   // head + hat
   g.fillStyle = '#c98a45';
   g.beginPath(); g.arc(0, -26, 10, 0, 7); g.fill();

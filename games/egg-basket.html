@@ -187,7 +187,17 @@ const Sound = (() => {
 })();
 
 let curMode = 'lvl1';
-function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function rr(x, y, w, h, r) { rrOn(g, x, y, w, h, r); }
+function rrOn(c, x, y, w, h, r) {
+  c.beginPath();
+  if (c.roundRect) { c.roundRect(x, y, w, h, r); return; }   // iOS < 16.4 has no roundRect
+  const k = Math.min(r, w / 2, h / 2);
+  c.moveTo(x + k, y);
+  c.arcTo(x + w, y, x + w, y + h, k); c.arcTo(x + w, y + h, x, y + h, k);
+  c.arcTo(x, y + h, x, y, k); c.arcTo(x, y, x + w, y, k);
+  c.closePath();
+}
+
 function fillRR(x, y, w, h, r, col) { g.fillStyle = col; rr(x, y, w, h, r); g.fill(); }
 function strokeRR(x, y, w, h, r, col, lw) { g.strokeStyle = col; g.lineWidth = lw || 2; rr(x, y, w, h, r); g.stroke(); }
 function txt(s, x, y, size, col, align, weight) {
@@ -328,7 +338,7 @@ function paintFarm() {
 
   // hay bale
   bx.save(); bx.translate(84, 700);
-  bx.fillStyle = '#d8b45c'; bx.beginPath(); bx.roundRect(-58, -30, 116, 62, 12); bx.fill();
+  bx.fillStyle = '#d8b45c'; bx.beginPath(); rrOn(bx, -58, -30, 116, 62, 12); bx.fill();
   bx.strokeStyle = '#b8923c'; bx.lineWidth = 2;
   for (let i = -50; i < 56; i += 9) { bx.beginPath(); bx.moveTo(i, -26); bx.lineTo(i + 6, 28); bx.stroke(); }
   bx.strokeStyle = '#8f6f26'; bx.lineWidth = 4;
