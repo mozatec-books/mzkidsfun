@@ -38,13 +38,17 @@
   var b=(q.get("b")||"").replace(/[^0-9]/g,"");
   var t=q.get("t")||"";
   var song=q.get("song")||"";
+  var lang=(q.get("lang")||"").toLowerCase().replace(/[^a-z-]/g,"");
   var img=document.getElementById("page"), note=document.getElementById("note"), count=document.getElementById("count");
   if(!b||(!t&&!song&&b!=="14")){ note.textContent="Open this book from the members' shelf."; return; }
   var playBtn=document.getElementById("play");
   if(!song && playBtn) playBtn.style.visibility="visible";
   var M=null, i=0, audio=null, clipMode=false, clip=null;
   var MZV="20270102c";
-  function url(name){ return BASE+"/media/books/"+b+"/"+name+"?t="+encodeURIComponent(t)+"&v="+MZV; }
+  /* An edition in the chosen language lives one folder up from the English one:
+     /media/books/az/23/page-001.png. With no language in the address this is
+     exactly the address the reader has always used. */
+  function url(name){ return BASE+"/media/books/"+(lang?lang+"/":"")+b+"/"+name+"?t="+encodeURIComponent(t)+"&v="+MZV; }
   function mzHit(path){
     try{ (new Image()).src = "https://mzbooks.goatcounter.com/count?p=" + encodeURIComponent(path) + "&e=true&rnd=" + Math.random().toString(36).slice(2); }catch(e){}
   }
@@ -148,10 +152,21 @@
     try{ card.focus(); }catch(e){}
     var bar=document.getElementById("bar"); if(bar) bar.style.display="none";
   }
-  fetch(url("book.json")).then(function(r){
+  function fetchBook(){
+    return fetch(url("book.json")).then(function(r){
       if(!r.ok){ var er=new Error("book"); er.stale=(r.status===401||r.status===403); throw er; }
       return r.json();
-    })
+    });
+  }
+  /* The chosen language's edition is used when the library has one. When it does
+     not, the same book opens in English instead of showing an error. */
+  function openBook(){
+    return fetchBook().catch(function(e){
+      if(e && !e.stale && lang){ lang=""; return fetchBook(); }
+      throw e;
+    });
+  }
+  openBook()
     .then(function(m){ M=m; note.textContent=""; show(0);
       if(b==="14" && !song){
         var pd=document.createElement("a");
