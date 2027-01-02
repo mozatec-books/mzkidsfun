@@ -303,5 +303,44 @@ fXJVroapVgBgcgNHnoS7qx4bDelXGTVKaYHIDjJqlNMDkBxk1SmmByA4yapTTA5AcY64hqMuMxBh2AAA
   try{parent.postMessage({type:'mz-shelf-ready'},'*');}catch(err){}
 })();
 </script>
+
+<script>
+/* Azerbaijani labels for the painted shelf. The shelf art itself is a fixed painting;
+   only the spoken/accessible names switch, and they follow the same mz-lang choice
+   the rest of the library uses (same origin, so localStorage is shared). */
+(function(){
+  var AZ = {
+ "Learning shelf": "Öyrənmə rəfi",
+ "Standalone stories shelf": "Ayrı-ayrı hekayələr rəfi",
+ "Civilizations shelf, on hold": "Sivilizasiyalar rəfi, gözləmədə",
+ "Calm and focus shelf": "Sakitlik və diqqət rəfi",
+ "Other skills shelf": "Digər bacarıqlar rəfi",
+ "Learning games, the toy train": "Öyrədici oyunlar, oyuncaq qatar",
+ "Just-for-fun games, the toy plane": "Əyləncə oyunları, oyuncaq təyyarə",
+ "Story cinema screen": "Hekayə kinosu ekranı",
+ "World map, the globe": "Dünya xəritəsi, qlobus",
+ "The aquarium, keep the library": "Akvarium, kitabxananı saxla",
+ "Keep the library": "Kitabxananı saxla",
+ "Draw yourself": "Özünü çək",
+ "Contact us": "Bizimlə əlaqə"
+};
+  function apply(){
+    var lang = "en";
+    try { lang = localStorage.getItem("mz-lang") || "en"; } catch(e) {}
+    var nodes = document.querySelectorAll("[aria-label]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el.getAttribute("data-en-label")) el.setAttribute("data-en-label", el.getAttribute("aria-label"));
+      var en = el.getAttribute("data-en-label");
+      el.setAttribute("aria-label", lang === "az" && AZ[en] ? AZ[en] : en);
+    }
+    try { document.documentElement.lang = lang; } catch(e) {}
+  }
+  apply();
+  try { window.addEventListener("storage", function(e){ if (e.key === "mz-lang") apply(); }); } catch(e) {}
+  window.mzApplyLang = apply;
+})();
+</script>
+
 </body>
 </html>

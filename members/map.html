@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>World Explorer | MZ Kids</title>
 <style>
-body:has(.world-page){margin:0;background:#142d42;color:#fff1d1;font-family:Fredoka,system-ui,sans-serif}.world-page{min-height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:14px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));gap:9px;color:#fff1d1;background:radial-gradient(ellipse at top,#3d3357,#142b3d 75%)}.world-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.world-top a,.world-control,.world-close{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;border-radius:9px;padding:0 10px;border:1px solid #e8c88f;background:#342a4b;color:#fff1d1;text-decoration:none;font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation}.world-top a{white-space:nowrap;font-size:.91rem}.world-brand{font-weight:650;font-size:.94rem;display:flex;align-items:center;gap:6px}.world-brand img{width:30px;height:30px}.world-page h1{font-size:clamp(2rem,6vw,3.3rem);margin:0;line-height:1.04}.world-lede{margin:2px 0 0;color:#f2ddbf}.world-explorer{position:relative;display:flex;flex:1;min-height:clamp(390px,60dvh,760px);border:1px solid #a88476;border-radius:16px;overflow:hidden;background:#234d67}.world-stage{position:relative;overflow:hidden;min-width:0;flex:1;isolation:isolate;touch-action:none;background:radial-gradient(ellipse at 53% 44%,#467d92,#27546d 55%,#1b3e58 100%)}.world-map{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.world-map[data-dragging=true]{cursor:grabbing}.world-country{stroke:#50728a;stroke-width:.72;vector-effect:non-scaling-stroke;transition:fill .15s;cursor:pointer;fill-rule:evenodd}.world-country[data-active=true]{fill:#ffd681;stroke:#724967;stroke-width:2}.world-country:hover{fill:#eccd8e}.world-map text{pointer-events:none}.world-name text{display:none;fill:#263649;paint-order:stroke;stroke:#e5e1b1;stroke-width:2.1px;stroke-linejoin:round;font-weight:600;text-anchor:middle}.world-name text[data-shown=true]{display:block}.world-seas text{font-size:13px;letter-spacing:.17em;text-anchor:middle;fill:#b9d9d8;opacity:.67}.world-toolbar{position:absolute;right:8px;top:8px;display:grid;gap:5px;z-index:3}.world-control{min-width:44px;padding:0;font-size:1.14rem}.world-control:disabled{opacity:.62;cursor:default}.world-map-tag{position:absolute;left:63px;top:22px;color:#cde3deaf;letter-spacing:.16em;font-size:.67rem;pointer-events:none}.world-compass{position:absolute;inset:9px auto auto 9px;width:48px;height:48px;opacity:.84;pointer-events:none}.world-pins{position:absolute;inset:0;pointer-events:none}.world-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:grid;place-items:center;width:52px;height:52px;padding:3px;border:2px solid #e9bf79;border-radius:50%;box-sizing:border-box;color:#fff4d1;background:#42304ef5;box-shadow:0 2px 8px #13253eaa;touch-action:manipulation;cursor:pointer}.world-pin svg{width:100%;height:100%}.world-pin-name{pointer-events:none;position:absolute;left:50%;top:100%;transform:translateX(-50%);padding:1px 4px;border-radius:4px;background:#26374fef;color:#fff0cc;white-space:nowrap;font-size:.59rem;line-height:1.12;font-weight:650}.world-pin[data-pick=SAU] .world-pin-name,.world-pin[data-pick=FRA] .world-pin-name,.world-pin[data-pick=JPN] .world-pin-name{top:auto;bottom:100%}.world-pin[aria-pressed=true]{border-color:#fff6d4;background:#815c66;box-shadow:0 0 0 3px #fff4d890}.world-pin[hidden]{display:none}.world-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.world-picker label{font-weight:650}.world-picker select{min-height:44px;max-width:100%;border-radius:8px;border:1px solid #d7b480;background:#3d2e50;color:#fff5d8;font:inherit;padding:1px 9px}.world-credit{margin:0;color:#dfd7c8;font-size:.77rem}.world-credit a,.world-story a{color:#fff0cb}.world-details{box-sizing:border-box;flex:0 0 min(32%,345px);min-width:250px;overflow:auto;max-height:75dvh;background:#382c49;padding:12px 14px 16px;border-left:1px solid #b08375;z-index:4}.world-details[hidden],.world-details [hidden]{display:none}.world-details h2{font-size:1.55rem;line-height:1.05;margin:2px 0 4px}.world-details h3{margin:0;font-size:1.05rem;color:#ffdc9e}.world-details p{margin:.45rem 0 .55rem}.world-details .world-region{color:#f3cbb4;font-size:.78rem;margin:0}.world-illustration{height:106px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(ellipse,#755a79,#4b395f);margin:7px 0 10px}.world-illustration svg{width:112px;height:auto}.world-question{color:#ffe2a7}.world-close{min-height:40px;font-size:.85rem}.world-status{display:block;min-height:1.2em;color:#ffe4b2;font-size:.90rem}.world-page :focus-visible{outline:3px solid #fff6bf;outline-offset:2px}@media(max-width:650px){.world-explorer{flex-direction:column;min-height:400px}.world-stage{min-height:400px}.world-details{position:absolute;inset:auto 0 0;min-width:0;max-height:60%;isolation:isolate;transform:translateZ(0);padding:8px 10px 10px;border:1px solid #b08470;border-radius:12px 12px 0 0}.world-story{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;margin-top:6px}.world-illustration{height:74px;margin:0}.world-illustration svg{width:62px}.world-details p{font-size:.9rem;margin:.33rem 0}.world-details h2{font-size:1.32rem}.world-details h3{font-size:.98rem}.world-pin{width:52px;height:52px}.world-seas text{font-size:14px}}@media(prefers-reduced-motion:reduce){.world-country{transition:none}}
+body:has(.world-page){margin:0;background:#142d42;color:#fff1d1;font-family:Fredoka,system-ui,sans-serif}.world-page{min-height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:14px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));gap:9px;color:#fff1d1;background:radial-gradient(ellipse at top,#3d3357,#142b3d 75%)}.world-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.world-top a,.world-control,.world-close{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;border-radius:9px;padding:0 10px;border:1px solid #e8c88f;background:#342a4b;color:#fff1d1;text-decoration:none;font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation}.world-top a{white-space:nowrap;font-size:.91rem}.world-brand{font-weight:650;font-size:.94rem;display:flex;align-items:center;gap:6px}.world-brand img{width:30px;height:30px}.world-page h1{font-size:clamp(2rem,6vw,3.3rem);margin:0;line-height:1.04}.world-lede{margin:2px 0 0;color:#f2ddbf}.world-explorer{position:relative;display:flex;flex:1;min-height:clamp(390px,60dvh,760px);border:1px solid #a88476;border-radius:16px;overflow:hidden;background:#234d67}.world-stage{position:relative;overflow:hidden;min-width:0;flex:1;isolation:isolate;touch-action:none;background:radial-gradient(ellipse at 53% 44%,#467d92,#27546d 55%,#1b3e58 100%)}.world-map{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.world-map[data-dragging=true]{cursor:grabbing}.world-country{stroke:#50728a;stroke-width:.72;vector-effect:non-scaling-stroke;transition:fill .15s;cursor:pointer;fill-rule:evenodd}.world-country[data-active=true]{fill:#ffd681;stroke:#724967;stroke-width:2}.world-country:hover{fill:#eccd8e}.world-map text{pointer-events:none}.world-name text{display:none;fill:#263649;paint-order:stroke;stroke:#e5e1b1;stroke-width:2.1px;stroke-linejoin:round;font-weight:600;text-anchor:middle}.world-name text[data-shown=true]{display:block}.world-seas text{font-size:13px;letter-spacing:.17em;text-anchor:middle;fill:#b9d9d8;opacity:.67}.world-toolbar{position:absolute;right:8px;top:8px;display:grid;gap:5px;z-index:3}.world-control{min-width:44px;padding:0;font-size:1.14rem}.world-control:disabled{opacity:.62;cursor:default}.world-map-tag{position:absolute;left:63px;top:22px;color:#cde3deaf;letter-spacing:.16em;font-size:.67rem;pointer-events:none}.world-compass{position:absolute;inset:9px auto auto 9px;width:48px;height:48px;opacity:.84;pointer-events:none}.world-pins{position:absolute;inset:0;pointer-events:none}.world-pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:grid;place-items:center;width:52px;height:52px;padding:3px;border:2px solid #e9bf79;border-radius:50%;box-sizing:border-box;color:#fff4d1;background:#42304ef5;box-shadow:0 2px 8px #13253eaa;touch-action:manipulation;cursor:pointer}.world-pin svg{width:100%;height:100%}.world-pin-name{pointer-events:none;position:absolute;left:50%;top:100%;transform:translateX(-50%);padding:1px 4px;border-radius:4px;background:#26374fef;color:#fff0cc;white-space:nowrap;font-size:.59rem;line-height:1.12;font-weight:650}.world-pin[data-pick=SAU] .world-pin-name,.world-pin[data-pick=FRA] .world-pin-name,.world-pin[data-pick=JPN] .world-pin-name{top:auto;bottom:100%}.world-pin[aria-pressed=true]{border-color:#fff6d4;background:#815c66;box-shadow:0 0 0 3px #fff4d890}.world-pin[hidden]{display:none}.world-pin-labels{position:absolute;inset:0;pointer-events:none;z-index:2}.world-pin-labels>.world-pin-name{position:absolute;left:0;top:0;transform:translate(-50%,0);margin:0}.world-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.world-picker label{font-weight:650}.world-picker select{min-height:44px;max-width:100%;border-radius:8px;border:1px solid #d7b480;background:#3d2e50;color:#fff5d8;font:inherit;padding:1px 9px}.world-credit{margin:0;color:#dfd7c8;font-size:.77rem}.world-credit a,.world-story a{color:#fff0cb}.world-details{box-sizing:border-box;flex:0 0 min(32%,345px);min-width:250px;overflow:auto;max-height:75dvh;background:#382c49;padding:12px 14px 16px;border-left:1px solid #b08375;z-index:4}.world-details[hidden],.world-details [hidden]{display:none}.world-details h2{font-size:1.55rem;line-height:1.05;margin:2px 0 4px}.world-details h3{margin:0;font-size:1.05rem;color:#ffdc9e}.world-details p{margin:.45rem 0 .55rem}.world-details .world-region{color:#f3cbb4;font-size:.78rem;margin:0}.world-illustration{height:106px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(ellipse,#755a79,#4b395f);margin:7px 0 10px}.world-illustration svg{width:112px;height:auto}.world-question{color:#ffe2a7}.world-close{min-height:40px;font-size:.85rem}.world-status{display:block;min-height:1.2em;color:#ffe4b2;font-size:.90rem}.world-page :focus-visible{outline:3px solid #fff6bf;outline-offset:2px}@media(max-width:650px){.world-explorer{flex-direction:column;min-height:400px}.world-stage{min-height:400px}.world-details{position:absolute;inset:auto 0 0;min-width:0;max-height:60%;isolation:isolate;transform:translateZ(0);padding:8px 10px 10px;border:1px solid #b08470;border-radius:12px 12px 0 0}.world-story{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;margin-top:6px}.world-illustration{height:74px;margin:0}.world-illustration svg{width:62px}.world-details p{font-size:.9rem;margin:.33rem 0}.world-details h2{font-size:1.32rem}.world-details h3{font-size:.98rem}.world-pin{width:52px;height:52px}.world-seas text{font-size:14px}}@media(prefers-reduced-motion:reduce){.world-country{transition:none}}
 
 .world-pin--art{padding:0;overflow:hidden;border-color:#e9bf79;background:#1d3550}
 .world-pin--art img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
@@ -40,7 +40,7 @@ body:has(.world-page){margin:0;background:#142d42;color:#fff1d1;font-family:Fred
 .world-toolbar{position:static;display:flex;flex-direction:row;gap:8px;justify-content:flex-end;padding:6px 2px 0;z-index:auto}
 .world-toolbar .world-control{min-width:46px;min-height:44px;flex:0 0 auto}
 .world-pin{width:44px;height:44px}
-@media(max-width:650px){.world-pin{width:44px;height:44px}}
+@media(max-width:650px){.world-pin{width:44px;height:44px}}@media(max-width:650px){html,body{max-width:100%;overflow-x:hidden}.world-page{max-width:100%;min-width:0}.world-explorer{width:100%;max-width:100%;min-width:0}.world-stage{width:100%!important;max-width:100%!important;min-width:0!important}.world-details{max-width:100%;min-width:0}.world-pin-labels>.world-pin-name{font-size:.54rem}}
 </style>
 </head><body>
 <main class="world-page">
@@ -73,7 +73,7 @@ body:has(.world-page){margin:0;background:#142d42;color:#fff1d1;font-family:Fred
  const update=()=>{
   map.setAttribute('viewBox',[v.x,v.y,v.w,v.h].join(' '));const zr=full.w/v.w;
   const t=map.getScreenCTM();if(!t)return;const rect=stage.getBoundingClientRect();
-  for(const pin of pins){const [lon,lat]=pin.dataset.pos.split(',').map(Number),[dx,dy]=pin.dataset.nudge.split(',').map(Number);const p=coord(lon,lat).matrixTransform(t);const f=Math.max(0,1-(zr-1)*.7);const x=p.x-rect.left+dx*f,y=p.y-rect.top+dy*f;const m=Math.max(22,Math.min(24,rect.width/2-1,rect.height/2-1));pin.style.left=`${clamp(x,m,Math.max(m,rect.width-m))}px`;pin.style.top=`${clamp(y,m,Math.max(m,rect.height-m))}px`;pin.hidden=x<14||y<15||x>rect.width-14||y>rect.height-14;}
+  for(const pin of pins){const [lon,lat]=pin.dataset.pos.split(',').map(Number),[dx,dy]=pin.dataset.nudge.split(',').map(Number);const p=coord(lon,lat).matrixTransform(t);const f=Math.max(0,1-(zr-1)*.7);const x=p.x-rect.left+dx*f,y=p.y-rect.top+dy*f;const m=Math.max(27,Math.min(27,rect.width/2-1,rect.height/2-1));pin.style.left=`${clamp(x,m,Math.max(m,rect.width-m))}px`;pin.style.top=`${clamp(y,m,Math.max(m,rect.height-m))}px`;pin.hidden=x<14||y<15||x>rect.width-14||y>rect.height-14;}
   const reserved=pins.filter(p=>!p.hidden).map(p=>p.getBoundingClientRect());for(const l of labels)l.dataset.shown='false';
   for(const l of [...labels].sort((a,b)=>Number(a.dataset.tier)-Number(b.dataset.tier))){const isOn=l.dataset.id===focus;const t2=Number(l.dataset.tier);if(panels.has(l.dataset.id)||(!isOn&&!((zr>1.8&&t2===0)||(zr>2.7&&t2===1)||(zr>4.4&&t2===2))))continue;l.style.fontSize=`${clamp((t2===0?11:9.5)/t.a,3,30)}px`;l.dataset.shown='true';const b=l.getBoundingClientRect();if(b.left<rect.left+2||b.right>rect.right-2||reserved.some(a=>b.left<a.right+3&&a.left<b.right+3&&b.top<a.bottom+3&&a.top<b.bottom+3)){l.dataset.shown='false';continue;}reserved.push(b);}
 
@@ -176,10 +176,380 @@ body:has(.world-page){margin:0;background:#142d42;color:#fff1d1;font-family:Fred
   var ART={egy:1,fra:1,ind:1,jpn:1,aus:1,usa:1,bra:1,sau:1,rus:1,chn:1,ita:1,mex:1,zaf:1};
   Object.keys(ART).forEach(function(c){
     var pin=document.querySelector('.world-pin[data-pick="'+c.toUpperCase()+'"]');
-    if(pin){ pin.classList.add("world-pin--art"); var im=document.createElement("img"); im.alt=""; im.src=MEDIA+"/media/map/lm/"+c+".png?t="+encodeURIComponent(t); pin.innerHTML=""; pin.appendChild(im); }
+    if(pin){ var im=document.createElement("img"); im.alt=""; im.onload=function(){ pin.classList.add("world-pin--art"); pin.innerHTML=""; pin.appendChild(im); }; im.src=MEDIA+"/media/map/lm/"+c+".png?t="+encodeURIComponent(t); }
     var art=document.querySelector('[data-story="'+c.toUpperCase()+'"] .world-illustration');
-    if(art){ art.classList.add("world-illustration--art"); var im2=document.createElement("img"); im2.alt=""; im2.src=MEDIA+"/media/map/lm/"+c+".png?t="+encodeURIComponent(t); art.innerHTML=""; art.appendChild(im2); }
+    if(art){ var im2=document.createElement("img"); im2.alt=""; im2.onload=function(){ art.classList.add("world-illustration--art"); art.innerHTML=""; art.appendChild(im2); }; im2.src=MEDIA+"/media/map/lm/"+c+".png?t="+encodeURIComponent(t); }
   });
+})();
+</script>
+
+<script>
+/* Azerbaijani names for the world map, following the same mz-lang choice as the
+   library. Country names come from the ISO code on each shape; a country with no
+   entry keeps its English name, so nothing turns blank. */
+(function(){
+  var AZ = {
+ "FJI": "Fici",
+ "TZA": "Tanzaniya",
+ "SAH": "Qərbi Saxara",
+ "CAN": "Kanada",
+ "USA": "Amerika Birləşmiş Ştatları",
+ "KAZ": "Qazaxıstan",
+ "UZB": "Özbəkistan",
+ "PNG": "Papua-Yeni Qvineya",
+ "IDN": "İndoneziya",
+ "ARG": "Argentina",
+ "CHL": "Çili",
+ "COD": "Konqo Demokratik Respublikası",
+ "SOM": "Somali",
+ "KEN": "Keniya",
+ "SDN": "Sudan",
+ "TCD": "Çad",
+ "HTI": "Haiti",
+ "DOM": "Dominikan Respublikası",
+ "RUS": "Rusiya",
+ "BHS": "Baham adaları",
+ "FLK": "Folklend adaları",
+ "NOR": "Norveç",
+ "GRL": "Qrenlandiya",
+ "ATF": "Fransanın Cənub Əraziləri",
+ "TLS": "Şərqi Timor",
+ "ZAF": "Cənubi Afrika",
+ "LSO": "Lesoto",
+ "MEX": "Meksika",
+ "URY": "Uruqvay",
+ "BRA": "Braziliya",
+ "BOL": "Boliviya",
+ "PER": "Peru",
+ "COL": "Kolumbiya",
+ "PAN": "Panama",
+ "CRI": "Kosta-Rika",
+ "NIC": "Nikaraqua",
+ "HND": "Honduras",
+ "SLV": "Salvador",
+ "GTM": "Qvatemala",
+ "BLZ": "Beliz",
+ "VEN": "Venesuela",
+ "GUY": "Qayana",
+ "SUR": "Surinam",
+ "FRA": "Fransa",
+ "ECU": "Ekvador",
+ "PRI": "Puerto-Riko",
+ "JAM": "Yamayka",
+ "CUB": "Kuba",
+ "ZWE": "Zimbabve",
+ "BWA": "Botsvana",
+ "NAM": "Namibiya",
+ "SEN": "Seneqal",
+ "MLI": "Mali",
+ "MRT": "Mavritaniya",
+ "BEN": "Benin",
+ "NER": "Niger",
+ "NGA": "Nigeriya",
+ "CMR": "Kamerun",
+ "TGO": "Toqo",
+ "GHA": "Qana",
+ "CIV": "Kot-d'İvuar",
+ "GIN": "Qvineya",
+ "GNB": "Qvineya-Bisau",
+ "LBR": "Liberiya",
+ "SLE": "Syerra-Leone",
+ "BFA": "Burkina-Faso",
+ "CAF": "Mərkəzi Afrika Respublikası",
+ "COG": "Konqo",
+ "GAB": "Qabon",
+ "GNQ": "Ekvatorial Qvineya",
+ "ZMB": "Zambiya",
+ "MWI": "Malavi",
+ "MOZ": "Mozambik",
+ "SWZ": "Esvatini",
+ "AGO": "Anqola",
+ "BDI": "Burundi",
+ "ISR": "İsrail",
+ "LBN": "Livan",
+ "MDG": "Madaqaskar",
+ "PSE": "Fələstin",
+ "GMB": "Qambiya",
+ "TUN": "Tunis",
+ "DZA": "Əlcəzair",
+ "JOR": "İordaniya",
+ "ARE": "Birləşmiş Ərəb Əmirlikləri",
+ "QAT": "Qətər",
+ "KWT": "Küveyt",
+ "IRQ": "İraq",
+ "OMN": "Oman",
+ "VUT": "Vanuatu",
+ "KHM": "Kamboca",
+ "THA": "Tailand",
+ "LAO": "Laos",
+ "MMR": "Myanma",
+ "VNM": "Vyetnam",
+ "PRK": "Şimali Koreya",
+ "KOR": "Cənubi Koreya",
+ "MNG": "Monqolustan",
+ "IND": "Hindistan",
+ "BGD": "Banqladeş",
+ "BTN": "Butan",
+ "NPL": "Nepal",
+ "PAK": "Pakistan",
+ "AFG": "Əfqanıstan",
+ "TJK": "Tacikistan",
+ "KGZ": "Qırğızıstan",
+ "TKM": "Türkmənistan",
+ "IRN": "İran",
+ "SYR": "Suriya",
+ "ARM": "Ermənistan",
+ "SWE": "İsveç",
+ "BLR": "Belarus",
+ "UKR": "Ukrayna",
+ "POL": "Polşa",
+ "AUT": "Avstriya",
+ "HUN": "Macarıstan",
+ "MDA": "Moldova",
+ "ROU": "Rumıniya",
+ "LTU": "Litva",
+ "LVA": "Latviya",
+ "EST": "Estoniya",
+ "DEU": "Almaniya",
+ "BGR": "Bolqarıstan",
+ "GRC": "Yunanıstan",
+ "TUR": "Türkiyə",
+ "ALB": "Albaniya",
+ "HRV": "Xorvatiya",
+ "CHE": "İsveçrə",
+ "LUX": "Lüksemburq",
+ "BEL": "Belçika",
+ "NLD": "Niderland",
+ "PRT": "Portuqaliya",
+ "ESP": "İspaniya",
+ "IRL": "İrlandiya",
+ "NCL": "Yeni Kaledoniya",
+ "SLB": "Solomon adaları",
+ "NZL": "Yeni Zelandiya",
+ "AUS": "Avstraliya",
+ "LKA": "Şri-Lanka",
+ "CHN": "Çin",
+ "TWN": "Tayvan",
+ "ITA": "İtaliya",
+ "DNK": "Danimarka",
+ "GBR": "Birləşmiş Krallıq",
+ "ISL": "İslandiya",
+ "AZE": "Azərbaycan",
+ "GEO": "Gürcüstan",
+ "PHL": "Filippin",
+ "MYS": "Malayziya",
+ "BRN": "Bruney",
+ "SVN": "Sloveniya",
+ "FIN": "Finlandiya",
+ "SVK": "Slovakiya",
+ "CZE": "Çexiya",
+ "ERI": "Eritreya",
+ "JPN": "Yaponiya",
+ "PRY": "Paraqvay",
+ "YEM": "Yəmən",
+ "SAU": "Səudiyyə Ərəbistanı",
+ "ATA": "Antarktida",
+ "CYN": "Şimali Kipr",
+ "CYP": "Kipr",
+ "MAR": "Mərakeş",
+ "EGY": "Misir",
+ "LBY": "Liviya",
+ "ETH": "Efiopiya",
+ "DJI": "Cibuti",
+ "SOL": "Somalilend",
+ "UGA": "Uqanda",
+ "RWA": "Ruanda",
+ "BIH": "Bosniya və Herseqovina",
+ "MKD": "Şimali Makedoniya",
+ "SRB": "Serbiya",
+ "MNE": "Monteneqro",
+ "KOS": "Kosovo",
+ "TTO": "Trinidad və Tobaqo",
+ "SSD": "Cənubi Sudan",
+ "SDS": "Cənubi Sudan",
+ "PSX": "Fələstin"
+};
+  var UI = {
+ "World Explorer | MZ Kids": "Dünya Kəşfiyyatçısı | MZ Kids",
+ "Map zoom controls": "Xəritə miqyasının idarəsi",
+ "Reset view": "Görünüşü sıfırla",
+ "Pannable world map": "Sürüşdürülə bilən dünya xəritəsi",
+ "Country details": "Ölkə məlumatları",
+ "Famous in this country": "Bu ölkədə məşhur olanlar",
+ "World Explorer": "Dünya Kəşfiyyatçısı",
+ "Tap a country or a landmark marker to explore.": "Kəşf etmək üçün ölkəyə və ya abidə nişanına toxun.",
+ "Featured countries": "Seçilmiş ölkələr",
+ "Choose a country": "Ölkə seç",
+ "Drag to move. Pinch or use + to zoom.": "Sürüşdürmək üçün dartın. Yaxınlaşdırmaq üçün iki barmaqla dartın və ya + istifadə edin.",
+ "Educational map outlines: Natural Earth. Simplified boundaries do not imply a political position.": "Təhsil məqsədli xəritə konturları: Natural Earth. Sadələşdirilmiş sərhədlər siyasi mövqe bildirmir.",
+ "Back to the library": "Kitabxanaya qayıt",
+ "PACIFIC OCEAN": "Sakit okean",
+ "ATLANTIC OCEAN": "Atlantik okeanı",
+ "INDIAN OCEAN": "Hind okeanı",
+ "ARCTIC OCEAN": "Şimal Buzlu okean",
+ "SOUTHERN OCEAN": "Cənub okeanı",
+ "MZ WORLD ATLAS": "MZ DÜNYA ATLASI"
+};
+  function apply(){
+    var lang = "en";
+    try { lang = localStorage.getItem("mz-lang") || "en"; } catch(e) {}
+    var az = lang === "az";
+    var BYNAME = {};
+    document.querySelectorAll(".world-country").forEach(function(p0){
+      var t0 = p0.querySelector("title");
+      if (!t0) return;
+      var en0 = t0.getAttribute("data-en") || t0.textContent;
+      var iso0 = p0.getAttribute("data-id") || "";
+      if (AZ[iso0]) BYNAME[en0] = AZ[iso0];
+    });
+    document.querySelectorAll(".world-country").forEach(function(p){
+      var t = p.querySelector("title");
+      if (!t) return;
+      if (!t.getAttribute("data-en")) t.setAttribute("data-en", t.textContent);
+      var en = t.getAttribute("data-en");
+      var iso = p.getAttribute("data-id") || "";
+      t.textContent = az && AZ[iso] ? AZ[iso] : en;
+    });
+    document.querySelectorAll("[aria-label],[title]").forEach(function(el){
+      var a = el.getAttribute("aria-label");
+      if (a) {
+        if (!el.getAttribute("data-en-aria")) el.setAttribute("data-en-aria", a);
+        var ea = el.getAttribute("data-en-aria");
+        el.setAttribute("aria-label", az && UI[ea] ? UI[ea] : ea);
+      }
+      if (el.tagName !== "TITLE" && el.getAttribute("title")) {
+        var tt = el.getAttribute("title");
+        if (!el.getAttribute("data-en-title")) el.setAttribute("data-en-title", tt);
+        var et = el.getAttribute("data-en-title");
+        el.setAttribute("title", az && UI[et] ? UI[et] : et);
+      }
+    });
+    /* text nodes: keeps the markup intact and catches labels nested in a button */
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var el = node.parentElement;
+      if (!el || el.closest("script,style,title")) return;
+      var tx = node.nodeValue;
+      var trimmed = tx.trim();
+      if (!trimmed) return;
+      if (!node.__en) node.__en = trimmed;
+      var en = node.__en;
+      var out = en;
+      if (az) {
+        if (UI[en]) { out = UI[en]; }
+        else if (en.indexOf("Explore ") === 0) {
+          var c = en.slice(8), iso2 = null;
+          document.querySelectorAll(".world-country").forEach(function(p2){
+            var t2 = p2.querySelector("title");
+            if (t2 && t2.getAttribute("data-en") === c) iso2 = p2.getAttribute("data-id");
+          });
+          out = (iso2 && AZ[iso2] ? AZ[iso2] : c) + " ölkəsini kəşf et";
+        } else if (BYNAME[en]) { out = BYNAME[en];
+        } else {
+          for (var k in UI) { if (en.length > k.length && en.indexOf(k) !== -1) { out = en.split(k).join(UI[k]); break; } }
+        }
+      }
+      if (trimmed !== out) node.nodeValue = tx.replace(trimmed, out);
+    });
+    if (az) { try { document.title = UI["World Explorer | MZ Kids"]; } catch(e) {} }
+    else { try { var de = document.title; } catch(e) {} }
+    try { document.documentElement.lang = lang; } catch(e) {}
+  }
+  apply();
+  try { window.addEventListener("storage", function(e){ if (e.key === "mz-lang") apply(); }); } catch(e) {}
+  window.mzApplyMapLang = apply;
+})();
+</script>
+
+
+<script>
+/* Country names are drawn in their own layer above every pin, so no pin can cover a
+   neighbouring name. Each name is placed once the map has its final size and fonts are
+   loaded, in a fixed order, at a spot that clears every pin and every name already placed,
+   and that sits nearer its own pin than any other. On a phone a name with no such spot is
+   left to the country picker instead of piling up unreadable. */
+(function(){
+  var stage=document.querySelector('.world-stage');
+  if(!stage) return;
+  var layer=document.createElement('div');
+  layer.className='world-pin-labels';
+  layer.setAttribute('aria-hidden','true');
+  stage.appendChild(layer);
+  var items=[];
+  [].slice.call(stage.querySelectorAll('.world-pin')).forEach(function(pin){
+    var nm=pin.querySelector('.world-pin-name');
+    if(!nm) return;
+    layer.appendChild(nm);
+    items.push({pin:pin,label:nm,key:(pin.dataset.pick||'')});
+  });
+  if(!items.length) return;
+  function hits(a,b){ return a.l<b.r-1 && a.r>b.l+1 && a.t<b.b-1 && a.b>b.t+1; }
+  function dist(ax,ay,bx,by){ var dx=ax-bx,dy=ay-by; return dx*dx+dy*dy; }
+  function layout(){
+    var W=stage.clientWidth,H=stage.clientHeight;
+    var small=W<560;
+    var boxes=[];
+    items.forEach(function(it){
+      if(it.pin.hidden){ it.label.style.display='none'; return; }
+      it.label.style.display='';
+      boxes.push({it:it,l:it.pin.offsetLeft,t:it.pin.offsetTop,
+                  r:it.pin.offsetLeft+it.pin.offsetWidth,b:it.pin.offsetTop+it.pin.offsetHeight,
+                  cx:it.pin.offsetLeft+it.pin.offsetWidth/2,cy:it.pin.offsetTop+it.pin.offsetHeight/2});
+    });
+    var order=boxes.slice().sort(function(a,b){
+      var dw=b.it.label.offsetWidth-a.it.label.offsetWidth;
+      if(dw) return dw;
+      return a.it.key<b.it.key?-1:(a.it.key>b.it.key?1:0);
+    });
+    var placed=[];
+    order.forEach(function(pb){
+      var it=pb.it, lbl=it.label;
+      var w=lbl.offsetWidth||60, h=lbl.offsetHeight||14;
+      var half=it.pin.offsetHeight/2+3;
+      var cands=[[pb.cx,pb.cy+half],[pb.cx,pb.cy-half-h],
+                 [pb.cx+half+w/2,pb.cy-h/2],[pb.cx-half-w/2,pb.cy-h/2],
+                 [pb.cx,pb.cy+half+16],[pb.cx,pb.cy-half-h-16]];
+      var best=null,bestN=1e9;
+      for(var k=0;k<cands.length;k++){
+        var px=Math.max(w/2+2,Math.min(W-w/2-2,cands[k][0]));
+        var py=Math.max(2,Math.min(H-h-2,cands[k][1]));
+        var lx=px, ly=py+h/2;
+        /* nearer its own pin than any other pin */
+        var own=dist(lx,ly,pb.cx,pb.cy), closer=false;
+        for(var z=0;z<boxes.length;z++){
+          if(boxes[z]===pb) continue;
+          if(dist(lx,ly,boxes[z].cx,boxes[z].cy)<own){ closer=true; break; }
+        }
+        var r={l:px-w/2,r:px+w/2,t:py,b:py+h};
+        var n=closer?1000:0,q;
+        for(q=0;q<boxes.length;q++){ if(boxes[q]!==pb && hits(r,boxes[q])) n++; }
+        for(q=0;q<placed.length;q++){ if(hits(r,placed[q])) n+=2; }
+        if(n<bestN){ bestN=n; best={l:px,t:py,r:r}; }
+        if(n===0) break;
+      }
+      if(bestN>0 && small){ lbl.style.display='none'; return; }
+      lbl.style.left=best.l+'px';
+      lbl.style.top=best.t+'px';
+      placed.push(best.r);
+    });
+  }
+  var timer=0;
+  function schedule(){
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){
+      timer=0;
+      requestAnimationFrame(function(){ requestAnimationFrame(layout); });
+    },80);
+  }
+  window.addEventListener('resize',schedule);
+  window.addEventListener('orientationchange',schedule);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(schedule);
+  var svg=stage.querySelector('.world-map');
+  if(svg&&window.MutationObserver){ new MutationObserver(schedule).observe(svg,{attributes:true,attributeFilter:['viewBox']}); }
+  schedule();
+  setTimeout(schedule,600);
 })();
 </script>
 </body></html>
