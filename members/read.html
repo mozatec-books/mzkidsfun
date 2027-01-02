@@ -43,7 +43,8 @@
   var playBtn=document.getElementById("play");
   if(!song && playBtn) playBtn.style.visibility="visible";
   var M=null, i=0, audio=null, clipMode=false, clip=null;
-  function url(name){ return BASE+"/media/books/"+b+"/"+name+"?t="+encodeURIComponent(t); }
+  var MZV="20270102b";
+  function url(name){ return BASE+"/media/books/"+b+"/"+name+"?t="+encodeURIComponent(t)+"&v="+MZV; }
   function mzHit(path){
     try{ (new Image()).src = "https://mzbooks.goatcounter.com/count?p=" + encodeURIComponent(path) + "&e=true&rnd=" + Math.random().toString(36).slice(2); }catch(e){}
   }
