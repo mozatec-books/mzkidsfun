@@ -233,7 +233,17 @@ function repeatVoice() { if (lastVoice.length) { voiceQ = lastVoice.slice(); voi
 function stopVoice() { voiceQ = []; voiceBusy = false; Sound.duck(false); }
 
 /* ---------- drawing helpers ---------- */
-function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function rr(x, y, w, h, r) { rrOn(g, x, y, w, h, r); }
+function rrOn(c, x, y, w, h, r) {
+  c.beginPath();
+  if (c.roundRect) { c.roundRect(x, y, w, h, r); return; }   // iOS < 16.4 has no roundRect
+  const k = Math.min(r, w / 2, h / 2);
+  c.moveTo(x + k, y);
+  c.arcTo(x + w, y, x + w, y + h, k); c.arcTo(x + w, y + h, x, y + h, k);
+  c.arcTo(x, y + h, x, y, k); c.arcTo(x, y, x + w, y, k);
+  c.closePath();
+}
+
 function fillRR(x, y, w, h, r, col) { g.fillStyle = col; rr(x, y, w, h, r); g.fill(); }
 function strokeRR(x, y, w, h, r, col, lw) { g.strokeStyle = col; g.lineWidth = lw || 2; rr(x, y, w, h, r); g.stroke(); }
 function txt(s, x, y, size, col, align, weight) {
@@ -700,7 +710,7 @@ function drawStone(s, glowHint) {
       const pw = Math.min(r * 1.78, fs * 0.62 * label.length + fs * 0.44);
       const ph = fs * 1.14;
       g.fillStyle = s.dead ? 'rgba(16,10,6,.72)' : 'rgba(20,12,6,.62)';
-      g.beginPath(); g.roundRect(x - pw / 2, y - ph / 2, pw, ph, ph * 0.34); g.fill();
+      g.beginPath(); rrOn(g, x - pw / 2, y - ph / 2, pw, ph, ph * 0.34); g.fill();
       g.strokeStyle = s.dead ? 'rgba(255,236,200,.16)' : 'rgba(255,244,214,.26)';
       g.lineWidth = 1.4; g.stroke();
       txt(label, x, y + 1, fs, s.dead ? 'rgba(255,244,224,.82)' : '#fff8ea', 'center', 900);
