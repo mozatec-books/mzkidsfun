@@ -288,6 +288,12 @@
   #helperBtn:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,210,77,.55);animation:hbob 2.4s ease-in-out infinite}
   /* The helper steps aside while a box is open, so it never covers the last card. */
   body:has(#sheet.on) #helperBtn{display:none}
+  /* The offer keeps first paint to itself: the floating controls step aside
+     until the visitor has scrolled, and again whenever the trial panel is on
+     screen, so they never cover the Six-Hour Pass heading or the price line. */
+  #helperBtn,#mzInstallPill{transition:opacity .18s ease}
+  body.mz-float-aside #helperBtn,body.mz-float-aside #mzInstallPill{opacity:0;visibility:hidden;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){#helperBtn,#mzInstallPill{transition:none}}
   @keyframes hbob{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.08);opacity:.15}}
   #helperPanel{position:fixed;right:14px;bottom:92px;z-index:133;width:min(320px,calc(100vw - 28px));background:#fffdf7;color:#1c1d45;
     border:2.5px solid #191a4a;border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:14px;display:none}
@@ -638,7 +644,7 @@ section.cinema, section#library { display: none !important; }
   function button(text, onClick){
     if (dismissed() || pill) return;
     pill = document.createElement('button');
-    pill.type = 'button'; pill.textContent = text; pill.style.cssText = base;
+    pill.type = 'button'; pill.id = 'mzInstallPill'; pill.textContent = text; pill.style.cssText = base;
     pill.onclick = onClick; document.body.appendChild(pill);
   }
   function sheet(){
@@ -703,6 +709,35 @@ section.cinema, section#library { display: none !important; }
   window.addEventListener('pagehide', tick);
   document.addEventListener('visibilitychange', tick);
   watchSignout(); tick();
+})();
+</script>
+<script>
+/* Floating controls stay clear of the offer. They are hidden at first paint and
+   whenever the trial panel is on screen, and come back once the visitor scrolls
+   past it. Nothing else about them changes. */
+(function(){
+  var panel = document.getElementById('trialbox');
+  if (!panel) return;
+  var body = document.body, queued = false;
+  function apply(){
+    queued = false;
+    var r = panel.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var panelOnScreen = r.height > 0 && r.bottom > 0 && r.top < vh;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    body.classList.toggle('mz-float-aside', panelOnScreen || y < 24);
+  }
+  function queue(){
+    if (queued) return;
+    queued = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(apply); else setTimeout(apply, 16);
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', apply);
+  apply();
+  setTimeout(apply, 400);
+  setTimeout(apply, 5200); /* the iOS install pill appears about five seconds after load */
 })();
 </script>
 </body>
