@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your month of the MZ Kids library | MZ Kids Fun</title>
+<meta name="description" content="Start your month of the MZ Kids library: picture books that read themselves aloud, story films and learning games, in one place.">
+<link rel="manifest" href="../members/manifest.webmanifest">
+<meta name="theme-color" content="#2b2450">
+<link rel="apple-touch-icon" href="../members/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../members/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body.kdp { background:#2b2450; color:#fff7e8; }
+  .kdp-wrap { max-width:640px; margin:0 auto; padding:28px 18px 56px; }
+  .kdp-brand { display:flex; align-items:center; gap:10px; margin-bottom:26px; }
+  .kdp-brand img { width:44px; height:44px; border-radius:12px; display:block; }
+  .kdp-brand span { font:700 20px/1 Fredoka,system-ui,sans-serif; color:#fff7e8; }
+  .kdp-kicker { display:inline-block; padding:7px 14px; border-radius:999px; background:rgba(255,247,232,.12);
+    border:1px solid rgba(255,247,232,.35); font:600 13px/1 system-ui,sans-serif; color:#fff7e8; margin-bottom:18px; }
+  h1.kdp-h { font:700 34px/1.15 Fredoka,system-ui,sans-serif; margin:0 0 14px; color:#fff7e8; }
+  h1.kdp-h em { font-style:normal; color:#ffd166; }
+  p.kdp-lead { font:400 17px/1.5 system-ui,sans-serif; margin:0 0 26px; color:rgba(255,247,232,.92); }
+  button.kdp-go { width:100%; min-height:58px; border:0; border-radius:16px; background:#ffd166; color:#191a4a;
+    font:700 19px/1 Fredoka,system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 0 #d9a93f; }
+  button.kdp-go:active { transform:translateY(2px); box-shadow:0 4px 0 #d9a93f; }
+  button.kdp-go[disabled] { opacity:.7; cursor:default; }
+  .kdp-note { margin:16px 0 0; font:400 13px/1.5 system-ui,sans-serif; color:rgba(255,247,232,.75); }
+  .kdp-card { margin-top:26px; padding:18px; border-radius:18px; background:#fff7e8; color:#191a4a; }
+  .kdp-card h2 { font:700 18px/1.2 Fredoka,system-ui,sans-serif; margin:0 0 8px; }
+  .kdp-card p { font:400 15px/1.5 system-ui,sans-serif; margin:0; }
+  .kdp-card a { color:#191a4a; font-weight:700; }
+  .kdp-hide { display:none; }
+</style>
+</head>
+<body class="kdp">
+<main class="kdp-wrap">
+  <div class="kdp-brand"><img src="../members/icon-192.png" alt="MZ Kids Fun"><span>MZ Kids Fun</span></div>
+  <span class="kdp-kicker">From your MZ book</span>
+  <h1 class="kdp-h">Your month of the <em>MZ Kids library</em></h1>
+  <p class="kdp-lead">Picture books that read themselves aloud, story films and learning games, all in one place on the phone or tablet you are holding.</p>
+  <button class="kdp-go" id="kdpGo" type="button">Start my month</button>
+  <p class="kdp-note" id="kdpNote">One month per book and device. No card, no email. It ends on its own after 30 days, and the free six-hour pass on the library page is unaffected.</p>
+  <div class="kdp-card kdp-hide" id="kdpDone">
+    <h2 id="kdpDoneTitle">You are in</h2>
+    <p id="kdpDoneBody">Open the library and everything is unlocked.</p>
+    <p style="margin-top:12px"><a id="kdpOpen" href="../members/">Open the library</a></p>
+  </div>
+</main>
+<script>
+/* One claim per device. The claim route sets an HttpOnly cookie and returns a
+   signed pass token; nothing here collects an email or a name. */
+(function(){
+  var btn = document.getElementById('kdpGo');
+  var note = document.getElementById('kdpNote');
+  var done = document.getElementById('kdpDone');
+  var doneTitle = document.getElementById('kdpDoneTitle');
+  var doneBody = document.getElementById('kdpDoneBody');
+  var GATE = 'https://mz-members-gate.mzhse82.workers.dev';
+  function show(title, body){
+    btn.disabled = true;
+    doneTitle.textContent = title;
+    doneBody.textContent = body;
+    done.classList.remove('kdp-hide');
+    note.textContent = '';
+  }
+  btn.addEventListener('click', function(){
+    btn.disabled = true;
+    btn.textContent = 'Starting...';
+    fetch(GATE + '/api/kdp/claim', { method: 'POST', credentials: 'include' })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        if (x.ok && x.d && x.d.ok && x.d.token) {
+          try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: x.d, mode: 'key' })); } catch(e){}
+          show('You are in', 'Your month has started. Open the library and everything is unlocked.');
+          return;
+        }
+        if (x.d && x.d.reason === 'already_claimed') { show('This device already has its month', 'Open the library and everything is unlocked.'); return; }
+        if (x.d && x.d.reason === 'rate_limited') { show('Please try again later', 'Too many attempts from this connection. Try again in an hour.'); return; }
+        btn.disabled = false; btn.textContent = 'Start my month';
+        note.textContent = 'Could not start the month just now. Please try again.';
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = 'Start my month';
+        note.textContent = 'Could not reach the library. Check your connection and try again.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
