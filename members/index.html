@@ -595,6 +595,17 @@ section.cinema, section#library { display: none !important; }
           var rec = JSON.stringify({ data: { token: d.token, expiresAt: d.expiresAt }, mode: 'trial' });
           try { sessionStorage.setItem(KEY, rec); } catch(e){}
           try { localStorage.setItem(KEY, rec); } catch(e){}
+          /* The library script has already drawn its locked first paint by the time this pass
+             arrives, so it cannot see it until it is asked again. One guarded reload makes the
+             first visit open unlocked. It cannot loop: the reloaded address carries no partner
+             parameter, and the marker blocks a second attempt even if it did. */
+          var MARK = 'mz-partner-applied', done = false, open = false;
+          try { done = sessionStorage.getItem(MARK) === partner; } catch(e){}
+          try { open = !!(document.body && document.body.classList.contains('unlocked')); } catch(e){}
+          if(!done && !open){
+            try { sessionStorage.setItem(MARK, partner); } catch(e){}
+            try { location.replace(location.pathname + location.hash); } catch(e){}
+          }
         }
       }).catch(function(){});
       q.delete('partner'); q.delete('campaign'); q.delete('src');
