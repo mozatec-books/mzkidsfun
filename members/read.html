@@ -153,6 +153,16 @@
       return r.json();
     })
     .then(function(m){ M=m; note.textContent=""; show(0);
+      if(b==="14" && !song){
+        var pd=document.createElement("a");
+        pd.href="/mz-colouring-pages.pdf";
+        pd.setAttribute("download","MZ-Friends-Book-M-and-Z.pdf");
+        pd.textContent="PDF";
+        pd.title="Download the free printable colouring storybook";
+        pd.style.cssText="background:#ffd24d;color:#191a4a;border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:.95rem;text-decoration:none;display:inline-block";
+        var bar=document.getElementById("bar");
+        if(bar) bar.insertBefore(pd, document.getElementById("back"));
+      }
       if(song){
         var SONG="https://mz-library.mzhse82.workers.dev/media/songs/the-day-we-said-hello.mp3?t="+encodeURIComponent(t);
         var s=new Audio(SONG); s.preload="auto";
