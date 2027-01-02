@@ -22,13 +22,28 @@
   h1.w-h { font:700 29px/1.15 Fredoka,system-ui,sans-serif; margin:0 0 8px; color:#191a4a; text-align:center; }
   h1.w-h em { font-style:normal; color:#e0568f; }
   p.w-sub { font:400 15.5px/1.5 system-ui,sans-serif; color:#4a4d75; margin:0 0 14px; text-align:center; }
-  .w-stage { position:relative; width:100%; max-width:340px; margin:10px auto 6px; }
+  .w-stage { position:relative; width:100%; max-width:356px; margin:10px auto 6px; }
   .w-pointer { position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:0; height:0; z-index:3;
     border-left:15px solid transparent; border-right:15px solid transparent; border-top:28px solid #c8841a;
     filter:drop-shadow(0 2px 3px rgba(25,26,74,.35)); }
   .w-pointer::after { content:''; position:absolute; top:-17px; left:-8px; width:16px; height:16px; border-radius:50%;
     background:#fff7e8; border:3px solid #c8841a; box-sizing:border-box; }
-  svg.w-wheel { width:100%; height:auto; display:block; }
+  svg.w-wheel { width:100%; height:auto; display:block; transform-origin:50% 50%;
+    transition:transform 4.3s cubic-bezier(.12,.72,.08,1); will-change:transform; }
+  svg.w-wheel.w-spin { filter:drop-shadow(0 0 20px rgba(240,183,60,.6)); }
+  #bulbs circle { animation:wglow 1.7s ease-in-out infinite; }
+  @keyframes wglow { 0%,100%{opacity:.95} 50%{opacity:.45} }
+  @keyframes wpop { from{transform:scale(.92);opacity:0} to{transform:scale(1);opacity:1} }
+  @keyframes wnudge { 0%,100%{transform:translateX(-50%) rotate(0)} 50%{transform:translateX(-50%) rotate(-8deg)} }
+  .w-stage.w-buzz .w-pointer { animation:wnudge .13s ease-in-out infinite; transform-origin:50% 0; }
+  #segs path.w-hit { animation:wpulse 1.5s ease-in-out infinite; filter:drop-shadow(0 0 10px rgba(255,209,102,.95)); }
+  @keyframes wpulse { 0%,100%{stroke-width:5} 50%{stroke-width:9} }
+  .w-win { animation:wpop .45s cubic-bezier(.2,.9,.2,1) both; margin:14px auto 0; max-width:340px; border-radius:18px; padding:14px 16px; text-align:center;
+    background:linear-gradient(165deg,#fff6dd,#ffe6c9); border:1px solid #f0c26a; box-shadow:0 10px 24px rgba(200,132,26,.18); }
+  .w-win b { display:block; font:700 19px/1.2 Fredoka,system-ui,sans-serif; color:#8a4b00; }
+  .w-win span { display:block; margin-top:4px; font:400 13.5px/1.4 system-ui,sans-serif; color:#6b4a1f; }
+  .w-win a { display:inline-block; margin-top:10px; padding:11px 18px; border-radius:999px; background:#191a4a; color:#fff;
+    font:700 14px/1 system-ui,sans-serif; text-decoration:none; }
   button.w-go { width:100%; max-width:340px; margin:14px auto 0; display:flex; align-items:center; justify-content:center; gap:10px;
     min-height:60px; border:0; border-radius:18px; background:linear-gradient(180deg,#f7873a,#ef6a12); color:#fff;
     font:700 20px/1 Fredoka,system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 0 #c85508; }
@@ -67,19 +82,6 @@
     box-shadow:0 6px 14px rgba(25,26,74,.14)}
   .w-games .gt{display:block;margin-top:6px;font:600 12px/1.25 system-ui,sans-serif;color:#2c2f5c;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  @keyframes wrattle{
-    0%{transform:rotate(0deg)}
-    8%{transform:rotate(-14deg)}
-    16%{transform:rotate(12deg)}
-    26%{transform:rotate(-11deg)}
-    36%{transform:rotate(9deg)}
-    48%{transform:rotate(-7deg)}
-    60%{transform:rotate(5deg)}
-    72%{transform:rotate(-3deg)}
-    84%{transform:rotate(2deg)}
-    100%{transform:rotate(0deg)}
-  }
-  svg.w-wheel.w-rattle{animation:wrattle 3.4s cubic-bezier(.2,.7,.2,1) both}
   .w-fair{margin-top:12px;background:#f7f8ff;border:1px solid rgba(25,26,74,.12);border-radius:16px;padding:2px 14px}
   .w-fair summary{cursor:pointer;list-style:none;padding:12px 0;font:700 14.5px/1.2 Fredoka,system-ui,sans-serif;color:#191a4a;display:flex;align-items:center;gap:8px}
   .w-fair summary::-webkit-details-marker{display:none}
@@ -97,7 +99,7 @@
   <div class="w-brand"><img src="../members/icon-192.png" alt="MZ Kids Fun"><span>MZ Kids Fun</span></div>
   <div class="w-confetti" aria-hidden="true"><i style="background:#e0568f"></i><i style="background:#23a6a0"></i><i style="background:#f4c430"></i><i style="background:#7a5bd6"></i><i style="background:#f7873a"></i></div>
   <h1 class="w-h">Your MZ <em>gift today</em></h1>
-  <p class="w-sub">Spin once a day and take an extra day of library time. Every spin wins it, and the wheel is drawn on our server.</p>
+  <p class="w-sub">Spin once a day and take an extra day of library time. Every segment is the same gift, and the result is drawn on our server.</p>
 
   <div class="w-stage">
     <button class="w-sound" id="soundBtn" type="button" aria-pressed="true" title="Sound effects">
@@ -111,7 +113,11 @@
       <circle cx="0" cy="0" r="126" fill="#fff7e8"/>
       <g id="bulbs"></g>
       <g id="decoRing"></g>
+      <defs><radialGradient id="sheen" cx="34%" cy="22%" r="78%">
+        <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="55%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient></defs>
       <g id="segs"></g>
+      <circle cx="0" cy="0" r="123" fill="url(#sheen)" pointer-events="none"/>
       <circle cx="0" cy="0" r="58" fill="#e8b23a"/>
       <circle cx="0" cy="0" r="53" fill="#fff7e8"/>
       <text x="0" y="14" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-size="38" font-weight="700" fill="#191a4a">MZ</text>
@@ -134,6 +140,11 @@
     </div>
   </details>
   <div class="w-result" id="result" role="status" aria-live="polite"></div>
+  <div class="w-win w-hide" id="winCard">
+    <b id="winTitle">You won an extra day</b>
+    <span id="winSub">Added to the end of your library pass.</span>
+    <a href="../members/">Open the library</a>
+  </div>
 
 
 
@@ -185,6 +196,16 @@
   function drawDeco(){}
   var SEG_COLORS = ['#e8564f','#f6a13a','#f4c430','#8bc34a','#23a6a0','#5b8def','#7a5bd6','#e0568f'];
   var SEG_N = 8;
+  var ICONS = [
+    'M12 2l3 6.6 7 .9-5 4.7 1.3 6.9L12 17.6 5.7 21.1 7 14.2 2 9.5l7-.9z',
+    'M5 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H5zM19 4h-2a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h2z',
+    'M8 9h8a5 5 0 1 1 0 10H8A5 5 0 1 1 8 9zM9 10h2v2h2v2h-2v2H9v-2H7v-2h2z',
+    'M12 21s-8-4.9-8-10.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.8C20 16.1 12 21 12 21z',
+    'M4 9h16v4H4zM6 13h12v8H6zM11 9h2v12h-2z',
+    'M12 2c3 3 4 7 4 10l-2 2h-4l-2-2c0-3 1-7 4-10zM7 15l-2 5 5-2zM17 15l2 5-5-2z',
+    'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3z',
+    'M4 6h16v15H4zM4 10h16v2H4z'
+  ];
   function draw(list){
     segs.innerHTML = '';
     prizes = list;
@@ -210,27 +231,54 @@
       tx.setAttribute('fill', '#ffffff');
       tx.textContent = 'Extra day';
       segs.appendChild(tx);
-      /* small sparkle icon further out */
+      /* a different picture in each segment so the wheel reads as a real wheel when it turns */
+      var g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-76) scale(.66) translate(-12,-12)');
       var sp = document.createElementNS(svgNS, 'path');
-      var cx = 0, cy = -78, r1 = 6.5, r2 = 2.6;
-      var d = 'M' + cx + ',' + (cy-r1);
-      d += ' Q' + (cx+r2) + ',' + (cy-r2) + ' ' + (cx+r1) + ',' + cy;
-      d += ' Q' + (cx+r2) + ',' + (cy+r2) + ' ' + cx + ',' + (cy+r1);
-      d += ' Q' + (cx-r2) + ',' + (cy+r2) + ' ' + (cx-r1) + ',' + cy;
-      d += ' Q' + (cx-r2) + ',' + (cy-r2) + ' ' + cx + ',' + (cy-r1) + ' Z';
-      sp.setAttribute('d', d);
-      sp.setAttribute('fill', 'rgba(255,255,255,.9)');
-      sp.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ')');
-      segs.appendChild(sp);
+      sp.setAttribute('d', ICONS[i % ICONS.length]);
+      sp.setAttribute('fill', '#fff');
+      sp.setAttribute('opacity', '.95');
+      g.appendChild(sp);
+      segs.appendChild(g);
+      path.setAttribute('data-seg', i);
       list[0]._mid = mid;
     }
   }
-  function spinTo(label){
-    var p = prizes[0] || { _mid: -Math.PI/2 };
-    var target = -p._mid - Math.PI/2;
-    var turns = 5 + Math.floor(Math.random()*2);
-    angle = turns*360 + (target*180/Math.PI);
-    wheel.style.transform = 'rotate('+angle+'deg)';
+  var rot = 0, spinning = false;
+  function landOn(k){
+    var want = ((-22.5 - k*45) % 360 + 360) % 360;
+    var cur = ((rot % 360) + 360) % 360;
+    var delta = ((want - cur) % 360 + 360) % 360;
+    rot += delta + 360*6;
+    return rot;
+  }
+  function resetSegs(){
+    var ps = segs.querySelectorAll('path[data-seg]');
+    for (var i=0;i<ps.length;i++){ ps[i].setAttribute('fill-opacity','1'); ps[i].setAttribute('stroke-width','2'); ps[i].classList.remove('w-hit'); }
+  }
+  function startSpin(k){
+    spinning = true;
+    resetSegs();
+    document.querySelector('.w-stage').classList.add('w-buzz');
+    wheel.classList.add('w-spin');
+    wheel.style.transform = 'rotate(' + rot + 'deg)';
+    void wheel.getBoundingClientRect();
+    rot = landOn(k);
+    wheel.style.transform = 'rotate(' + rot + 'deg)';
+    startTicks(4300);
+  }
+  function finishSpin(k){
+    spinning = false;
+    document.querySelector('.w-stage').classList.remove('w-buzz');
+    wheel.classList.remove('w-spin');
+    var ps = segs.querySelectorAll('path[data-seg]');
+    for (var i=0;i<ps.length;i++){
+      var on = (+ps[i].getAttribute('data-seg')) === k;
+      ps[i].setAttribute('fill-opacity', on ? '1' : '.72');
+      if (on) { ps[i].classList.add('w-hit'); } else { ps[i].classList.remove('w-hit'); }
+      ps[i].setAttribute('stroke-width', on ? '5' : '2');
+      ps[i].setAttribute('stroke', on ? '#ffd166' : '#fff7e8');
+    }
   }
   function storePass(d){
     try { if (d.device_id) localStorage.setItem(KEY, d.device_id); } catch(e){}
@@ -280,7 +328,7 @@
   /* ticks that slow down as the wheel does */
   var tickTimer = null;
   function startTicks(){
-    var t0 = Date.now(), dur = 3400, last = 0;
+    var t0 = Date.now(), dur = 4300, last = 0;
     clearTimeout(tickTimer);
     (function loop(){
       var p = Math.min(1, (Date.now() - t0) / dur);
@@ -348,9 +396,39 @@
   }
   profile();
 
-  btn.addEventListener('click', function(){
+  function utcDay(){ var d = new Date(); return d.getUTCFullYear() + '-' + (d.getUTCMonth()+1) + '-' + d.getUTCDate(); }
+  function spunToday(){ try { return localStorage.getItem('mz-wheel:spun') === utcDay(); } catch(e){ return false; } }
+  function markSpun(){ try { localStorage.setItem('mz-wheel:spun', utcDay()); } catch(e){} }
+  function showUsed(){
+    result.textContent = 'You already won your extra day today. The next spin opens after midnight UTC.';
+    btn.textContent = 'Come back tomorrow';
     btn.disabled = true;
+  }
+  function showWin(){
+    winSound(); confetti(); profile();
+    result.textContent = '';
+    document.getElementById('winSub').textContent = 'One day of library time was added to the end of your pass.';
+    document.getElementById('winCard').classList.remove('w-hide');
+    btn.textContent = 'Come back tomorrow';
+    btn.disabled = true;
+  }
+  if (spunToday()){
+    var hasPass = false;
+    try { var r0 = JSON.parse(sessionStorage.getItem('mz-members:pass') || 'null'); hasPass = !!(r0 && r0.data && r0.data.expiresAt > Date.now()); } catch(e){}
+    showUsed();
+    if (hasPass) document.getElementById('winCard').classList.remove('w-hide');
+  }
+  btn.addEventListener('click', function(){
+    if (spinning) return;
+    var k = Math.floor(Math.random()*SEG_N);
+    document.getElementById('winCard').classList.add('w-hide');
     result.textContent = 'Spinning...';
+    startSpin(k);
+    if (spunToday()){
+      setTimeout(function(){ finishSpin(k); showUsed(); }, 4400);
+      return;
+    }
+    btn.disabled = true;
     fetch(GATE + '/api/wheel/spin', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -359,24 +437,22 @@
       .then(function(x){
         if (x.d && x.d.odds && prizes.length === 0) draw(x.d.odds);
         if (x.ok && x.d && x.d.ok && x.d.reward) {
-          spinTo(x.d.reward.label);
-          startTicks();
-          storePass(x.d);
-          setTimeout(function(){
-            result.innerHTML = 'You won ' + x.d.reward.label + ' of library time. <a href="../members/" style="color:#0f8f6b">Open the library</a>';
-            winSound(); confetti(); profile();
-          }, 3450);
+          storePass(x.d); markSpun();
+          setTimeout(function(){ finishSpin(k); showWin(); }, 4400);
           return;
         }
         if (x.d && x.d.reason === 'already_spun') {
-          result.textContent = 'You have spun today. Come back tomorrow.';
-          btn.disabled = true; return;
+          markSpun();
+          setTimeout(function(){ finishSpin(k); showUsed(); }, 4400);
+          return;
         }
-        if (x.d && x.d.reason === 'rate_limited') { result.textContent = 'Too many spins from this connection just now. Try again later.'; btn.disabled = false; return; }
-        result.textContent = 'Could not spin just now. Please try again.';
-        btn.disabled = false;
+        if (x.d && x.d.reason === 'rate_limited') {
+          setTimeout(function(){ finishSpin(k); result.textContent = 'Too many spins from this connection just now. Try again later.'; btn.disabled = false; }, 4400);
+          return;
+        }
+        setTimeout(function(){ finishSpin(k); result.textContent = 'Could not spin just now. Please try again.'; btn.disabled = false; }, 4400);
       })
-      .catch(function(){ result.textContent = 'Could not reach the wheel. Check your connection and try again.'; btn.disabled = false; });
+      .catch(function(){ setTimeout(function(){ finishSpin(k); result.textContent = 'Could not reach the wheel. Check your connection and try again.'; btn.disabled = false; }, 4400); });
   });
   /* The wheel needs its segments before the first spin so it looks right on arrival. */
   (function bulbs(){
