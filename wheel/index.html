@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your MZ gift today | MZ Kids Fun</title>
+<meta name="description" content="Your MZ gift today: spin the MZ wheel for an extra day of MZ Kids library time. One free spin a day, odds printed on the page, and no purchase or email.">
+<link rel="icon" type="image/png" sizes="192x192" href="../members/icon-192.png">
+<link rel="apple-touch-icon" href="../members/apple-touch-icon.png">
+<meta name="theme-color" content="#2b2450">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body.wheel { background:linear-gradient(165deg,#eaf1ff 0%,#fff7e8 46%,#ffe9f2 100%); color:#191a4a; }
+  .w-wrap { max-width:560px; margin:14px auto; padding:20px 16px 26px; background:#fff; border-radius:26px;
+    box-shadow:0 18px 40px rgba(25,26,74,.14); }
+  .w-brand { display:flex; align-items:center; gap:10px; margin:0 2px 14px; }
+  .w-brand img { width:40px; height:40px; border-radius:12px; display:block; }
+  .w-brand span { font:700 18px/1 Fredoka,system-ui,sans-serif; color:#191a4a; }
+  .w-confetti { display:flex; gap:5px; justify-content:center; margin:0 0 6px; }
+  .w-confetti i { display:block; width:7px; height:7px; border-radius:2px; transform:rotate(18deg); }
+  h1.w-h { font:700 29px/1.15 Fredoka,system-ui,sans-serif; margin:0 0 8px; color:#191a4a; text-align:center; }
+  h1.w-h em { font-style:normal; color:#e0568f; }
+  p.w-sub { font:400 15.5px/1.5 system-ui,sans-serif; color:#4a4d75; margin:0 0 14px; text-align:center; }
+  .w-stage { position:relative; width:100%; max-width:340px; margin:0 auto 6px; }
+  .w-pointer { position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:0; height:0; z-index:3;
+    border-left:15px solid transparent; border-right:15px solid transparent; border-top:26px solid #e03b3b;
+    filter:drop-shadow(0 3px 4px rgba(25,26,74,.28)); }
+  .w-pointer::after { content:''; position:absolute; top:-17px; left:-8px; width:16px; height:16px; border-radius:50%;
+    background:#fff; border:3px solid #e03b3b; box-sizing:border-box; }
+  svg.w-wheel { width:100%; height:auto; display:block; }
+  button.w-go { width:100%; max-width:340px; margin:14px auto 0; display:flex; align-items:center; justify-content:center; gap:10px;
+    min-height:60px; border:0; border-radius:18px; background:linear-gradient(180deg,#f7873a,#ef6a12); color:#fff;
+    font:700 20px/1 Fredoka,system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 0 #c85508; }
+  button.w-go:active { transform:translateY(2px); box-shadow:0 4px 0 #c85508; }
+  button.w-go[disabled] { opacity:.7; cursor:default; }
+  .w-result { margin:14px auto 0; max-width:340px; text-align:center; font:700 17px/1.35 Fredoka,system-ui,sans-serif; color:#0f8f6b; min-height:22px; }
+  .w-card { margin-top:18px; background:#f7f8ff; color:#191a4a; border-radius:18px; padding:14px 16px; }
+  .w-card h2 { font:700 16px/1.2 Fredoka,system-ui,sans-serif; margin:0 0 8px; }
+  .w-card table { width:100%; border-collapse:collapse; font:400 15px/1.4 system-ui,sans-serif; }
+  .w-card td { padding:7px 0; border-top:1px solid rgba(25,26,74,.12); }
+  .w-card td:last-child { text-align:right; font-weight:700; }
+  .w-card ul { margin:10px 0 0; padding-left:18px; font:400 14px/1.55 system-ui,sans-serif; }
+  .w-card li { margin-bottom:6px; }
+  .w-hide { display:none; }
+  .w-locked { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px; }
+  .w-locked li { display:flex; flex-wrap:wrap; align-items:center; gap:6px 9px; background:#f7f8ff;
+    border:1px solid rgba(25,26,74,.12); border-radius:12px; padding:9px 12px; font:600 14px/1.3 system-ui,sans-serif; color:#2c2f5c; }
+  .w-locked .dot { flex:0 0 auto; width:11px; height:11px; border-radius:50%; }
+  .w-locked .nm { flex:1 1 auto; }
+  .w-locked .lk { flex:0 0 auto; font:700 10px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase;
+    color:#8a5a00; background:#ffe9b8; border-radius:999px; padding:4px 8px; }
+  .w-locked small { flex:1 1 100%; font-weight:400; color:#6b6d92; font-size:12.5px; }
+</style>
+</head>
+<body class="wheel">
+<main class="w-wrap">
+  <div class="w-brand"><img src="../members/icon-192.png" alt="MZ Kids Fun"><span>MZ Kids Fun</span></div>
+  <div class="w-confetti" aria-hidden="true"><i style="background:#e0568f"></i><i style="background:#23a6a0"></i><i style="background:#f4c430"></i><i style="background:#7a5bd6"></i><i style="background:#f7873a"></i></div>
+  <h1 class="w-h">Your MZ <em>gift today</em></h1>
+  <p class="w-sub">Every spin today gives an extra day of library time. The bigger prizes on the outer ring are locked: they are not part of today's draw and nobody can win them yet.</p>
+
+  <div class="w-stage">
+    <div class="w-pointer"></div>
+    <svg class="w-wheel" id="wheel" viewBox="-140 -140 280 280" aria-label="Reward wheel">
+      <circle cx="0" cy="0" r="132" fill="#f4c430"/>
+      <g id="bulbs"></g>
+      <circle cx="0" cy="0" r="126" fill="#2b2450"/>
+      <g id="lockedRing"></g>
+      <circle cx="0" cy="0" r="100" fill="#3a3168"/>
+      <g id="segs"></g>
+      <circle cx="0" cy="0" r="31" fill="#191a4a"/>
+      <circle cx="0" cy="0" r="31" fill="none" stroke="#f4c430" stroke-width="3"/>
+      <text x="0" y="5" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff7e8">MZ</text>
+      <path d="M0,-19 l2.6,5.4 5.9,.8 -4.3,4.1 1,5.9 -5.2,-2.8 -5.2,2.8 1,-5.9 -4.3,-4.1 5.9,-.8 Z" fill="#f4c430"/>
+    </svg>
+  </div>
+  <ul class="w-locked" id="lockedList" aria-label="Locked future levels, not in today's draw"></ul>
+  <button class="w-go" id="spinBtn" type="button">Spin the wheel</button>
+  <div class="w-result" id="result" role="status" aria-live="polite"></div>
+
+  <div class="w-card">
+    <h2>The odds, exactly as the server draws them</h2>
+    <table id="odds"></table>
+    <h2 style="margin-top:16px">The rules</h2>
+    <ul>
+      <li>One spin per device each day. The day rolls over at midnight UTC.</li>
+      <li>Today the wheel has one prize: an extra day of library time, every spin.</li>
+      <li>The tablet, the three printed books and the grand prize on the outer ring are locked future levels. They are not in today's draw, they carry no odds, and nothing is promised about when or where they open.</li>
+      <li>The draw is made on our server with a secure random number, and the wheel stops on the result. The segment sizes match the odds.</li>
+      <li>No purchase, no email, no name, no card, and nothing is shipped today.</li>
+      <li>Time you already have is kept: a win adds to the end of it, it never replaces it.</li>
+      <li>The free six-hour pass on the library page still works exactly as before.</li>
+    </ul>
+  </div>
+</main>
+<script>
+(function(){
+  var GATE = 'https://mz-members-gate.mzhse82.workers.dev';
+  var KEY = 'mz-kdp-device';
+  var COLORS = ['#ffd166','#f2a65a','#e2785c','#a4563f'];
+  var svgNS = 'http://www.w3.org/2000/svg';
+  var segs = document.getElementById('segs');
+  var lockedRing = document.getElementById('lockedRing');
+  var lockedList = document.getElementById('lockedList');
+  var LOCKED = [{label:'MZ tablet',short:'MZ tablet',color:'#23a6a0'},{label:'three printed MZ books',short:'3 books',color:'#7a5bd6'},{label:'grand prize',short:'grand prize',color:'#e0568f'}];
+  var wheel = document.getElementById('wheel');
+  var btn = document.getElementById('spinBtn');
+  var result = document.getElementById('result');
+  var oddsTable = document.getElementById('odds');
+  var prizes = [];
+  var angle = 0;
+  function deviceId(){
+    var v = '';
+    try { v = localStorage.getItem(KEY) || ''; } catch(e){}
+    if (/^[a-f0-9]{32}$/.test(v)) return v;
+    var b = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    var out = '';
+    for (var i=0;i<b.length;i++) out += ('0'+b[i].toString(16)).slice(-2);
+    try { localStorage.setItem(KEY, out); } catch(e){}
+    return out;
+  }
+  function arc(cx, cy, r, a0, a1){
+    var p0 = [cx + r*Math.cos(a0), cy + r*Math.sin(a0)];
+    var p1 = [cx + r*Math.cos(a1), cy + r*Math.sin(a1)];
+    var large = (a1-a0) > Math.PI ? 1 : 0;
+    return 'M'+cx+','+cy+' L'+p0[0].toFixed(2)+','+p0[1].toFixed(2)+
+      ' A'+r+','+r+' 0 '+large+' 1 '+p1[0].toFixed(2)+','+p1[1].toFixed(2)+' Z';
+  }
+  function drawLocked(){
+    lockedRing.innerHTML = '';
+    lockedList.innerHTML = '';
+    var start = -Math.PI/2, span = (Math.PI*2)/LOCKED.length;
+    LOCKED.forEach(function(item, i){
+      var a0 = start + i*span, a1 = a0 + span;
+      var outer = arc(0, 0, 126, a0, a1);
+      var inner = arc(0, 0, 100, a0, a1);
+      var ring = document.createElementNS(svgNS, 'path');
+      ring.setAttribute('d', outer + ' ' + inner);
+      ring.setAttribute('fill', item.color || '#3b3569');
+      ring.setAttribute('fill-rule', 'evenodd');
+      ring.setAttribute('stroke', '#241f4a');
+      ring.setAttribute('stroke-width', '1.5');
+      lockedRing.appendChild(ring);
+      var mid = a0 + span/2;
+      var cx = 113*Math.cos(mid), cy = 113*Math.sin(mid);
+      var g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')');
+      var body = document.createElementNS(svgNS, 'rect');
+      body.setAttribute('x', '-6'); body.setAttribute('y', '-1');
+      body.setAttribute('width', '12'); body.setAttribute('height', '9');
+      body.setAttribute('rx', '2'); body.setAttribute('fill', '#ffffff');
+      g.appendChild(body);
+      var shackle = document.createElementNS(svgNS, 'path');
+      shackle.setAttribute('d', 'M-3.6,-1 v-3.2 a3.6,3.6 0 0 1 7.2,0 v3.2');
+      shackle.setAttribute('fill', 'none'); shackle.setAttribute('stroke', '#ffffff');
+      shackle.setAttribute('stroke-width', '1.8'); shackle.setAttribute('stroke-linecap', 'round');
+      g.appendChild(shackle);
+      lockedRing.appendChild(g);
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="dot" style="background:' + item.color + '"></span><span class="lk">Locked</span><span class="nm">' + item.label + '</span><small>not in today\'s draw</small>';
+      lockedList.appendChild(li);
+    });
+  }
+  function draw(list){
+    segs.innerHTML = '';
+    prizes = list;
+    if (list.length === 1) {
+      var disc = document.createElementNS(svgNS, 'circle');
+      disc.setAttribute('r', '100');
+      disc.setAttribute('fill', COLORS[0]);
+      disc.setAttribute('stroke', '#2b2450');
+      disc.setAttribute('stroke-width', '1.5');
+      segs.appendChild(disc);
+      var only = document.createElementNS(svgNS, 'text');
+      only.setAttribute('x', '0');
+      only.setAttribute('y', '48');
+      only.setAttribute('text-anchor', 'middle');
+      only.setAttribute('font-family', 'Fredoka,system-ui,sans-serif');
+      only.setAttribute('font-size', '15');
+      only.setAttribute('font-weight', '700');
+      only.setAttribute('fill', '#191a4a');
+      only.textContent = list[0].label;
+      segs.appendChild(only);
+      list[0]._mid = 0;
+      var row = '<tr><td>' + list[0].label + ' of library time</td><td>' + list[0].percent + '%</td></tr>';
+      oddsTable.innerHTML = row;
+      return;
+    }
+    var start = -Math.PI/2;
+    list.forEach(function(p, i){
+      var span = (p.percent/100) * Math.PI * 2;
+      var path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', arc(0, 0, 100, start, start + span));
+      path.setAttribute('fill', COLORS[i % COLORS.length]);
+      path.setAttribute('stroke', '#2b2450');
+      path.setAttribute('stroke-width', '1.5');
+      segs.appendChild(path);
+      var mid = start + span/2;
+      var label = document.createElementNS(svgNS, 'text');
+      var rad = list.length === 1 ? 46 : (p.percent >= 40 ? 58 : 72);
+      label.setAttribute('x', (rad*Math.cos(mid)).toFixed(1));
+      label.setAttribute('y', (rad*Math.sin(mid)).toFixed(1));
+      label.setAttribute('text-anchor', 'middle');
+      label.setAttribute('dominant-baseline', 'middle');
+      label.setAttribute('font-family', 'Fredoka,system-ui,sans-serif');
+      label.setAttribute('font-size', list.length === 1 ? '14' : (p.percent >= 10 ? '10' : '9'));
+      label.setAttribute('font-weight', '700');
+      label.setAttribute('fill', '#191a4a');
+      label.textContent = p.label;
+      segs.appendChild(label);
+      p._mid = mid;
+      start += span;
+    });
+    var rows = list.map(function(p){
+      return '<tr><td>'+p.label+' of library time</td><td>'+p.percent+'%</td></tr>';
+    }).join('');
+    oddsTable.innerHTML = rows;
+  }
+  function spinTo(label){
+    var p = prizes.filter(function(x){ return x.label === label; })[0] || prizes[0];
+    var target = -p._mid - Math.PI/2;                 /* bring the segment's middle to the top */
+    var turns = 5 + Math.floor(Math.random()*2);
+    angle = turns*360 + (target*180/Math.PI);
+    wheel.style.transform = 'rotate('+angle+'deg)';
+  }
+  function storePass(d){
+    try { if (d.device_id) localStorage.setItem(KEY, d.device_id); } catch(e){}
+    try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: { token: d.token, expiresAt: d.expiresAt }, mode: 'trial' })); } catch(e){}
+  }
+  btn.addEventListener('click', function(){
+    btn.disabled = true;
+    result.textContent = 'Spinning...';
+    fetch(GATE + '/api/wheel/spin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ device_id: deviceId() })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        if (x.d && x.d.odds && prizes.length === 0) draw(x.d.odds);
+        if (x.ok && x.d && x.d.ok && x.d.reward) {
+          spinTo(x.d.reward.label);
+          storePass(x.d);
+          setTimeout(function(){
+            result.innerHTML = 'You won ' + x.d.reward.label + ' of library time. <a href="../members/" style="color:#ffd166">Open the library</a>';
+          }, 3500);
+          return;
+        }
+        if (x.d && x.d.reason === 'already_spun') {
+          result.textContent = 'You have spun today. Come back tomorrow.';
+          btn.disabled = true; return;
+        }
+        if (x.d && x.d.reason === 'rate_limited') { result.textContent = 'Too many spins from this connection just now. Try again later.'; btn.disabled = false; return; }
+        result.textContent = 'Could not spin just now. Please try again.';
+        btn.disabled = false;
+      })
+      .catch(function(){ result.textContent = 'Could not reach the wheel. Check your connection and try again.'; btn.disabled = false; });
+  });
+  /* The wheel needs its segments before the first spin so it looks right on arrival. */
+  (function bulbs(){
+    var g = document.getElementById('bulbs');
+    for (var i=0;i<20;i++){
+      var a = (i/20)*Math.PI*2;
+      var c = document.createElementNS(svgNS, 'circle');
+      c.setAttribute('cx', (132*Math.cos(a)).toFixed(2));
+      c.setAttribute('cy', (132*Math.sin(a)).toFixed(2));
+      c.setAttribute('r', '4.6');
+      c.setAttribute('fill', '#fff7e8');
+      c.setAttribute('opacity', '0.95');
+      g.appendChild(c);
+    }
+  })();
+  drawLocked();
+  draw([{label:'an extra day',percent:100}]);
+})();
+</script>
+</body>
+</html>
