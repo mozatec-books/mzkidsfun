@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your MZ gift today | MZ Kids Fun</title>
-<meta name="description" content="Your MZ gift today: spin the MZ wheel for an extra day of MZ Kids library time. One free spin a day, odds printed on the page, and no purchase or email.">
+<meta name="description" content="Your MZ gift today: spin the MZ wheel for extra MZ Kids library time, from six to forty-eight hours. One free spin a day, odds printed on the page, and no purchase or email.">
 <link rel="icon" type="image/png" sizes="192x192" href="../members/icon-192.png">
 <link rel="apple-touch-icon" href="../members/apple-touch-icon.png">
 <meta name="theme-color" content="#2b2450">
@@ -91,6 +91,20 @@
   .w-fair-body p{margin:0 0 8px}
   .w-fair-body ul{margin:0;padding-left:18px}
   .w-fair-body li{margin-bottom:5px}
+  .w-sharebox { margin:16px auto 0; max-width:340px; border:1px solid rgba(25,26,74,.12); border-radius:18px; padding:14px 16px; background:#f7f8ff; }
+  .w-sharebox h2 { margin:0 0 4px; font:700 16px/1.2 Fredoka,system-ui,sans-serif; color:#191a4a; }
+  .w-share-lead { margin:0 0 10px; font:400 13.5px/1.45 system-ui,sans-serif; color:#4a4d75; }
+  .w-share-progress { font:700 14px/1 Fredoka,system-ui,sans-serif; color:#0f8f6b; margin-bottom:8px; }
+  .w-milestones { list-style:none; margin:0 0 12px; padding:0; }
+  .w-milestones li { display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid rgba(25,26,74,.10);
+    font:400 13px/1.3 system-ui,sans-serif; color:#4a4d75; }
+  .w-milestones li b { font:700 13px/1.3 system-ui,sans-serif; color:#191a4a; min-width:74px; }
+  .w-milestones li.done { color:#0f8f6b; }
+  .w-milestones li.done b { color:#0f8f6b; }
+  .w-milestones li.done::after { content:'done'; margin-left:auto; font:700 11px/1 system-ui,sans-serif; color:#0f8f6b; text-transform:uppercase; }
+  button.w-share { width:100%; min-height:46px; border:0; border-radius:14px; background:#191a4a; color:#fff;
+    font:700 15px/1 Fredoka,system-ui,sans-serif; cursor:pointer; }
+  .w-share-note { margin:8px 0 0; font:400 11.5px/1.4 system-ui,sans-serif; color:#6b6e93; }
   .w-hide { display:none; }
 </style>
 </head>
@@ -99,7 +113,7 @@
   <div class="w-brand"><img src="../members/icon-192.png" alt="MZ Kids Fun"><span>MZ Kids Fun</span></div>
   <div class="w-confetti" aria-hidden="true"><i style="background:#e0568f"></i><i style="background:#23a6a0"></i><i style="background:#f4c430"></i><i style="background:#7a5bd6"></i><i style="background:#f7873a"></i></div>
   <h1 class="w-h">Your MZ <em>gift today</em></h1>
-  <p class="w-sub">Spin once a day and take an extra day of library time. Every segment is the same gift, and the result is drawn on our server.</p>
+  <p class="w-sub">Spin once a day and win library time: Star +6 h, Gift +12 h, Plane +24 h, Rocket +48 h. Every segment wins, and the landing is drawn on our server.</p>
 
   <div class="w-stage">
     <button class="w-sound" id="soundBtn" type="button" aria-pressed="true" title="Sound effects">
@@ -126,23 +140,36 @@
 
 
   <button class="w-go" id="spinBtn" type="button">Spin the wheel</button>
+  <section class="w-sharebox" id="shareBox">
+    <h2>Spin again by sharing</h2>
+    <p class="w-share-lead">Sharing unlocks one more spin today. Friends who open your link add library hours.</p>
+    <div class="w-share-progress"><span id="refCount">0</span> friends joined</div>
+    <ul class="w-milestones" id="milestones">
+      <li data-n="1"><b>1 friend</b><span>+6 hours</span></li>
+      <li data-n="3"><b>3 friends</b><span>+24 hours and better odds</span></li>
+      <li data-n="10"><b>10 friends</b><span>+48 hours</span></li>
+    </ul>
+    <button class="w-share" id="shareBtn" type="button">Share the wheel</button>
+    <p class="w-share-note" id="shareNote">We count each new device that opens your link once. We cannot tell whether a message was actually sent, so hours are paid for real visits, not for taps.</p>
+  </section>
   <details class="w-fair" id="fairPlay">
     <summary>Fair play: how this wheel works</summary>
     <div class="w-fair-body">
-      <p><b>Today's gift.</b> Every spin wins an extra day of library time, and the odds are 100%. There is one gift at a time; when more gifts open, they will be added here and their odds published before anyone can spin for them.</p>
+      <p><b>Every spin wins library time.</b> The wheel has four landings: Star +6 hours (50%), Gift +12 hours (30%), Plane +24 hours (15%) and Rocket +48 hours (5%). Every segment can win, and the hours printed on the landing are exactly the hours added to your pass. Nothing here is a physical prize and nothing is shipped.</p>
       <ul>
         <li>One spin per device each day. The day rolls over at midnight UTC.</li>
-        <li>The result is drawn on our server with a secure random number, not in your browser.</li>
+        <li>The amount is drawn on our server with a secure random number, not in your browser.</li>
         <li>Time you already have is kept: a win adds to the end of it.</li>
         <li>No purchase, no email, no name, no card, and nothing is shipped.</li>
         <li>The free six-hour pass on the library page still works exactly as before.</li>
+        <li>Sharing unlocks one more spin that day. Hours from sharing are paid for new devices that open your link: 1 friend +6 hours, 3 friends +24 hours and a better odds table (Star 40%, Gift 40%, Plane 15%, Rocket 5%), 10 friends +48 hours. Each device counts once, and we cannot tell whether a message was actually sent.</li>
       </ul>
     </div>
   </details>
   <div class="w-result" id="result" role="status" aria-live="polite"></div>
   <div class="w-win w-hide" id="winCard">
-    <b id="winTitle">You won an extra day</b>
-    <span id="winSub">Added to the end of your library pass.</span>
+    <b id="winTitle">Gift: +12 hours</b>
+    <span id="winSub">You won 12 extra hours of library time, added to the end of your pass.</span>
     <a href="../members/">Open the library</a>
   </div>
 
@@ -173,7 +200,6 @@
   var wheel = document.getElementById('wheel');
   var btn = document.getElementById('spinBtn');
   var result = document.getElementById('result');
-  var prizes = [];
   var angle = 0;
   function deviceId(){
     var v = '';
@@ -194,8 +220,6 @@
       ' A'+r+','+r+' 0 '+large+' 1 '+p1[0].toFixed(2)+','+p1[1].toFixed(2)+' Z';
   }
   function drawDeco(){}
-  var SEG_COLORS = ['#e8564f','#f6a13a','#f4c430','#8bc34a','#23a6a0','#5b8def','#7a5bd6','#e0568f'];
-  var SEG_N = 8;
   var ICONS = [
     'M12 2l3 6.6 7 .9-5 4.7 1.3 6.9L12 17.6 5.7 21.1 7 14.2 2 9.5l7-.9z',
     'M5 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H5zM19 4h-2a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h2z',
@@ -204,49 +228,81 @@
     'M4 9h16v4H4zM6 13h12v8H6zM11 9h2v12h-2z',
     'M12 2c3 3 4 7 4 10l-2 2h-4l-2-2c0-3 1-7 4-10zM7 15l-2 5 5-2zM17 15l2 5-5-2z',
     'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3z',
-    'M4 6h16v15H4zM4 10h16v2H4z'
+    'M4 6h16v15H4zM4 10h16v2H4z',
+    'M2 12.5L21 4l-6.5 17-2.6-6.4L2 12.5z'
   ];
-  function draw(list){
+  /* four real amounts of library time; every segment is one of them, twice over */
+  var AMOUNTS = [
+    { id: 'star',   theme: 'Star',   hours: 6,  label: '+6 hours',  color: '#f4c430', icon: 0 },
+    { id: 'gift',   theme: 'Gift',   hours: 12, label: '+12 hours', color: '#e0568f', icon: 4 },
+    { id: 'plane',  theme: 'Plane',  hours: 24, label: '+24 hours', color: '#4fb3e8', icon: 8 },
+    { id: 'rocket', theme: 'Rocket', hours: 48, label: '+48 hours', color: '#7a5bd6', icon: 5 }
+  ];
+  var SEGS = [], SEG_N = 8;
+  function buildSegs(odds){
+    var base = AMOUNTS;
+    if (odds && odds.length){
+      base = odds.map(function(o, i){
+        var m = null;
+        for (var a=0;a<AMOUNTS.length;a++){ if (AMOUNTS[a].hours === o.hours) m = AMOUNTS[a]; }
+        return m || { id: o.id, theme: o.theme || '', hours: o.hours, label: o.label || ('+' + o.hours + ' hours'), color: AMOUNTS[i % AMOUNTS.length].color, icon: i };
+      });
+    }
+    SEGS = base.concat(base);
+    SEG_N = SEGS.length;
+  }
+  function draw(){
     segs.innerHTML = '';
-    prizes = list;
-    var label = (list[0] && list[0].label) || 'an extra day';
     var span = (Math.PI*2)/SEG_N;
     for (var i=0;i<SEG_N;i++){
-      var a0 = -Math.PI/2 + i*span, a1 = a0 + span;
+      var a0 = -Math.PI/2 + i*span, a1 = a0 + span, mid = a0 + span/2;
       var path = document.createElementNS(svgNS, 'path');
       path.setAttribute('d', arc(0, 0, 123, a0, a1));
-      path.setAttribute('fill', SEG_COLORS[i % SEG_COLORS.length]);
+      path.setAttribute('fill', SEGS[i].color);
       path.setAttribute('stroke', '#fff7e8');
       path.setAttribute('stroke-width', '2');
+      path.setAttribute('data-seg', i);
       segs.appendChild(path);
-      var mid = a0 + span/2;
-      /* label reads along the segment, like the reference wheel */
       var tx = document.createElementNS(svgNS, 'text');
-      tx.setAttribute('x', '0'); tx.setAttribute('y', '0');
-      tx.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-104)');
+      tx.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-101)');
       tx.setAttribute('text-anchor', 'middle');
       tx.setAttribute('font-family', 'Fredoka,system-ui,sans-serif');
-      tx.setAttribute('font-size', '12');
+      tx.setAttribute('font-size', '12.5');
       tx.setAttribute('font-weight', '700');
       tx.setAttribute('fill', '#ffffff');
-      tx.textContent = 'Extra day';
+      tx.textContent = SEGS[i].label;
       segs.appendChild(tx);
-      /* a different picture in each segment so the wheel reads as a real wheel when it turns */
+      var th = document.createElementNS(svgNS, 'text');
+      th.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-88)');
+      th.setAttribute('text-anchor', 'middle');
+      th.setAttribute('font-family', 'Fredoka,system-ui,sans-serif');
+      th.setAttribute('font-size', '9.5');
+      th.setAttribute('font-weight', '600');
+      th.setAttribute('letter-spacing', '.6');
+      th.setAttribute('fill', 'rgba(255,255,255,.92)');
+      th.textContent = (SEGS[i].theme || '').toUpperCase();
+      segs.appendChild(th);
       var g = document.createElementNS(svgNS, 'g');
-      g.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-76) scale(.66) translate(-12,-12)');
+      g.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-66) scale(.62) translate(-12,-12)');
       var sp = document.createElementNS(svgNS, 'path');
-      sp.setAttribute('d', ICONS[i % ICONS.length]);
+      sp.setAttribute('d', ICONS[(SEGS[i].icon || 0) % ICONS.length]);
       sp.setAttribute('fill', '#fff');
       sp.setAttribute('opacity', '.95');
       g.appendChild(sp);
       segs.appendChild(g);
-      path.setAttribute('data-seg', i);
-      list[0]._mid = mid;
     }
+  }
+  buildSegs(null);
+  function landFor(hours){
+    var cand = [];
+    for (var i=0;i<SEG_N;i++){ if (SEGS[i].hours === hours) cand.push(i); }
+    if (!cand.length) return Math.floor(Math.random()*SEG_N);
+    return cand[Math.floor(Math.random()*cand.length)];
   }
   var rot = 0, spinning = false;
   function landOn(k){
-    var want = ((-22.5 - k*45) % 360 + 360) % 360;
+    var step = 360/SEG_N;
+    var want = (((-step/2) - k*step) % 360 + 360) % 360;
     var cur = ((rot % 360) + 360) % 360;
     var delta = ((want - cur) % 360 + 360) % 360;
     rot += delta + 360*6;
@@ -400,18 +456,86 @@
   function spunToday(){ try { return localStorage.getItem('mz-wheel:spun') === utcDay(); } catch(e){ return false; } }
   function markSpun(){ try { localStorage.setItem('mz-wheel:spun', utcDay()); } catch(e){} }
   function showUsed(){
-    result.textContent = 'You already won your extra day today. The next spin opens after midnight UTC.';
+    result.textContent = 'You already spun today. The next spin opens after midnight UTC.';
     btn.textContent = 'Come back tomorrow';
     btn.disabled = true;
   }
-  function showWin(){
+  function showWin(hours, theme){
     winSound(); confetti(); profile();
     result.textContent = '';
-    document.getElementById('winSub').textContent = 'One day of library time was added to the end of your pass.';
+    document.getElementById('winTitle').textContent = (theme ? theme + ': ' : '') + '+' + hours + ' hours';
+    document.getElementById('winSub').textContent = 'You won ' + hours + ' extra hours of library time, added to the end of your pass.';
     document.getElementById('winCard').classList.remove('w-hide');
     btn.textContent = 'Come back tomorrow';
     btn.disabled = true;
   }
+  var DEV = deviceId();
+  function setPassLine(expiresAt){
+    try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: { token: 'wheel', expiresAt: expiresAt }, mode: 'trial' })); } catch(e){}
+    profile();
+  }
+  function renderRefs(count){
+    document.getElementById('refCount').textContent = count || 0;
+    var items = document.querySelectorAll('#milestones li');
+    for (var i=0;i<items.length;i++){
+      var n = +items[i].getAttribute('data-n');
+      if ((count||0) >= n) items[i].classList.add('done'); else items[i].classList.remove('done');
+    }
+  }
+  (function captureRef(){
+    var p = null;
+    try { p = new URLSearchParams(location.search); } catch(e){ return; }
+    var ref = (p.get('ref') || '').toLowerCase();
+    if (!/^[a-f0-9]{32}$/.test(ref) || ref === DEV) return;
+    fetch(GATE + '/api/wheel/ref', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: ref, visitor: DEV })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d && typeof d.count === 'number') renderRefs(d.count);
+    }).catch(function(){});
+    p.delete('ref');
+    var q = p.toString();
+    try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch(e){}
+  })();
+  fetch(GATE + '/api/wheel/state?device=' + DEV).then(function(r){ return r.json(); }).then(function(d){
+    if (!d || !d.ok) return;
+    renderRefs(d.referrals);
+    if (d.expiresAt) setPassLine(d.expiresAt);
+    if (d.spun_today) { showUsed(); }
+    else if (d.extra_spins > 0) { btn.disabled = false; btn.textContent = 'Spin again'; }
+  }).catch(function(){});
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.origin + '/wheel/?ref=' + DEV;
+    var note = document.getElementById('shareNote');
+    var afterShare = function(){
+      fetch(GATE + '/api/wheel/share', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ device_id: DEV })
+      }).then(function(r){ return r.json(); }).then(function(d){
+        if (d && d.ok) {
+          try { localStorage.removeItem('mz-wheel:spun'); } catch(e){}
+          document.getElementById('winCard').classList.add('w-hide');
+          btn.disabled = false; btn.textContent = 'Spin again';
+          result.textContent = 'One more spin unlocked. Friends who open your link add hours.';
+          note.textContent = 'Extra spin ready. Each new device that opens your link counts once.';
+        } else if (d && d.reason === 'share_used') {
+          note.textContent = 'Your share spin for today is already unlocked.';
+        } else if (d && d.reason === 'spin_first') {
+          note.textContent = 'Spin first, then share for one more.';
+        }
+      }).catch(function(){});
+    };
+    if (navigator.share) {
+      navigator.share({ title: 'MZ Kids Fun', text: 'Spin the MZ wheel and win library time for the kids.', url: url })
+        .then(afterShare).catch(function(){ copyLink(); });
+    } else { copyLink(); }
+    function copyLink(){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ note.textContent = 'Link copied. Paste it anywhere.'; afterShare(); })
+          .catch(function(){ note.textContent = 'Copy this link: ' + url; afterShare(); });
+      } else { note.textContent = 'Copy this link: ' + url; afterShare(); }
+    }
+  });
   if (spunToday()){
     var hasPass = false;
     try { var r0 = JSON.parse(sessionStorage.getItem('mz-members:pass') || 'null'); hasPass = !!(r0 && r0.data && r0.data.expiresAt > Date.now()); } catch(e){}
@@ -420,39 +544,30 @@
   }
   btn.addEventListener('click', function(){
     if (spinning) return;
-    var k = Math.floor(Math.random()*SEG_N);
-    document.getElementById('winCard').classList.add('w-hide');
-    result.textContent = 'Spinning...';
-    startSpin(k);
-    if (spunToday()){
-      setTimeout(function(){ finishSpin(k); showUsed(); }, 4400);
-      return;
-    }
+    if (spunToday()){ showUsed(); return; }
     btn.disabled = true;
+    result.textContent = 'Spinning...';
+    document.getElementById('winCard').classList.add('w-hide');
     fetch(GATE + '/api/wheel/spin', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ device_id: deviceId() })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
       .then(function(x){
-        if (x.d && x.d.odds && prizes.length === 0) draw(x.d.odds);
+        if (x.d && x.d.odds && x.d.odds.length){ buildSegs(x.d.odds); draw(); }
         if (x.ok && x.d && x.d.ok && x.d.reward) {
           storePass(x.d); markSpun();
-          setTimeout(function(){ finishSpin(k); showWin(); }, 4400);
+          var k = landFor(x.d.reward.hours);
+          startSpin(k);
+          setTimeout(function(){ finishSpin(k); showWin(x.d.reward.hours, x.d.reward.theme); }, 4450);
           return;
         }
-        if (x.d && x.d.reason === 'already_spun') {
-          markSpun();
-          setTimeout(function(){ finishSpin(k); showUsed(); }, 4400);
-          return;
-        }
-        if (x.d && x.d.reason === 'rate_limited') {
-          setTimeout(function(){ finishSpin(k); result.textContent = 'Too many spins from this connection just now. Try again later.'; btn.disabled = false; }, 4400);
-          return;
-        }
-        setTimeout(function(){ finishSpin(k); result.textContent = 'Could not spin just now. Please try again.'; btn.disabled = false; }, 4400);
+        if (x.d && x.d.reason === 'already_spun') { markSpun(); showUsed(); return; }
+        if (x.d && x.d.reason === 'rate_limited') { result.textContent = 'Too many spins from this connection just now. Try again in a little while.'; btn.disabled = false; return; }
+        result.textContent = 'Could not spin just now. Please try again.';
+        btn.disabled = false;
       })
-      .catch(function(){ setTimeout(function(){ finishSpin(k); result.textContent = 'Could not reach the wheel. Check your connection and try again.'; btn.disabled = false; }, 4400); });
+      .catch(function(){ result.textContent = 'Could not reach the wheel. Check your connection and try again.'; btn.disabled = false; });
   });
   /* The wheel needs its segments before the first spin so it looks right on arrival. */
   (function bulbs(){
@@ -469,7 +584,7 @@
     }
   })();
   drawDeco();
-  draw([{label:'an extra day',percent:100}]);
+  draw();
 })();
 </script>
 </body>
