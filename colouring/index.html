@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This week's free taster — MZ Kids Fun</title>
+<meta name="description" content="One free colouring page, one book page and one game from MZ Kids, changed every Monday. No email, nothing to install.">
+<link rel="icon" href="/members/apple-touch-icon.png">
+<style>
+  :root{--cream:#fff7e8;--gold:#f0b64b;--purple:#3d2e50;--deep:#241a38}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Baloo 2",system-ui,-apple-system,Segoe UI,sans-serif;
+       background:linear-gradient(180deg,var(--deep),var(--purple) 60%,#2f2545);color:var(--cream)}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 56px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 14px}
+  header a.back{color:var(--cream);text-decoration:none;font-weight:700;border:1px solid #b08375;border-radius:999px;padding:9px 14px}
+  header .brand{font-weight:800}
+  h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1;margin:6px 0 8px}
+  p.lede{margin:0 0 18px;font-size:1.02rem;opacity:.92}
+  section.pick{margin:0 0 22px}
+  section.pick h2{font-size:1.15rem;margin:0 0 8px;letter-spacing:.01em}
+  section.pick h2 .tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.06em;
+       text-transform:uppercase;color:#231a33;background:var(--gold);border-radius:999px;padding:3px 9px;margin-right:8px;vertical-align:2px}
+  .card{background:#fff;border-radius:18px;padding:10px;box-shadow:0 10px 30px #00000055}
+  .card img{display:block;width:100%;height:auto;border-radius:12px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 20px;font-size:1rem}
+  .btn.gold{background:var(--gold);color:#231a33}
+  .btn.ghost{border:1px solid #b08375;color:var(--cream)}
+  .note{margin:10px 0 0;font-size:.9rem;opacity:.85}
+  footer{margin-top:26px;font-size:.86rem;opacity:.8}
+  footer a{color:#ffe1a8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/">‹ Back to MZ Kids</a>
+    <span class="brand">MZ Kids</span>
+  </header>
+
+  <h1>This week's free taster</h1>
+  <p class="lede">One colouring page, one book page and one game — a new set every Monday. No email, nothing to install. The rest lives inside the library.</p>
+
+  <section class="pick">
+    <h2><span class="tag">Colour</span>This week's colouring page</h2>
+    <div class="card"><img id="art" src="/assets/colouring/mz-01.webp" alt="This week's free colouring page" width="1100" height="1423"></div>
+    <div class="row">
+      <a class="btn gold" id="artdl" href="/assets/colouring/mz-01.pdf" download>Download this page (PDF)</a>
+      <a class="btn ghost" href="/mz-colouring-pages.pdf" download>The whole colouring storybook (PDF)</a>
+    </div>
+    <p class="note" id="artnote"></p>
+  </section>
+
+  <section class="pick">
+    <h2><span class="tag">Read</span>This week's page from the colour-and-read book</h2>
+    <div class="card"><img id="story" alt="This week's free book page" width="1080" height="1398" loading="lazy"></div>
+    <div class="row">
+      <a class="btn gold" href="/members/read.html?b=14">Read the whole book free, no email</a>
+    </div>
+    <p class="note">The book is made to colour as you read it.</p>
+    <p class="note" id="storynote"></p>
+  </section>
+
+  <section class="pick">
+    <h2><span class="tag">Play</span>This week's game</h2>
+    <div class="row">
+      <a class="btn gold" id="game" href="/games/abc-rocket.html">Play this week's game</a>
+      <a class="btn ghost" href="/games/">All the free games</a>
+    </div>
+    <p class="note" id="gamenote"></p>
+  </section>
+
+  <footer>
+    <p>Every colouring page is drawn for crayons, pencils or paints. Print as many copies as you like for your own family or classroom.</p>
+    <p><a href="/privacy.html">Privacy</a> · <a href="/games/">Free games</a> · <a href="/members/">The library</a></p>
+  </footer>
+</div>
+<script>
+/* One set a week: a colouring page, a story page and a game. The week number comes from
+   the calendar, so the swap needs nothing running. Add an item by adding a line here
+   (and, for colouring, its PDF and image files). */
+(function(){
+  var colour=[
+    {p:"mz-01",t:"M & Z by the house"},
+    {p:"mz-02",t:"Under the stars"},
+    {p:"mz-03",t:"The little boat"},
+    {p:"mz-04",t:"The harbour town"},
+    {p:"mz-05",t:"Best friends"},
+    {p:"mz-07",t:"The picnic"},
+    {p:"mz-08",t:"The treehouse"},
+    {p:"mz-10",t:"The bicycle"},
+    {p:"mz-11",t:"The rainy day"},
+    {p:"mz-12",t:"The campfire"}
+  ];
+  var story=[2,3,4,5,6,7,8,9,10,11,12,13,14];   /* interior story pages of the free book */
+  var games=[
+    {f:"abc-rocket.html",t:"ABC Rocket"},
+    {f:"twin-match.html",t:"Twin Match"},
+    {f:"egg-basket.html",t:"Z's Egg Basket"},
+    {f:"transport-adventure.html",t:"MZ Transport Adventure"}
+  ];
+  var START=new Date(2027,0,4);        /* Monday 4 January 2027 = week 1 */
+  var week=Math.max(0,Math.floor((Date.now()-START.getTime())/604800000)); /* before the start date: still week 1 */
+  function pick(list,off){ return list[(((week+off)%list.length)+list.length)%list.length]; }
+
+  var c=pick(colour,0);
+  var art=document.getElementById("art");
+  art.src="/assets/colouring/"+c.p+".webp";
+  art.alt="This week's free colouring page: "+c.t;
+  var dl=document.getElementById("artdl");
+  dl.href="/assets/colouring/"+c.p+".pdf";
+  dl.setAttribute("download","MZ-colouring-"+c.t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf");
+  document.getElementById("artnote").textContent="This week: "+c.t+". A different page every Monday.";
+
+  var s=pick(story,6);   /* offset so the story page never matches the colouring page */
+  var num=("00"+s).slice(-3);
+  var img=document.getElementById("story");
+  img.src="https://mz-library.mzhse82.workers.dev/media/books/14/page-"+num+".png?v=20270102c";
+  document.getElementById("storynote").textContent="Page "+s+" of “M & Z: How We Became Best Friends”. The whole book opens free, no email.";
+
+  var g=pick(games,0);
+  var ga=document.getElementById("game");
+  ga.href="/games/"+g.f;
+  document.getElementById("gamenote").textContent="This week: "+g.t+". A different game every Monday.";
+})();
+</script>
+</body>
+</html>
