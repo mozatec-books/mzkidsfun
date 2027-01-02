@@ -249,7 +249,15 @@ function repeatVoice() { if (lastVoice.length) { voiceQ = lastVoice.slice(); voi
 function stopVoice() { voiceQ = []; voiceBusy = false; Sound.duck(false); }
 
 /* ---------- drawing helpers ---------- */
-function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function rr(x, y, w, h, r) {
+  g.beginPath();
+  if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }   // iOS < 16.4 has no roundRect
+  const k = Math.min(r, w / 2, h / 2);
+  g.moveTo(x + k, y);
+  g.arcTo(x + w, y, x + w, y + h, k); g.arcTo(x + w, y + h, x, y + h, k);
+  g.arcTo(x, y + h, x, y, k); g.arcTo(x, y, x + w, y, k);
+  g.closePath();
+}
 function fillRR(x, y, w, h, r, col) { g.fillStyle = col; rr(x, y, w, h, r); g.fill(); }
 function strokeRR(x, y, w, h, r, col, lw) { g.strokeStyle = col; g.lineWidth = lw || 2; rr(x, y, w, h, r); g.stroke(); }
 function txt(s, x, y, size, col, align, weight) {
