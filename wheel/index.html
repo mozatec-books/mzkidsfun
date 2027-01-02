@@ -142,15 +142,13 @@
   <button class="w-go" id="spinBtn" type="button">Spin the wheel</button>
   <section class="w-sharebox" id="shareBox">
     <h2>Spin again by sharing</h2>
-    <p class="w-share-lead">Sharing unlocks one more spin today. Friends who open your link add library hours.</p>
-    <div class="w-share-progress"><span id="refCount">0</span> friends joined</div>
+    <p class="w-share-lead">Share your link with three people. When 3 new friends open it, your second spin today unlocks. Win again and the time stacks.</p>
+    <div class="w-share-progress"><span id="refCount">0</span> / 3 friends</div>
     <ul class="w-milestones" id="milestones">
-      <li data-n="1"><b>1 friend</b><span>+6 hours</span></li>
-      <li data-n="3"><b>3 friends</b><span>+24 hours and better odds</span></li>
-      <li data-n="10"><b>10 friends</b><span>+48 hours</span></li>
+      <li data-n="3"><b>3 friends</b><span>your second spin today, with better odds</span></li>
     </ul>
     <button class="w-share" id="shareBtn" type="button">Share the wheel</button>
-    <p class="w-share-note" id="shareNote">We count each new device that opens your link once. We cannot tell whether a message was actually sent, so hours are paid for real visits, not for taps.</p>
+    <p class="w-share-note" id="shareNote">We count each new device that opens your link once. We cannot tell whether a message was actually sent, so the second spin is paid for real visits, not for taps.</p>
   </section>
   <details class="w-fair" id="fairPlay">
     <summary>Fair play: how this wheel works</summary>
@@ -162,7 +160,7 @@
         <li>Time you already have is kept: a win adds to the end of it.</li>
         <li>No purchase, no email, no name, no card, and nothing is shipped.</li>
         <li>The free six-hour pass on the library page still works exactly as before.</li>
-        <li>Sharing unlocks one more spin that day. Hours from sharing are paid for new devices that open your link: 1 friend +6 hours, 3 friends +24 hours and a better odds table (Star 40%, Gift 40%, Plane 15%, Rocket 5%), 10 friends +48 hours. Each device counts once, and we cannot tell whether a message was actually sent.</li>
+        <li>Sharing pays when new devices open your link: at 3 friends your second spin unlocks that day, and from then your draw uses a better table (Star 40%, Gift 40%, Plane 15%, Rocket 5%). Each device counts once, and we cannot tell whether a message was actually sent, so nothing is paid for a tap alone.</li>
       </ul>
     </div>
   </details>
@@ -504,6 +502,15 @@
     if (d.spun_today) { showUsed(); }
     else if (d.extra_spins > 0) { btn.disabled = false; btn.textContent = 'Spin again'; }
   }).catch(function(){});
+  function refreshState(){
+    return fetch(GATE + '/api/wheel/state?device=' + DEV).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || !d.ok) return;
+      renderRefs(d.referrals);
+      if (d.expiresAt) setPassLine(d.expiresAt);
+      if (d.extra_spins > 0 && d.spun_today === false) { btn.disabled = false; btn.textContent = 'Spin again'; }
+      else if (d.extra_spins > 0 && btn.textContent === 'Come back tomorrow') { btn.disabled = false; btn.textContent = 'Spin again'; }
+    }).catch(function(){});
+  }
   document.getElementById('shareBtn').addEventListener('click', function(){
     var url = location.origin + '/wheel/?ref=' + DEV;
     var note = document.getElementById('shareNote');
@@ -511,27 +518,17 @@
       fetch(GATE + '/api/wheel/share', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ device_id: DEV })
-      }).then(function(r){ return r.json(); }).then(function(d){
-        if (d && d.ok) {
-          try { localStorage.removeItem('mz-wheel:spun'); } catch(e){}
-          document.getElementById('winCard').classList.add('w-hide');
-          btn.disabled = false; btn.textContent = 'Spin again';
-          result.textContent = 'One more spin unlocked. Friends who open your link add hours.';
-          note.textContent = 'Extra spin ready. Each new device that opens your link counts once.';
-        } else if (d && d.reason === 'share_used') {
-          note.textContent = 'Your share spin for today is already unlocked.';
-        } else if (d && d.reason === 'spin_first') {
-          note.textContent = 'Spin first, then share for one more.';
-        }
       }).catch(function(){});
+      setTimeout(refreshState, 1500);
     };
     if (navigator.share) {
       navigator.share({ title: 'MZ Kids Fun', text: 'Spin the MZ wheel and win library time for the kids.', url: url })
-        .then(afterShare).catch(function(){ copyLink(); });
+        .then(function(){ note.textContent = 'Shared. Two more friends open the link and your second spin unlocks.'; afterShare(); })
+        .catch(function(){ copyLink(); });
     } else { copyLink(); }
     function copyLink(){
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function(){ note.textContent = 'Link copied. Paste it anywhere.'; afterShare(); })
+        navigator.clipboard.writeText(url).then(function(){ note.textContent = 'Link copied. Three new friends open it and your second spin unlocks.'; afterShare(); })
           .catch(function(){ note.textContent = 'Copy this link: ' + url; afterShare(); });
       } else { note.textContent = 'Copy this link: ' + url; afterShare(); }
     }
