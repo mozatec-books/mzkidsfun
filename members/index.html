@@ -574,6 +574,32 @@ section.cinema, section#library { display: none !important; }
       }catch(e){ return 0; }
     }
     var q = new URLSearchParams(location.search), t = q.get('t') || '';
+    /* Partner link: ?partner=<slug>&campaign=partner&src=<slug> asks the gate for a
+       pass of the duration configured for that slug. An unknown slug changes nothing. */
+    var partner = (q.get('partner') || '').toLowerCase();
+    if(!t && /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(partner)){
+      var dev = '';
+      try { dev = localStorage.getItem('mz-kdp-device') || ''; } catch(e){}
+      if(!/^[a-f0-9]{32}$/.test(dev)){
+        var bb = new Uint8Array(16);
+        (window.crypto || window.msCrypto).getRandomValues(bb);
+        dev = '';
+        for (var i2 = 0; i2 < bb.length; i2++) dev += ('0' + bb[i2].toString(16)).slice(-2);
+        try { localStorage.setItem('mz-kdp-device', dev); } catch(e){}
+      }
+      fetch('https://mz-members-gate.mzhse82.workers.dev/api/partner/claim', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: partner, src: q.get('src') || partner, campaign: q.get('campaign') || 'partner', device_id: dev })
+      }).then(function(r){ return r.json(); }).then(function(d){
+        if(d && d.ok && d.token && d.expiresAt > Date.now()){
+          var rec = JSON.stringify({ data: { token: d.token, expiresAt: d.expiresAt }, mode: 'trial' });
+          try { sessionStorage.setItem(KEY, rec); } catch(e){}
+          try { localStorage.setItem(KEY, rec); } catch(e){}
+        }
+      }).catch(function(){});
+      q.delete('partner'); q.delete('campaign'); q.delete('src');
+      try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : '') + location.hash); } catch(e){}
+    }
     if(t && t.length >= 40){
       var exp = expOf(t);
       if(exp > Date.now()){
