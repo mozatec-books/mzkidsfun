@@ -39,7 +39,7 @@
   var t=q.get("t")||"";
   var song=q.get("song")||"";
   var img=document.getElementById("page"), note=document.getElementById("note"), count=document.getElementById("count");
-  if(!b||(!t&&!song)){ note.textContent="Open this book from the members' shelf."; return; }
+  if(!b||(!t&&!song&&b!=="14")){ note.textContent="Open this book from the members' shelf."; return; }
   var playBtn=document.getElementById("play");
   if(!song && playBtn) playBtn.style.visibility="visible";
   var M=null, i=0, audio=null, clipMode=false, clip=null;
@@ -181,6 +181,15 @@
           note.textContent = "";
         });
         s.addEventListener("ended", function(){ btn.style.visibility = "hidden"; });
+        /* The song is for members. If it cannot be fetched, drop to the plain reader
+           for this same book instead of leaving a silent page with a dead Stop button. */
+        s.addEventListener("error", function(){
+          try { s.pause(); } catch(e){}
+          btn.style.visibility = "hidden";
+          var u2 = location.pathname + "?b=" + encodeURIComponent(b);
+          if (t) u2 += "&t=" + encodeURIComponent(t);
+          location.replace(u2);
+        });
         startSong();
         var dl=document.createElement("a");
         dl.href="https://mz-members-gate.mzhse82.workers.dev/members/friends-book.pdf";
