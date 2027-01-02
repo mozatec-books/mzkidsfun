@@ -307,6 +307,29 @@
 /* The shelf is the library. Everything opens from its boxes, so the loose
    lists that used to sit under it are gone. */
 section.cinema, section#library { display: none !important; }
+
+    /* Marketing copy: the promise line, the no-number library line and the trust line. */
+    .hero .promise{font-family:'Baloo 2','Fredoka',sans-serif;font-size:1.12rem;line-height:1.35;margin:18px 0 10px;color:#fff7e8;opacity:.96;font-weight:600;max-width:30em;position:relative;z-index:2}
+    .hero-counts{margin:18px 0 0;font-size:1rem;line-height:1.4;color:#fff7e8}
+    .hero-counts .hc-lead{display:block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:0 0 6px}
+    .hero-counts .hc-line{font-weight:700}
+    .trial-panel .trust{margin:10px 0 0;font-size:.92rem;font-weight:700;color:#2c2d5c}
+    /* Small screens: keep the two buttons clear of the floating install pill and helper
+       at first paint, and leave a bottom safe area so nothing interactive sits under them. */
+    @media (max-width:420px){
+      .hero.hero--members{padding-top:8px}
+      .hero--members h1{font-size:clamp(1.6rem,7.2vw,2rem);line-height:1.08;margin:0 0 10px}
+      .hero .kicker{margin:0 0 8px}
+      .hero .promise{font-size:.95rem;line-height:1.3;margin:10px 0 8px}
+      .hero .sub{font-size:.86rem;line-height:1.35;margin:0 0 12px;padding-right:0}
+      .hero-actions{gap:8px;margin:0 0 12px}
+      .hero-actions .btn{padding:11px 16px;min-height:46px;font-size:.95rem}
+      .hero-counts{margin:10px 0 0;font-size:.92rem}
+      .hero-counts .hc-lead{font-size:.72rem;margin:0 0 4px}
+      .hero-facts{font-size:.8rem}
+      .hero .sticker.s1{top:6px;right:8px;left:auto;width:34px;height:34px;opacity:.9}
+      body{padding-bottom:88px}
+    }
 </style>
 </head>
 <body>
@@ -343,11 +366,16 @@ section.cinema, section#library { display: none !important; }
   <div class="wrap">
     <span class="kicker rise">The members' library</span>
     <h1 class="rise d1">Welcome to the<br><span class="pop">library.<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 70 4, 150 3, 297 10" stroke="#ff6a4d" stroke-width="7" fill="none" stroke-linecap="round"/></svg></span></h1>
+    <p class="promise rise d2">For the last hour before sleep: picture books that read themselves aloud.</p>
     <p class="sub rise d2">Books, films and games for children, opened right here in the browser. No downloads, no ads, and you can put it on your phone&rsquo;s home screen.</p>
     <div class="hero-actions rise d3">
-      <a class="btn btn-primary" href="#trialbox">Try 6 hours free</a>
+      <a class="btn btn-primary" href="#trialbox">Start the Six-Hour Pass</a>
       <a class="btn btn-ghost" href="#entry">I have a licence key</a>
       <button class="btn btn-primary" id="openShelfBtn" type="button" style="display:none">Open the bookshelf</button>
+    </div>
+    <div class="hero-counts rise d4" id="heroCounts">
+      <span class="hc-lead">Inside the members&rsquo; library</span>
+      <span class="hc-line">Picture books, short films and learning games, all in one place.</span>
     </div>
     <div class="hero-facts rise d4">
       <span>All in one shelf</span><span>Phone &amp; tablet friendly</span><span>New things added as they are finished</span>
@@ -360,12 +388,13 @@ section.cinema, section#library { display: none !important; }
   <div class="wrap">
     <div class="access-grid">
       <section class="panel trial-panel reveal anchor" id="trialbox">
-        <h2>Try the whole library free for 6 hours</h2>
-        <p>Enter your email and everything opens for six hours. No card, no sign-up.</p>
+        <h2>The Six-Hour Pass</h2>
+        <p>Six hours free with just an email, then $3 a month.</p>
         <label for="trialEmail">Your email</label>
         <input id="trialEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
         <label class="consent" for="trialNews"><input type="checkbox" id="trialNews"> <span>Send me MZ gifts and news. We will email you now and then about new books and games; every email has a one-tap unsubscribe, and you can ask us to delete your address at any time.</span></label>
-        <button class="go" id="trialGo" type="button">Start the 6 hours</button>
+        <button class="go" id="trialGo" type="button">Start the Six-Hour Pass</button>
+        <p class="trust">No app, no card, no downloads.</p>
         <div class="msg" id="trialMsg" role="status" aria-live="polite"></div>
         <p class="privacy">What we keep: a scrambled copy of your email, so the six hours cannot be restarted with the same address. We also keep the address you type, whether or not you tick the box, so we can see who is reading the library. We never sell or share it, and offers and news go only to people who tick the box. The six hours are checked on our server, so closing the page does not reset them.</p>
       </section>
