@@ -22,12 +22,12 @@
   h1.w-h { font:700 29px/1.15 Fredoka,system-ui,sans-serif; margin:0 0 8px; color:#191a4a; text-align:center; }
   h1.w-h em { font-style:normal; color:#e0568f; }
   p.w-sub { font:400 15.5px/1.5 system-ui,sans-serif; color:#4a4d75; margin:0 0 14px; text-align:center; }
-  .w-stage { position:relative; width:100%; max-width:340px; margin:0 auto 6px; }
+  .w-stage { position:relative; width:100%; max-width:340px; margin:10px auto 6px; }
   .w-pointer { position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:0; height:0; z-index:3;
-    border-left:15px solid transparent; border-right:15px solid transparent; border-top:26px solid #e03b3b;
-    filter:drop-shadow(0 3px 4px rgba(25,26,74,.28)); }
+    border-left:15px solid transparent; border-right:15px solid transparent; border-top:28px solid #c8841a;
+    filter:drop-shadow(0 2px 3px rgba(25,26,74,.35)); }
   .w-pointer::after { content:''; position:absolute; top:-17px; left:-8px; width:16px; height:16px; border-radius:50%;
-    background:#fff; border:3px solid #e03b3b; box-sizing:border-box; }
+    background:#fff7e8; border:3px solid #c8841a; box-sizing:border-box; }
   svg.w-wheel { width:100%; height:auto; display:block; }
   button.w-go { width:100%; max-width:340px; margin:14px auto 0; display:flex; align-items:center; justify-content:center; gap:10px;
     min-height:60px; border:0; border-radius:18px; background:linear-gradient(180deg,#f7873a,#ef6a12); color:#fff;
@@ -42,15 +42,54 @@
   .w-card td:last-child { text-align:right; font-weight:700; }
   .w-card ul { margin:10px 0 0; padding-left:18px; font:400 14px/1.55 system-ui,sans-serif; }
   .w-card li { margin-bottom:6px; }
+
+  .w-sound{position:absolute;top:-16px;right:0;z-index:4;display:inline-flex;align-items:center;gap:6px;min-height:32px;
+    padding:0 11px;border-radius:999px;border:1px solid rgba(25,26,74,.16);background:#fff;color:#191a4a;
+    font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(25,26,74,.12)}
+  .w-sound[aria-pressed="false"]{color:#8b8ea8;background:#f4f5fb}
+  .w-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+  .w-confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:.95;
+    animation:wfall linear forwards}
+  @keyframes wfall{to{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:.85}}
+  .w-profile{margin-top:16px;background:#f7f8ff;border:1px solid rgba(25,26,74,.12);border-radius:18px;padding:14px 16px;
+    display:flex;align-items:center;gap:12px}
+  .w-profile-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#191a4a;display:grid;place-items:center;color:#ffd166;
+    font:700 15px/1 Fredoka,system-ui,sans-serif}
+  .w-profile b{display:block;font:700 15px/1.2 Fredoka,system-ui,sans-serif;color:#191a4a}
+  .w-profile span{display:block;font:400 13px/1.35 system-ui,sans-serif;color:#5b5d85;margin-top:2px}
+  .w-profile a{margin-left:auto;flex:0 0 auto;font:700 13px/1 system-ui,sans-serif;color:#191a4a;text-decoration:underline}
+  .w-games{margin-top:16px}
+  .w-games h2{font:700 16px/1.2 Fredoka,system-ui,sans-serif;margin:0 0 4px;color:#191a4a}
+  .w-games p{margin:0 0 10px;font:400 13.5px/1.4 system-ui,sans-serif;color:#5b5d85}
+  .w-games ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .w-games li{min-width:0}
+  .w-games img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#e9ebf7;
+    box-shadow:0 6px 14px rgba(25,26,74,.14)}
+  .w-games .gt{display:block;margin-top:6px;font:600 12px/1.25 system-ui,sans-serif;color:#2c2f5c;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @keyframes wrattle{
+    0%{transform:rotate(0deg)}
+    8%{transform:rotate(-14deg)}
+    16%{transform:rotate(12deg)}
+    26%{transform:rotate(-11deg)}
+    36%{transform:rotate(9deg)}
+    48%{transform:rotate(-7deg)}
+    60%{transform:rotate(5deg)}
+    72%{transform:rotate(-3deg)}
+    84%{transform:rotate(2deg)}
+    100%{transform:rotate(0deg)}
+  }
+  svg.w-wheel.w-rattle{animation:wrattle 3.4s cubic-bezier(.2,.7,.2,1) both}
+  .w-fair{margin-top:12px;background:#f7f8ff;border:1px solid rgba(25,26,74,.12);border-radius:16px;padding:2px 14px}
+  .w-fair summary{cursor:pointer;list-style:none;padding:12px 0;font:700 14.5px/1.2 Fredoka,system-ui,sans-serif;color:#191a4a;display:flex;align-items:center;gap:8px}
+  .w-fair summary::-webkit-details-marker{display:none}
+  .w-fair summary::after{content:'+';margin-left:auto;font-size:18px;color:#8b8ea8}
+  .w-fair[open] summary::after{content:'\2013'}
+  .w-fair-body{padding:0 0 12px;font:400 13.5px/1.55 system-ui,sans-serif;color:#4a4d75}
+  .w-fair-body p{margin:0 0 8px}
+  .w-fair-body ul{margin:0;padding-left:18px}
+  .w-fair-body li{margin-bottom:5px}
   .w-hide { display:none; }
-  .w-locked { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px; }
-  .w-locked li { display:flex; flex-wrap:wrap; align-items:center; gap:6px 9px; background:#f7f8ff;
-    border:1px solid rgba(25,26,74,.12); border-radius:12px; padding:9px 12px; font:600 14px/1.3 system-ui,sans-serif; color:#2c2f5c; }
-  .w-locked .dot { flex:0 0 auto; width:11px; height:11px; border-radius:50%; }
-  .w-locked .nm { flex:1 1 auto; }
-  .w-locked .lk { flex:0 0 auto; font:700 10px/1 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase;
-    color:#8a5a00; background:#ffe9b8; border-radius:999px; padding:4px 8px; }
-  .w-locked small { flex:1 1 100%; font-weight:400; color:#6b6d92; font-size:12.5px; }
 </style>
 </head>
 <body class="wheel">
@@ -58,41 +97,60 @@
   <div class="w-brand"><img src="../members/icon-192.png" alt="MZ Kids Fun"><span>MZ Kids Fun</span></div>
   <div class="w-confetti" aria-hidden="true"><i style="background:#e0568f"></i><i style="background:#23a6a0"></i><i style="background:#f4c430"></i><i style="background:#7a5bd6"></i><i style="background:#f7873a"></i></div>
   <h1 class="w-h">Your MZ <em>gift today</em></h1>
-  <p class="w-sub">Every spin today gives an extra day of library time. The bigger prizes on the outer ring are locked: they are not part of today's draw and nobody can win them yet.</p>
+  <p class="w-sub">Spin once a day and take an extra day of library time. Every spin wins it, and the wheel is drawn on our server.</p>
 
   <div class="w-stage">
+    <button class="w-sound" id="soundBtn" type="button" aria-pressed="true" title="Sound effects">
+      <svg id="soundIco" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="#191a4a"/><path d="M15.5 8.6a5 5 0 0 1 0 6.8M17.8 6.2a8.4 8.4 0 0 1 0 11.6" stroke="#191a4a" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span id="soundTxt">Sound</span>
+    </button>
     <div class="w-pointer"></div>
     <svg class="w-wheel" id="wheel" viewBox="-140 -140 280 280" aria-label="Reward wheel">
-      <circle cx="0" cy="0" r="132" fill="#f4c430"/>
+      <circle cx="0" cy="0" r="137" fill="#d99f2b"/>
+      <circle cx="0" cy="0" r="133" fill="#f7d774"/>
+      <circle cx="0" cy="0" r="126" fill="#fff7e8"/>
       <g id="bulbs"></g>
-      <circle cx="0" cy="0" r="126" fill="#2b2450"/>
-      <g id="lockedRing"></g>
-      <circle cx="0" cy="0" r="100" fill="#3a3168"/>
+      <g id="decoRing"></g>
       <g id="segs"></g>
-      <circle cx="0" cy="0" r="31" fill="#191a4a"/>
-      <circle cx="0" cy="0" r="31" fill="none" stroke="#f4c430" stroke-width="3"/>
-      <text x="0" y="5" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff7e8">MZ</text>
-      <path d="M0,-19 l2.6,5.4 5.9,.8 -4.3,4.1 1,5.9 -5.2,-2.8 -5.2,2.8 1,-5.9 -4.3,-4.1 5.9,-.8 Z" fill="#f4c430"/>
+      <circle cx="0" cy="0" r="58" fill="#e8b23a"/>
+      <circle cx="0" cy="0" r="53" fill="#fff7e8"/>
+      <text x="0" y="14" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-size="38" font-weight="700" fill="#191a4a">MZ</text>
     </svg>
   </div>
-  <ul class="w-locked" id="lockedList" aria-label="Locked future levels, not in today's draw"></ul>
+
+
   <button class="w-go" id="spinBtn" type="button">Spin the wheel</button>
+  <details class="w-fair" id="fairPlay">
+    <summary>Fair play: how this wheel works</summary>
+    <div class="w-fair-body">
+      <p><b>Today's gift.</b> Every spin wins an extra day of library time, and the odds are 100%. There is one gift at a time; when more gifts open, they will be added here and their odds published before anyone can spin for them.</p>
+      <ul>
+        <li>One spin per device each day. The day rolls over at midnight UTC.</li>
+        <li>The result is drawn on our server with a secure random number, not in your browser.</li>
+        <li>Time you already have is kept: a win adds to the end of it.</li>
+        <li>No purchase, no email, no name, no card, and nothing is shipped.</li>
+        <li>The free six-hour pass on the library page still works exactly as before.</li>
+      </ul>
+    </div>
+  </details>
   <div class="w-result" id="result" role="status" aria-live="polite"></div>
 
-  <div class="w-card">
-    <h2>The odds, exactly as the server draws them</h2>
-    <table id="odds"></table>
-    <h2 style="margin-top:16px">The rules</h2>
-    <ul>
-      <li>One spin per device each day. The day rolls over at midnight UTC.</li>
-      <li>Today the wheel has one prize: an extra day of library time, every spin.</li>
-      <li>The tablet, the three printed books and the grand prize on the outer ring are locked future levels. They are not in today's draw, they carry no odds, and nothing is promised about when or where they open.</li>
-      <li>The draw is made on our server with a secure random number, and the wheel stops on the result. The segment sizes match the odds.</li>
-      <li>No purchase, no email, no name, no card, and nothing is shipped today.</li>
-      <li>Time you already have is kept: a win adds to the end of it, it never replaces it.</li>
-      <li>The free six-hour pass on the library page still works exactly as before.</li>
-    </ul>
+
+
+  <div class="w-profile" id="profile">
+    <div class="w-profile-ico">MZ</div>
+    <div>
+      <b id="profTitle">No pass on this device yet</b>
+      <span id="profLine">Spin the wheel for an extra day, or open the library to start the six free hours.</span>
+    </div>
+    <a href="../members/">Library</a>
   </div>
+
+  <section class="w-games" aria-labelledby="gamesTitle">
+    <h2 id="gamesTitle">Games in the library</h2>
+    <p>Learning games that practise thinking, memory and focus. They open with your pass.</p>
+    <ul id="gamesList"></ul>
+  </section>
 </main>
 <script>
 (function(){
@@ -101,13 +159,9 @@
   var COLORS = ['#ffd166','#f2a65a','#e2785c','#a4563f'];
   var svgNS = 'http://www.w3.org/2000/svg';
   var segs = document.getElementById('segs');
-  var lockedRing = document.getElementById('lockedRing');
-  var lockedList = document.getElementById('lockedList');
-  var LOCKED = [{label:'MZ tablet',short:'MZ tablet',color:'#23a6a0'},{label:'three printed MZ books',short:'3 books',color:'#7a5bd6'},{label:'grand prize',short:'grand prize',color:'#e0568f'}];
   var wheel = document.getElementById('wheel');
   var btn = document.getElementById('spinBtn');
   var result = document.getElementById('result');
-  var oddsTable = document.getElementById('odds');
   var prizes = [];
   var angle = 0;
   function deviceId(){
@@ -128,99 +182,52 @@
     return 'M'+cx+','+cy+' L'+p0[0].toFixed(2)+','+p0[1].toFixed(2)+
       ' A'+r+','+r+' 0 '+large+' 1 '+p1[0].toFixed(2)+','+p1[1].toFixed(2)+' Z';
   }
-  function drawLocked(){
-    lockedRing.innerHTML = '';
-    lockedList.innerHTML = '';
-    var start = -Math.PI/2, span = (Math.PI*2)/LOCKED.length;
-    LOCKED.forEach(function(item, i){
-      var a0 = start + i*span, a1 = a0 + span;
-      var outer = arc(0, 0, 126, a0, a1);
-      var inner = arc(0, 0, 100, a0, a1);
-      var ring = document.createElementNS(svgNS, 'path');
-      ring.setAttribute('d', outer + ' ' + inner);
-      ring.setAttribute('fill', item.color || '#3b3569');
-      ring.setAttribute('fill-rule', 'evenodd');
-      ring.setAttribute('stroke', '#241f4a');
-      ring.setAttribute('stroke-width', '1.5');
-      lockedRing.appendChild(ring);
-      var mid = a0 + span/2;
-      var cx = 113*Math.cos(mid), cy = 113*Math.sin(mid);
-      var g = document.createElementNS(svgNS, 'g');
-      g.setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')');
-      var body = document.createElementNS(svgNS, 'rect');
-      body.setAttribute('x', '-6'); body.setAttribute('y', '-1');
-      body.setAttribute('width', '12'); body.setAttribute('height', '9');
-      body.setAttribute('rx', '2'); body.setAttribute('fill', '#ffffff');
-      g.appendChild(body);
-      var shackle = document.createElementNS(svgNS, 'path');
-      shackle.setAttribute('d', 'M-3.6,-1 v-3.2 a3.6,3.6 0 0 1 7.2,0 v3.2');
-      shackle.setAttribute('fill', 'none'); shackle.setAttribute('stroke', '#ffffff');
-      shackle.setAttribute('stroke-width', '1.8'); shackle.setAttribute('stroke-linecap', 'round');
-      g.appendChild(shackle);
-      lockedRing.appendChild(g);
-      var li = document.createElement('li');
-      li.innerHTML = '<span class="dot" style="background:' + item.color + '"></span><span class="lk">Locked</span><span class="nm">' + item.label + '</span><small>not in today\'s draw</small>';
-      lockedList.appendChild(li);
-    });
-  }
+  function drawDeco(){}
+  var SEG_COLORS = ['#e8564f','#f6a13a','#f4c430','#8bc34a','#23a6a0','#5b8def','#7a5bd6','#e0568f'];
+  var SEG_N = 8;
   function draw(list){
     segs.innerHTML = '';
     prizes = list;
-    if (list.length === 1) {
-      var disc = document.createElementNS(svgNS, 'circle');
-      disc.setAttribute('r', '100');
-      disc.setAttribute('fill', COLORS[0]);
-      disc.setAttribute('stroke', '#2b2450');
-      disc.setAttribute('stroke-width', '1.5');
-      segs.appendChild(disc);
-      var only = document.createElementNS(svgNS, 'text');
-      only.setAttribute('x', '0');
-      only.setAttribute('y', '48');
-      only.setAttribute('text-anchor', 'middle');
-      only.setAttribute('font-family', 'Fredoka,system-ui,sans-serif');
-      only.setAttribute('font-size', '15');
-      only.setAttribute('font-weight', '700');
-      only.setAttribute('fill', '#191a4a');
-      only.textContent = list[0].label;
-      segs.appendChild(only);
-      list[0]._mid = 0;
-      var row = '<tr><td>' + list[0].label + ' of library time</td><td>' + list[0].percent + '%</td></tr>';
-      oddsTable.innerHTML = row;
-      return;
-    }
-    var start = -Math.PI/2;
-    list.forEach(function(p, i){
-      var span = (p.percent/100) * Math.PI * 2;
+    var label = (list[0] && list[0].label) || 'an extra day';
+    var span = (Math.PI*2)/SEG_N;
+    for (var i=0;i<SEG_N;i++){
+      var a0 = -Math.PI/2 + i*span, a1 = a0 + span;
       var path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', arc(0, 0, 100, start, start + span));
-      path.setAttribute('fill', COLORS[i % COLORS.length]);
-      path.setAttribute('stroke', '#2b2450');
-      path.setAttribute('stroke-width', '1.5');
+      path.setAttribute('d', arc(0, 0, 123, a0, a1));
+      path.setAttribute('fill', SEG_COLORS[i % SEG_COLORS.length]);
+      path.setAttribute('stroke', '#fff7e8');
+      path.setAttribute('stroke-width', '2');
       segs.appendChild(path);
-      var mid = start + span/2;
-      var label = document.createElementNS(svgNS, 'text');
-      var rad = list.length === 1 ? 46 : (p.percent >= 40 ? 58 : 72);
-      label.setAttribute('x', (rad*Math.cos(mid)).toFixed(1));
-      label.setAttribute('y', (rad*Math.sin(mid)).toFixed(1));
-      label.setAttribute('text-anchor', 'middle');
-      label.setAttribute('dominant-baseline', 'middle');
-      label.setAttribute('font-family', 'Fredoka,system-ui,sans-serif');
-      label.setAttribute('font-size', list.length === 1 ? '14' : (p.percent >= 10 ? '10' : '9'));
-      label.setAttribute('font-weight', '700');
-      label.setAttribute('fill', '#191a4a');
-      label.textContent = p.label;
-      segs.appendChild(label);
-      p._mid = mid;
-      start += span;
-    });
-    var rows = list.map(function(p){
-      return '<tr><td>'+p.label+' of library time</td><td>'+p.percent+'%</td></tr>';
-    }).join('');
-    oddsTable.innerHTML = rows;
+      var mid = a0 + span/2;
+      /* label reads along the segment, like the reference wheel */
+      var tx = document.createElementNS(svgNS, 'text');
+      tx.setAttribute('x', '0'); tx.setAttribute('y', '0');
+      tx.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-104)');
+      tx.setAttribute('text-anchor', 'middle');
+      tx.setAttribute('font-family', 'Fredoka,system-ui,sans-serif');
+      tx.setAttribute('font-size', '12');
+      tx.setAttribute('font-weight', '700');
+      tx.setAttribute('fill', '#ffffff');
+      tx.textContent = 'Extra day';
+      segs.appendChild(tx);
+      /* small sparkle icon further out */
+      var sp = document.createElementNS(svgNS, 'path');
+      var cx = 0, cy = -78, r1 = 6.5, r2 = 2.6;
+      var d = 'M' + cx + ',' + (cy-r1);
+      d += ' Q' + (cx+r2) + ',' + (cy-r2) + ' ' + (cx+r1) + ',' + cy;
+      d += ' Q' + (cx+r2) + ',' + (cy+r2) + ' ' + cx + ',' + (cy+r1);
+      d += ' Q' + (cx-r2) + ',' + (cy+r2) + ' ' + (cx-r1) + ',' + cy;
+      d += ' Q' + (cx-r2) + ',' + (cy-r2) + ' ' + cx + ',' + (cy-r1) + ' Z';
+      sp.setAttribute('d', d);
+      sp.setAttribute('fill', 'rgba(255,255,255,.9)');
+      sp.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ')');
+      segs.appendChild(sp);
+      list[0]._mid = mid;
+    }
   }
   function spinTo(label){
-    var p = prizes.filter(function(x){ return x.label === label; })[0] || prizes[0];
-    var target = -p._mid - Math.PI/2;                 /* bring the segment's middle to the top */
+    var p = prizes[0] || { _mid: -Math.PI/2 };
+    var target = -p._mid - Math.PI/2;
     var turns = 5 + Math.floor(Math.random()*2);
     angle = turns*360 + (target*180/Math.PI);
     wheel.style.transform = 'rotate('+angle+'deg)';
@@ -229,6 +236,116 @@
     try { if (d.device_id) localStorage.setItem(KEY, d.device_id); } catch(e){}
     try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: { token: d.token, expiresAt: d.expiresAt }, mode: 'trial' })); } catch(e){}
   }
+
+  /* ---- sound: small synthesised effects, no files, off switch respected ---- */
+  var soundOn = true;
+  try { var sp = localStorage.getItem('mz-wheel-sound'); if (sp === 'off') soundOn = false; } catch(e){}
+  var actx = null;
+  function ac(){
+    if (!soundOn) return null;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    } catch(e){ return null; }
+  }
+  function blip(freq, dur, vol, type){
+    var c = ac(); if (!c) return;
+    try {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'square'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(vol || 0.05, c.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (dur || 0.05));
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + (dur || 0.05) + 0.02);
+    } catch(e){}
+  }
+  function tick(){ blip(760, 0.035, 0.045, 'square'); }
+  function winSound(){
+    var notes = [523, 659, 784, 1046];
+    notes.forEach(function(f, i){ setTimeout(function(){ blip(f, 0.16, 0.07, 'triangle'); }, i*110); });
+  }
+  function setSound(on){
+    soundOn = on;
+    var b = document.getElementById('soundBtn'), t = document.getElementById('soundTxt');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    t.textContent = on ? 'Sound' : 'Muted';
+    try { localStorage.setItem('mz-wheel-sound', on ? 'on' : 'off'); } catch(e){}
+    if (on) tick();
+  }
+  document.getElementById('soundBtn').addEventListener('click', function(){ setSound(!soundOn); });
+  if (!soundOn) { document.getElementById('soundBtn').setAttribute('aria-pressed','false'); document.getElementById('soundTxt').textContent = 'Muted'; }
+
+  /* ticks that slow down as the wheel does */
+  var tickTimer = null;
+  function startTicks(){
+    var t0 = Date.now(), dur = 3400, last = 0;
+    clearTimeout(tickTimer);
+    (function loop(){
+      var p = Math.min(1, (Date.now() - t0) / dur);
+      var gap = 45 + 300 * Math.pow(p, 3);
+      if (Date.now() - t0 >= dur) return;
+      tick();
+      tickTimer = setTimeout(loop, gap);
+    })();
+  }
+
+  /* ---- confetti ---- */
+  function confetti(){
+    var box = document.createElement('div');
+    box.className = 'w-confetti';
+    var colors = ['#e0568f','#23a6a0','#f4c430','#7a5bd6','#f7873a','#5bc8f5'];
+    for (var i=0;i<42;i++){
+      var p = document.createElement('i');
+      p.style.left = (Math.random()*100) + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dx', ((Math.random()*2-1)*120).toFixed(0) + 'px');
+      p.style.setProperty('--rot', (Math.random()*900-450).toFixed(0) + 'deg');
+      p.style.animationDuration = (1.7 + Math.random()*1.3).toFixed(2) + 's';
+      p.style.animationDelay = (Math.random()*0.25).toFixed(2) + 's';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function(){ box.remove(); }, 3600);
+  }
+
+  /* ---- games strip: titles from the gate, posters from the site ---- */
+  function gamesStrip(list){
+    var ul = document.getElementById('gamesList');
+    if (!ul || !list || !list.length) return;
+    ul.innerHTML = '';
+    list.slice(0, 6).forEach(function(g){
+      var li = document.createElement('li');
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.alt = g.title;
+      img.src = '../assets/posters/' + g.id + '.webp';
+      img.onerror = function(){ img.style.visibility = 'hidden'; };
+      var t = document.createElement('span');
+      t.className = 'gt';
+      t.textContent = g.title;
+      li.appendChild(img); li.appendChild(t);
+      ul.appendChild(li);
+    });
+  }
+  fetch(GATE + '/api/games').then(function(r){ return r.json(); })
+    .then(function(d){ if (d && d.games) gamesStrip(d.games); }).catch(function(){});
+
+  /* ---- profile: the pass on this device, if there is one ---- */
+  function profile(){
+    var rec = null;
+    try { rec = JSON.parse(sessionStorage.getItem('mz-members:pass') || 'null'); } catch(e){}
+    var title = document.getElementById('profTitle'), line = document.getElementById('profLine');
+    if (rec && rec.data && rec.data.expiresAt && rec.data.expiresAt > Date.now()){
+      var left = rec.data.expiresAt - Date.now();
+      var h = Math.floor(left/3600000), m = Math.round((left%3600000)/60000);
+      title.textContent = 'Your library pass is open';
+      line.textContent = 'About ' + h + ' h ' + m + ' min left on this device. A win adds to the end of it.';
+    }
+  }
+  profile();
+
   btn.addEventListener('click', function(){
     btn.disabled = true;
     result.textContent = 'Spinning...';
@@ -241,10 +358,12 @@
         if (x.d && x.d.odds && prizes.length === 0) draw(x.d.odds);
         if (x.ok && x.d && x.d.ok && x.d.reward) {
           spinTo(x.d.reward.label);
+          startTicks();
           storePass(x.d);
           setTimeout(function(){
-            result.innerHTML = 'You won ' + x.d.reward.label + ' of library time. <a href="../members/" style="color:#ffd166">Open the library</a>';
-          }, 3500);
+            result.innerHTML = 'You won ' + x.d.reward.label + ' of library time. <a href="../members/" style="color:#0f8f6b">Open the library</a>';
+            winSound(); confetti(); profile();
+          }, 3450);
           return;
         }
         if (x.d && x.d.reason === 'already_spun') {
@@ -263,15 +382,15 @@
     for (var i=0;i<20;i++){
       var a = (i/20)*Math.PI*2;
       var c = document.createElementNS(svgNS, 'circle');
-      c.setAttribute('cx', (132*Math.cos(a)).toFixed(2));
-      c.setAttribute('cy', (132*Math.sin(a)).toFixed(2));
-      c.setAttribute('r', '4.6');
+      c.setAttribute('cx', (130*Math.cos(a)).toFixed(2));
+      c.setAttribute('cy', (130*Math.sin(a)).toFixed(2));
+      c.setAttribute('r', '5');
       c.setAttribute('fill', '#fff7e8');
       c.setAttribute('opacity', '0.95');
       g.appendChild(c);
     }
   })();
-  drawLocked();
+  drawDeco();
   draw([{label:'an extra day',percent:100}]);
 })();
 </script>
