@@ -41,7 +41,7 @@
   <h1 class="kdp-h">Your month of the <em>MZ Kids library</em></h1>
   <p class="kdp-lead">Picture books that read themselves aloud, story films and learning games, all in one place on the phone or tablet you are holding.</p>
   <button class="kdp-go" id="kdpGo" type="button">Start my month</button>
-  <p class="kdp-note" id="kdpNote">One month per book and device. No card, no email. It ends on its own after 30 days, and the free six-hour pass on the library page is unaffected.</p>
+  <p class="kdp-note" id="kdpNote">One month per device. No card, no email. It ends on its own after 30 days, and the free six-hour pass on the library page is unaffected.</p>
   <div class="kdp-card kdp-hide" id="kdpDone">
     <h2 id="kdpDoneTitle">You are in</h2>
     <p id="kdpDoneBody">Open the library and everything is unlocked.</p>
@@ -49,8 +49,10 @@
   </div>
 </main>
 <script>
-/* One claim per device. The claim route sets an HttpOnly cookie and returns a
-   signed pass token; nothing here collects an email or a name. */
+/* One claim per device. This page keeps a random device number in this browser's
+   local storage and asks the claim route for a pass; the route returns a signed
+   pass token for that device number. No cookie is set, and nothing here collects
+   an email or a name. */
 (function(){
   var btn = document.getElementById('kdpGo');
   var note = document.getElementById('kdpNote');
@@ -58,6 +60,20 @@
   var doneTitle = document.getElementById('kdpDoneTitle');
   var doneBody = document.getElementById('kdpDoneBody');
   var GATE = 'https://mz-members-gate.mzhse82.workers.dev';
+  var KEY = 'mz-kdp-device';
+  /* A random device number, kept in this browser only. No cookie, so Safari on
+     iPhone keeps it, and no email or name is ever asked for or stored. */
+  function deviceId(){
+    var v = '';
+    try { v = localStorage.getItem(KEY) || ''; } catch(e){}
+    if (/^[a-f0-9]{32}$/.test(v)) return v;
+    var b = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    var out = '';
+    for (var i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2);
+    try { localStorage.setItem(KEY, out); } catch(e){}
+    return out;
+  }
   function show(title, body){
     btn.disabled = true;
     doneTitle.textContent = title;
@@ -68,16 +84,20 @@
   btn.addEventListener('click', function(){
     btn.disabled = true;
     btn.textContent = 'Starting...';
-    fetch(GATE + '/api/kdp/claim', { method: 'POST', credentials: 'include' })
+    fetch(GATE + '/api/kdp/claim', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ device_id: deviceId() })
+    })
       .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
       .then(function(x){
         if (x.ok && x.d && x.d.ok && x.d.token) {
+          try { if (x.d.device_id) localStorage.setItem(KEY, x.d.device_id); } catch(e){}
           try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: x.d, mode: 'key' })); } catch(e){}
           show('You are in', 'Your month has started. Open the library and everything is unlocked.');
           return;
         }
-        if (x.d && x.d.reason === 'already_claimed') { show('This device already has its month', 'Open the library and everything is unlocked.'); return; }
-        if (x.d && x.d.reason === 'rate_limited') { show('Please try again later', 'Too many attempts from this connection. Try again in an hour.'); return; }
+        if (x.d && x.d.reason === 'rate_limited') { show('Please try again later', 'Too many new devices from this connection just now. Try again in an hour.'); return; }
         btn.disabled = false; btn.textContent = 'Start my month';
         note.textContent = 'Could not start the month just now. Please try again.';
       })
