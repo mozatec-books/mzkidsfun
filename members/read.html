@@ -48,12 +48,13 @@
     back: "Geri",
     play: "Hekayəni dinlə",
     pause: "Fasilə ver",
-    noStart: "Hekayə başlamadı",
+    noStart: "Səs başlamadı",
     loading: "Yüklənir\u2026",
     clipOn: "Hər səhifənin öz səsi var: \u201cHekayəni dinlə\u201d düyməsini bas, ya da səhifəni özün çevir.",
-    clipOff: "Dinləyərkən səhifəni özün çevir: sağ tərəfə və ya \u201cNövbəti səhifə\u201d düyməsini bas.",
-    noNarr: "Bu səhifədə səs yoxdur: bir anda özü çevriləcək.",
-    tapPlay: "Səhifəyə toxun, sonra \u201cHekayəni dinlə\u201d düyməsini bas."
+    clipOff: "Dinləyərkən səhifəni özün çevir: sağ tərəfə toxun, ya da \u201cNövbəti səhifə\u201d düyməsini bas.",
+    noNarr: "Bu səhifədə səs yoxdur: bir azdan özü çevriləcək.",
+    tapPlay: "Səhifəyə toxun, sonra \u201cHekayəni dinlə\u201d düyməsini bas.",
+    turnOnly: "Səhifəni özün çevir: sağ tərəfə toxun, ya da \u201cNövbəti səhifə\u201d düyməsini bas."
   } : {
     next: "Next page \u203a",
     back: "Back",
@@ -64,7 +65,8 @@
     clipOn: "Each page plays its own clip: tap Play narration, or turn the page yourself.",
     clipOff: "Turn the page yourself as you listen: tap the right side, or Next page.",
     noNarr: "This page has no narration: it turns on its own in a moment.",
-    tapPlay: "Tap the page, then Play narration."
+    tapPlay: "Tap the page, then Play narration.",
+    turnOnly: "Turn the page yourself: tap the right side, or Next page."
   };
   (function labels(){
     try{
@@ -79,7 +81,10 @@
   var img=document.getElementById("page"), note=document.getElementById("note"), count=document.getElementById("count");
   if(!b||(!t&&!song&&b!=="14")){ note.textContent="Open this book from the members' shelf."; return; }
   var playBtn=document.getElementById("play");
-  if(!song && playBtn) playBtn.style.visibility="visible";
+  /* The play control only appears once there is something to play: the reader
+     asks for narration first, then for the per-page clips. A book with no audio
+     (the Azerbaijani edition of 23 today) opens with no play button at all. */
+  function showPlay(){ if(playBtn) playBtn.style.visibility="visible"; }
   var M=null, i=0, audio=null, clipMode=false, clip=null;
   var MZV="20270102d";
   /* An edition in the chosen language lives one folder up from the English one:
@@ -261,17 +266,26 @@
         document.getElementById("bar").insertBefore(dl, document.getElementById("back"));
         return;
       }
-      if(!m.cues || !m.cues.length){
+      var narrOk=false;
+      function probeClips(){
         var probe=new Audio(url(clipName(Math.min(3,Math.max(0,m.pages-1)))));
         probe.preload="auto";
-        probe.addEventListener("canplay",function(){ clipMode=true; note.textContent=W.clipOn; });
-        probe.addEventListener("error",function(){ note.textContent=W.clipOff; });
+        probe.addEventListener("canplay",function(){ clipMode=true; showPlay(); note.textContent=W.clipOn; });
+        /* No clips. If the book still has one narration file, say it turns as you
+           listen; with no audio at all, say nothing about listening. */
+        probe.addEventListener("error",function(){ note.textContent = narrOk ? W.clipOff : W.turnOnly; });
       }
       if(m.cues && m.cues.length){
         if(!audio){ audio=new Audio(url("narration.mp3")); audio.preload="auto"; }
         audio.addEventListener("timeupdate", autoTurn);
+        showPlay();
         var btn0=document.getElementById("play");
         btn0.addEventListener("click", function(){ setTimeout(autoTurn, 300); });
+      } else {
+        /* one narration file for the whole book, or one clip per page */
+        var narr=new Audio(url("narration.mp3")); narr.preload="auto";
+        narr.addEventListener("canplay", function(){ narrOk=true; if(!audio) audio=narr; showPlay(); note.textContent=""; });
+        narr.addEventListener("error", function(){ probeClips(); });
       }
     })
     .catch(function(e){ failScreen(!!(e&&e.stale)); });
