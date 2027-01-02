@@ -49,6 +49,11 @@
     font:700 20px/1 Fredoka,system-ui,sans-serif; cursor:pointer; box-shadow:0 6px 0 #c85508; }
   button.w-go:active { transform:translateY(2px); box-shadow:0 4px 0 #c85508; }
   button.w-go[disabled] { opacity:.7; cursor:default; }
+  .w-odds { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:10px auto 0; max-width:340px; }
+  .w-odds span { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px;
+    background:#fff; border:1.5px solid rgba(25,26,74,.14); font:600 12.5px/1.2 system-ui,sans-serif; color:#191a4a; }
+  .w-odds i { width:10px; height:10px; border-radius:3px; display:inline-block; }
+  .w-odds b { font-weight:700; }
   .w-result { margin:14px auto 0; max-width:340px; text-align:center; font:700 17px/1.35 Fredoka,system-ui,sans-serif; color:#0f8f6b; min-height:22px; }
   .w-card { margin-top:18px; background:#f7f8ff; color:#191a4a; border-radius:18px; padding:14px 16px; }
   .w-card h2 { font:700 16px/1.2 Fredoka,system-ui,sans-serif; margin:0 0 8px; }
@@ -62,7 +67,7 @@
     padding:0 11px;border-radius:999px;border:1px solid rgba(25,26,74,.16);background:#fff;color:#191a4a;
     font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(25,26,74,.12)}
   .w-sound[aria-pressed="false"]{color:#8b8ea8;background:#f4f5fb}
-  .w-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+  .w-confetti{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:9}
   .w-confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:.95;
     animation:wfall linear forwards}
   @keyframes wfall{to{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:.85}}
@@ -78,7 +83,7 @@
   .w-games p{margin:0 0 10px;font:400 13.5px/1.4 system-ui,sans-serif;color:#5b5d85}
   .w-games ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .w-games li{min-width:0}
-  .w-games img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#e9ebf7;
+  .w-games img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#e9ebf7;
     box-shadow:0 6px 14px rgba(25,26,74,.14)}
   .w-games .gt{display:block;margin-top:6px;font:600 12px/1.25 system-ui,sans-serif;color:#2c2f5c;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -105,6 +110,38 @@
   button.w-share { width:100%; min-height:46px; border:0; border-radius:14px; background:#191a4a; color:#fff;
     font:700 15px/1 Fredoka,system-ui,sans-serif; cursor:pointer; }
   .w-share-note { margin:8px 0 0; font:400 11.5px/1.4 system-ui,sans-serif; color:#6b6e93; }
+  .w-code { margin-top:10px; display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .w-code code { font:700 16px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:1px; color:#191a4a;
+    background:#fff; border:1px dashed #c8841a; border-radius:10px; padding:9px 12px; }
+  button.w-copy { border:0; border-radius:10px; background:#191a4a; color:#fff; font:700 12px/1 system-ui,sans-serif; padding:10px 12px; cursor:pointer; }
+  a.w-store { display:block; margin-top:8px; font:600 13px/1 system-ui,sans-serif; color:#6b4a1f; }
+  .w-event { margin:0 0 10px; padding:11px 14px; border-radius:14px; background:linear-gradient(165deg,#191a4a,#2b2450);
+    color:#fff; font:600 13px/1.35 system-ui,sans-serif; text-align:center; }
+  .w-event b { display:inline-block; margin-right:6px; padding:3px 8px; border-radius:999px; background:#ffd166; color:#191a4a;
+    font:700 11px/1 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.5px; }
+  .w-claim { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .w-claim input { flex:1 1 180px; min-height:42px; border:1px solid rgba(25,26,74,.2); border-radius:10px; padding:0 12px;
+    font:400 14px/1 system-ui,sans-serif; }
+  .w-claim button { border:0; border-radius:10px; background:#191a4a; color:#fff; font:700 13px/1 system-ui,sans-serif; padding:0 14px; min-height:42px; cursor:pointer; }
+  .w-sub { margin:14px 0 6px; padding:12px; border-radius:14px; background:#fff; border:1px solid rgba(25,26,74,.12); }
+  .w-sub > label { display:block; font:700 13px/1.3 system-ui,sans-serif; color:#191a4a; margin-bottom:6px; }
+  .w-sub input[type=email] { width:100%; box-sizing:border-box; min-height:42px; border:1px solid rgba(25,26,74,.2); border-radius:10px; padding:0 12px; font:400 14px/1 system-ui,sans-serif; }
+  .w-sub .w-consent { display:flex; gap:8px; align-items:flex-start; margin:9px 0; font:400 12px/1.4 system-ui,sans-serif; color:#4a4d75; }
+  .w-sub .w-consent input { margin-top:2px; }
+  .w-sub button { width:100%; min-height:42px; border:0; border-radius:12px; background:#191a4a; color:#fff; font:700 14px/1 system-ui,sans-serif; cursor:pointer; }
+  .w-sub-note { margin:8px 0 0; font:400 11px/1.4 system-ui,sans-serif; color:#6b6e93; }
+  .w-comm { margin:16px auto 0; max-width:340px; border:1px solid rgba(25,26,74,.12); border-radius:18px; padding:14px 16px; background:#f2f6ff; }
+  .w-comm h2 { margin:0 0 4px; font:700 16px/1.2 Fredoka,system-ui,sans-serif; color:#191a4a; }
+  .w-comm-lead { margin:0 0 10px; font:400 13.5px/1.45 system-ui,sans-serif; color:#4a4d75; }
+  .w-comm-links { display:flex; gap:10px; margin-bottom:10px; }
+  .w-comm-links a { flex:1 1 0; text-align:center; padding:10px 8px; border-radius:12px; background:#191a4a; color:#fff;
+    font:700 13px/1 system-ui,sans-serif; text-decoration:none; }
+  .w-code-form { display:flex; gap:8px; }
+  .w-code-form input { flex:1 1 auto; min-width:0; min-height:42px; border:1px solid rgba(25,26,74,.2); border-radius:10px;
+    padding:0 12px; font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace; text-transform:uppercase; }
+  .w-code-form button { flex:0 0 auto; border:0; border-radius:10px; background:#0f8f6b; color:#fff; font:700 13px/1 system-ui,sans-serif;
+    padding:0 14px; min-height:42px; cursor:pointer; }
+  .w-comm-note { margin:8px 0 0; font:400 11.5px/1.4 system-ui,sans-serif; color:#6b6e93; }
   .w-hide { display:none; }
 </style>
 </head>
@@ -113,8 +150,11 @@
   <div class="w-brand"><img src="../members/icon-192.png" alt="MZ Kids Fun"><span>MZ Kids Fun</span></div>
   <div class="w-confetti" aria-hidden="true"><i style="background:#e0568f"></i><i style="background:#23a6a0"></i><i style="background:#f4c430"></i><i style="background:#7a5bd6"></i><i style="background:#f7873a"></i></div>
   <h1 class="w-h">Your MZ <em>gift today</em></h1>
-  <p class="w-sub">Spin once a day and win library time: Star +6 h, Gift +12 h, Plane +24 h, Rocket +48 h. Every segment wins, and the landing is drawn on our server.</p>
+  <p class="w-sub">Spin once a day and win library time: Star +6 h, Gift +12 h, Plane +24 h, Rocket +48 h, and while the daily book codes last, a single-use 10% code for the MZ books. Every segment wins, and the landing is drawn on our server.</p>
 
+  <div class="w-event w-hide" id="eventBanner">
+    <b>Live now</b> The next spin wins a 7-inch MZ tablet. One tablet, one winner.
+  </div>
   <div class="w-stage">
     <button class="w-sound" id="soundBtn" type="button" aria-pressed="true" title="Sound effects">
       <svg id="soundIco" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="#191a4a"/><path d="M15.5 8.6a5 5 0 0 1 0 6.8M17.8 6.2a8.4 8.4 0 0 1 0 11.6" stroke="#191a4a" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -139,28 +179,56 @@
   </div>
 
 
+  <div class="w-odds" id="wheelOdds" aria-label="Odds of each prize"></div>
   <button class="w-go" id="spinBtn" type="button">Spin the wheel</button>
   <section class="w-sharebox" id="shareBox">
     <h2>Spin again by sharing</h2>
-    <p class="w-share-lead">Share your link. Every 3 new devices that open it unlock one more spin today, and every win stacks. Three more friends unlock another.</p>
-    <div class="w-share-progress"><span id="refCount">0</span> / 3 friends this round &middot; <span id="spinCount">0</span> extra spins unlocked</div>
+    <p class="w-share-lead">Share your link. Every <span class="js-per-spin">3</span> new devices that open it unlock one more spin today, and every win stacks.</p>
+    <div class="w-share-progress"><span id="refCount">0</span> / <span class="js-per-spin">3</span> friends this round &middot; <span id="spinCount">0</span> of <span class="js-max-extra">3</span> extra spins unlocked</div>
     <ul class="w-milestones" id="milestones">
-      <li data-n="3"><b>3 friends</b><span>one more spin, and better odds. Repeats every 3 friends, up to 10 extra spins a day.</span></li>
+      <li data-n="3"><b><span class="js-per-spin">3</span> friends</b><span>one more spin, and a better table. Repeats every <span class="js-per-spin">3</span> new devices, up to <span class="js-max-extra">3</span> extra spins a day.</span></li>
     </ul>
     <button class="w-share" id="shareBtn" type="button">Share the wheel</button>
+    <p class="w-share-note w-soldout w-hide" id="soldOut">Today's book codes are all claimed. The wheel is showing library time only until midnight UTC.</p>
+    <form class="w-sub" id="subForm" novalidate>
+      <label for="subEmail">MZ updates and offers by email</label>
+      <input id="subEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+      <label class="w-consent"><input id="subConsent" type="checkbox"> Yes, email me MZ updates and offers. I can unsubscribe any time.</label>
+      <button type="submit" id="subBtn">Send me MZ news</button>
+      <p class="w-sub-note" id="subNote">We store your address with the time you agreed. Nothing is sent unless you tick the box.</p>
+    </form>
     <p class="w-share-note" id="shareNote">We count each new device that opens your link once, whether it is a friend, a family member or a second phone. We cannot tell whether a message was actually sent, so spins are paid for real visits, not for taps.</p>
   </section>
+  <section class="w-comm" id="commBox">
+    <h2>Join the MZ community</h2>
+    <p class="w-comm-lead">Join the Telegram channel and the chat, then enter the code posted there for one more day each, up to two days per device.</p>
+    <div class="w-comm-links">
+      <a href="https://t.me/mzkidsbooksgames" target="_blank" rel="noopener">Channel</a>
+      <a href="https://t.me/+oM4U_K9QP2g1ODJk" target="_blank" rel="noopener">Chat</a>
+    </div>
+    <form class="w-code-form" id="codeForm" novalidate>
+      <input id="codeInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Enter the code from Telegram">
+      <button type="submit" id="codeBtn">Add my day</button>
+    </form>
+    <p class="w-comm-note" id="codeNote">Codes change every week. One code per place, 24 hours each, up to 48 hours per device.</p>
+  </section>
+  <details class="w-fair" id="terms">
+    <summary>Terms</summary>
+    <div class="w-fair-body">
+      <p>Promotion run by MZ Kids Fun. Free to enter, no purchase necessary. One spin per device each day, reset at midnight UTC. Library time is added to the device's pass and stacks. The 10% code is a single-use coupon for MZ books, valid 30 days from the win, not valid on Safety Heroes while its sales are paused, not exchangeable for cash. Every prize shown on the wheel can be won and the odds are published above. We count one referral per new device that opens a shared link and takes a spin; we cannot verify that a message was sent. Community codes are posted in the MZ Telegram channel and chat, change every week, give 24 hours each, and are capped at 48 hours of community time per device. If you give us your email, we store the address, the source and the time you agreed, use it for MZ updates and offers, and you can unsubscribe at any time by writing to hello@mzkidsfun.com. We may pause or end the promotion at any time; prizes already won stay valid.</p>
+    </div>
+  </details>
   <details class="w-fair" id="fairPlay">
     <summary>Fair play: how this wheel works</summary>
     <div class="w-fair-body">
-      <p><b>Every spin wins library time.</b> The wheel has four landings: Star +6 hours (50%), Gift +12 hours (30%), Plane +24 hours (15%) and Rocket +48 hours (5%). Every segment can win, and the hours printed on the landing are exactly the hours added to your pass. Nothing here is a physical prize and nothing is shipped.</p>
+      <p><b>Every spin wins something real.</b> Library time comes in four amounts, and while the daily book-code budget lasts the wheel also carries a single-use 10% code for MZ books. The odds shown are the odds of the wheel you are spinning: Star +6 hours, Gift +12 hours, Plane +24 hours, Rocket +48 hours, and Book code 10% off when it is on the wheel. Whatever the landing says is exactly what you receive.</p>
       <ul>
         <li>One spin per device each day. The day rolls over at midnight UTC.</li>
         <li>The amount is drawn on our server with a secure random number, not in your browser.</li>
         <li>Time you already have is kept: a win adds to the end of it.</li>
         <li>No purchase, no email, no name, no card, and nothing is shipped.</li>
         <li>The free six-hour pass on the library page still works exactly as before.</li>
-        <li>Sharing pays when new devices open your link: every 3 new devices unlock one more spin that day, up to 10 extra spins a day, and from 3 friends your draw uses a better table (Star 40%, Gift 40%, Plane 15%, Rocket 5%). Each device counts once, and we cannot tell whether a message was actually sent, so nothing is paid for a tap alone.</li>
+        <li>Sharing pays when new devices open your link: every <span class="js-per-spin">3</span> new devices unlock one more spin that day, up to <span class="js-max-extra">3</span> extra spins a day, and from <span class="js-per-spin">3</span> friends the draw switches to a better table. The odds printed above are always the odds of the wheel you are spinning, better table or not. Each device counts once, and we cannot tell whether a message was actually sent, so nothing is paid for a tap alone.</li>
       </ul>
     </div>
   </details>
@@ -168,7 +236,16 @@
   <div class="w-win w-hide" id="winCard">
     <b id="winTitle">Gift: +12 hours</b>
     <span id="winSub">You won 12 extra hours of library time, added to the end of your pass.</span>
+    <div class="w-claim w-hide" id="claimRow">
+      <input id="claimEmail" type="email" inputmode="email" autocomplete="email" placeholder="Your email for delivery">
+      <button type="button" id="claimBtn">Send</button>
+    </div>
+    <div class="w-code w-hide" id="codeRow">
+      <code id="codeVal">MZ10XXXXXX</code>
+      <button type="button" class="w-copy" id="copyBtn">Copy code</button>
+    </div>
     <a href="../members/">Open the library</a>
+    <a class="w-store" id="storeLink" href="https://mzkidsfun.com/printables/" target="_blank" rel="noopener">Use it at the MZ store</a>
   </div>
 
 
@@ -227,33 +304,68 @@
     'M12 2c3 3 4 7 4 10l-2 2h-4l-2-2c0-3 1-7 4-10zM7 15l-2 5 5-2zM17 15l2 5-5-2z',
     'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3z',
     'M4 6h16v15H4zM4 10h16v2H4z',
-    'M2 12.5L21 4l-6.5 17-2.6-6.4L2 12.5z'
+    'M2 12.5L21 4l-6.5 17-2.6-6.4L2 12.5z',
+    'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'
   ];
   /* four real amounts of library time; every segment is one of them, twice over */
   var AMOUNTS = [
     { id: 'star',   theme: 'Star',   hours: 6,  label: '+6 hours',  color: '#f4c430', icon: 0 },
     { id: 'gift',   theme: 'Gift',   hours: 12, label: '+12 hours', color: '#e0568f', icon: 4 },
     { id: 'plane',  theme: 'Plane',  hours: 24, label: '+24 hours', color: '#4fb3e8', icon: 8 },
-    { id: 'rocket', theme: 'Rocket', hours: 48, label: '+48 hours', color: '#7a5bd6', icon: 5 }
+    { id: 'rocket', theme: 'Rocket', hours: 48, label: '+48 hours', color: '#7a5bd6', icon: 5 },
+    { id: 'ticket', theme: 'Book code', hours: 0, label: '10% off', color: '#12a06a', icon: 9, coupon: true }
   ];
-  var SEGS = [], SEG_N = 8;
+  var SEGS = [], SEG_N = 8, SEG_ANG = [];
+  /* The wheel is drawn from the server's own odds: one wedge per outcome, and
+     each wedge's angle is its published percentage of the full circle. The
+     picture cannot disagree with the printed numbers because both come from the
+     same array. */
+  /* The published odds, printed from the same array the wheel is drawn from. */
+  function renderOdds(){
+    var box = document.getElementById('wheelOdds');
+    if (!box) return;
+    var total = SEGS.reduce(function(a,x){ return a + (x.w || 1); }, 0) || 1;
+    var out = '';
+    for (var i=0;i<SEGS.length;i++){
+      var pct = Math.round((SEGS[i].w || 1) / total * 100);
+      out += '<span><i style="background:' + SEGS[i].color + '"></i>' +
+             (SEGS[i].theme || SEGS[i].id) + ' ' + (SEGS[i].label || '') +
+             ' <b>' + pct + '%</b></span>';
+    }
+    box.innerHTML = out;
+  }
   function buildSegs(odds){
     var base = AMOUNTS;
     if (odds && odds.length){
       base = odds.map(function(o, i){
         var m = null;
-        for (var a=0;a<AMOUNTS.length;a++){ if (AMOUNTS[a].hours === o.hours) m = AMOUNTS[a]; }
-        return m || { id: o.id, theme: o.theme || '', hours: o.hours, label: o.label || ('+' + o.hours + ' hours'), color: AMOUNTS[i % AMOUNTS.length].color, icon: i };
+        for (var a=0;a<AMOUNTS.length;a++){ if (AMOUNTS[a].id === o.id) m = AMOUNTS[a]; }
+        return m || { id: o.id, theme: o.theme || '', hours: o.hours || 0, label: o.label || ('+' + o.hours + ' hours'), color: AMOUNTS[i % AMOUNTS.length].color, icon: i };
       });
+      for (var j=0;j<base.length;j++){
+        base[j] = Object.assign({}, base[j], { w: (odds[j] && typeof odds[j].percent === 'number' && odds[j].percent > 0) ? odds[j].percent : 1 });
+      }
+    } else {
+      base = base.map(function(b){ return Object.assign({}, b, { w: 1 }); });
     }
-    SEGS = base.concat(base);
+    SEGS = base;
     SEG_N = SEGS.length;
+    renderOdds();
+    SEG_ANG = [];
+    var totalW = SEGS.reduce(function(a,x){ return a + (x.w || 1); }, 0);
+    var acc = 0;
+    for (var i=0;i<SEG_N;i++){
+      var span = 360 * ((SEGS[i].w || 1) / totalW);
+      SEG_ANG.push({ a0: acc, a1: acc + span, mid: acc + span / 2 });
+      acc += span;
+    }
   }
   function draw(){
     segs.innerHTML = '';
-    var span = (Math.PI*2)/SEG_N;
     for (var i=0;i<SEG_N;i++){
-      var a0 = -Math.PI/2 + i*span, a1 = a0 + span, mid = a0 + span/2;
+      var ang = SEG_ANG[i];
+      var a0 = -Math.PI/2 + ang.a0*Math.PI/180, a1 = -Math.PI/2 + ang.a1*Math.PI/180;
+      var mid = -Math.PI/2 + ang.mid*Math.PI/180;
       var path = document.createElementNS(svgNS, 'path');
       path.setAttribute('d', arc(0, 0, 123, a0, a1));
       path.setAttribute('fill', SEGS[i].color);
@@ -261,6 +373,8 @@
       path.setAttribute('stroke-width', '2');
       path.setAttribute('data-seg', i);
       segs.appendChild(path);
+      var wide = (ang.a1 - ang.a0) >= 26;   /* small wedges keep the colour and skip the text */
+      if (!wide) continue;
       var tx = document.createElementNS(svgNS, 'text');
       tx.setAttribute('transform', 'rotate(' + ((mid*180/Math.PI) + 90).toFixed(1) + ') translate(0,-101)');
       tx.setAttribute('text-anchor', 'middle');
@@ -291,16 +405,16 @@
     }
   }
   buildSegs(null);
-  function landFor(hours){
+  function landFor(id){
     var cand = [];
-    for (var i=0;i<SEG_N;i++){ if (SEGS[i].hours === hours) cand.push(i); }
+    for (var i=0;i<SEG_N;i++){ if (SEGS[i].id === id) cand.push(i); }
     if (!cand.length) return Math.floor(Math.random()*SEG_N);
     return cand[Math.floor(Math.random()*cand.length)];
   }
   var rot = 0, spinning = false;
   function landOn(k){
-    var step = 360/SEG_N;
-    var want = (((-step/2) - k*step) % 360 + 360) % 360;
+    var centre = (SEG_ANG[k] && SEG_ANG[k].mid) || 0;
+    var want = ((360 - centre) % 360 + 360) % 360;
     var cur = ((rot % 360) + 360) % 360;
     var delta = ((want - cur) % 360 + 360) % 360;
     rot += delta + 360*6;
@@ -458,11 +572,34 @@
     btn.textContent = 'Come back tomorrow';
     btn.disabled = true;
   }
-  function showWin(hours, theme){
+  function showWin(reward){
     winSound(); confetti(); profile();
     result.textContent = '';
-    document.getElementById('winTitle').textContent = (theme ? theme + ': ' : '') + '+' + hours + ' hours';
-    document.getElementById('winSub').textContent = 'You won ' + hours + ' extra hours of library time, added to the end of your pass.';
+    var title = document.getElementById('winTitle'), sub = document.getElementById('winSub');
+    var codeRow = document.getElementById('codeRow'), codeEl = document.getElementById('codeVal');
+    var claimRow = document.getElementById('claimRow');
+    if (reward && reward.tablet){
+      title.textContent = 'You won the tablet';
+      sub.textContent = 'Leave one email and we will arrange delivery. We use it only for this prize.';
+      claimRow.classList.remove('w-hide');
+      codeRow.classList.add('w-hide');
+      document.getElementById('winCard').classList.remove('w-hide');
+      btn.textContent = 'Come back tomorrow';
+      btn.disabled = true;
+      return;
+    }
+    claimRow.classList.add('w-hide');
+    if (reward && reward.coupon){
+      title.textContent = '10% off MZ books';
+      sub.textContent = 'Your single-use code is below. It works on MZ books at the MZ store and expires in 30 days.';
+      codeEl.textContent = reward.coupon;
+      codeRow.classList.remove('w-hide');
+    } else {
+      var hours = (reward && reward.hours) || 0;
+      title.textContent = ((reward && reward.theme) ? reward.theme + ': ' : '') + '+' + hours + ' hours';
+      sub.textContent = 'You won ' + hours + ' extra hours of library time, added to the end of your pass.';
+      codeRow.classList.add('w-hide');
+    }
     document.getElementById('winCard').classList.remove('w-hide');
     btn.textContent = 'Come back tomorrow';
     btn.disabled = true;
@@ -472,35 +609,48 @@
     try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: { token: 'wheel', expiresAt: expiresAt }, mode: 'trial' })); } catch(e){}
     profile();
   }
+  var PER_SPIN = 3, MAX_EXTRA = 3;
+  function applyWheelTerms(d){
+    if (!d) return;
+    if (typeof d.per_spin === 'number' && d.per_spin > 0) PER_SPIN = d.per_spin;
+    if (typeof d.max_extra === 'number' && d.max_extra > 0) MAX_EXTRA = d.max_extra;
+    var ps = document.querySelectorAll('.js-per-spin');
+    for (var i=0;i<ps.length;i++) ps[i].textContent = PER_SPIN;
+    var me = document.querySelectorAll('.js-max-extra');
+    for (var j=0;j<me.length;j++) me[j].textContent = MAX_EXTRA;
+    var ms = document.querySelectorAll('#milestones li');
+    for (var k=0;k<ms.length;k++) ms[k].setAttribute('data-n', PER_SPIN);
+  }
   function renderRefs(count){
     count = count || 0;
-    var round = count % 3;
-    document.getElementById('refCount').textContent = (count > 0 && round === 0) ? 3 : round;
+    var round = count % PER_SPIN;
+    document.getElementById('refCount').textContent = (count > 0 && round === 0) ? PER_SPIN : round;
     var sc = document.getElementById('spinCount');
-    if (sc) sc.textContent = Math.min(Math.floor(count / 3), 10);
+    if (sc) sc.textContent = Math.min(Math.floor(count / PER_SPIN), MAX_EXTRA);
     var items = document.querySelectorAll('#milestones li');
     for (var i=0;i<items.length;i++){
       var n = +items[i].getAttribute('data-n');
       if (count >= n) items[i].classList.add('done'); else items[i].classList.remove('done');
     }
   }
+  var FROM_REF = '';
   (function captureRef(){
     var p = null;
     try { p = new URLSearchParams(location.search); } catch(e){ return; }
     var ref = (p.get('ref') || '').toLowerCase();
     if (!/^[a-f0-9]{32}$/.test(ref) || ref === DEV) return;
-    fetch(GATE + '/api/wheel/ref', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: ref, visitor: DEV })
-    }).then(function(r){ return r.json(); }).then(function(d){
-      if (d && typeof d.count === 'number') renderRefs(d.count);
-    }).catch(function(){});
+    /* the credit lands when this device takes its first spin, not on the open */
+    FROM_REF = ref;
     p.delete('ref');
     var q = p.toString();
     try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); } catch(e){}
   })();
   fetch(GATE + '/api/wheel/state?device=' + DEV).then(function(r){ return r.json(); }).then(function(d){
+    applyWheelTerms(d);
     if (!d || !d.ok) return;
+    if (d.odds && d.odds.length){ buildSegs(d.odds); draw(); }
+    if (d.coupon_enabled && d.coupons_left === 0){ var so = document.getElementById('soldOut'); if (so) so.classList.remove('w-hide'); }
+    if (d.tablet_event){ var ev = document.getElementById('eventBanner'); if (ev) ev.classList.remove('w-hide'); }
     renderRefs(d.referrals);
     if (d.expiresAt) setPassLine(d.expiresAt);
     if (d.spun_today) { showUsed(); }
@@ -521,6 +671,61 @@
       }
     }).catch(function(){});
   }
+  var codeForm = document.getElementById('codeForm');
+  if (codeForm) codeForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var code = document.getElementById('codeInput').value.trim();
+    var note = document.getElementById('codeNote');
+    if (!code) { note.textContent = 'Enter the code from Telegram.'; return; }
+    fetch(GATE + '/api/wheel/code', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ device_id: DEV, code: code })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d && d.ok){
+        codeForm.reset();
+        note.textContent = 'Added ' + d.hours + ' hours. You have ' + d.total + ' of 48 community hours on this device.';
+        if (d.expiresAt) setPassLine(d.expiresAt);
+      } else if (d && d.reason === 'already_claimed') { note.textContent = 'You already used that code on this device.'; }
+      else if (d && d.reason === 'cap_reached') { note.textContent = 'You already have the full 48 community hours on this device.'; }
+      else if (d && d.reason === 'code_full') { note.textContent = 'That code has been fully claimed. The new one arrives next week.'; }
+      else if (d && d.reason === 'bad_code') { note.textContent = 'That code is not active. Check this week\'s code in Telegram.'; }
+      else { note.textContent = 'Could not add that just now. Please try again.'; }
+    }).catch(function(){ note.textContent = 'Could not add that just now. Please try again.'; });
+  });
+  var subForm = document.getElementById('subForm');
+  if (subForm) subForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var email = document.getElementById('subEmail').value.trim();
+    var consent = document.getElementById('subConsent').checked;
+    var note = document.getElementById('subNote');
+    if (!consent) { note.textContent = 'Please tick the box so we know you agree.'; return; }
+    fetch(GATE + '/api/wheel/subscribe', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, consent: true, device_id: DEV })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d && d.ok){ subForm.reset(); note.textContent = 'Thank you. You are on the MZ list, and you can unsubscribe any time.'; }
+      else if (d && d.reason === 'bad_email'){ note.textContent = 'Please check the email address.'; }
+      else { note.textContent = 'Could not save that just now. Please try again.'; }
+    }).catch(function(){ note.textContent = 'Could not save that just now. Please try again.'; });
+  });
+  var claimBtn = document.getElementById('claimBtn');
+  if (claimBtn) claimBtn.addEventListener('click', function(){
+    var email = document.getElementById('claimEmail').value.trim();
+    fetch(GATE + '/api/wheel/tablet', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ device_id: DEV, email: email })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d && d.ok){ document.getElementById('claimRow').classList.add('w-hide'); document.getElementById('winSub').textContent = 'Thank you. We have your email and will arrange delivery.'; }
+      else { document.getElementById('winSub').textContent = 'Please check the email address and try again.'; }
+    }).catch(function(){ document.getElementById('winSub').textContent = 'Could not send just now. Please try again.'; });
+  });
+  var copyBtn = document.getElementById('copyBtn');
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    var code = document.getElementById('codeVal').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function(){ copyBtn.textContent = 'Copied'; }).catch(function(){ copyBtn.textContent = 'Select and copy'; });
+    } else { copyBtn.textContent = 'Select and copy'; }
+  });
   document.getElementById('shareBtn').addEventListener('click', function(){
     var url = location.origin + '/wheel/?ref=' + DEV;
     var note = document.getElementById('shareNote');
@@ -553,15 +758,15 @@
     fetch(GATE + '/api/wheel/spin', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ device_id: deviceId() })
+      body: JSON.stringify({ device_id: deviceId(), ref: FROM_REF || undefined })
     }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
       .then(function(x){
         if (x.d && x.d.odds && x.d.odds.length){ buildSegs(x.d.odds); draw(); }
         if (x.ok && x.d && x.d.ok && x.d.reward) {
           storePass(x.d); markSpun();
-          var k = landFor(x.d.reward.hours);
+          var k = landFor(x.d.reward.id);
           startSpin(k);
-          setTimeout(function(){ finishSpin(k); showWin(x.d.reward.hours, x.d.reward.theme); }, 4450);
+          setTimeout(function(){ finishSpin(k); showWin(x.d.reward); }, 4450);
           return;
         }
         if (x.d && x.d.reason === 'already_spun') { markSpun(); showUsed(); return; }
