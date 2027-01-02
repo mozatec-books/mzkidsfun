@@ -93,7 +93,7 @@
       .then(function(x){
         if (x.ok && x.d && x.d.ok && x.d.token) {
           try { if (x.d.device_id) localStorage.setItem(KEY, x.d.device_id); } catch(e){}
-          try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: x.d, mode: 'key' })); } catch(e){}
+          try { sessionStorage.setItem('mz-members:pass', JSON.stringify({ data: { token: x.d.token, expiresAt: x.d.expiresAt }, mode: 'trial' })); } catch(e){}
           show('You are in', 'Your month has started. Open the library and everything is unlocked.');
           return;
         }
